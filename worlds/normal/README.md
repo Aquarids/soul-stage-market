@@ -12,4 +12,4 @@
 
 **读取的信息**　读取世界设定和已安装的场景。包内不含角色、私聊、记忆或个人存档。
 
-版本 0.1.0 · soul stage · `soulstage.world.normal`
+版本 0.1.1 · soul stage · `soulstage.world.normal`

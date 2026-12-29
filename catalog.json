@@ -1349,7 +1349,7 @@
       "id": "soulstage.scene.normal.home-3d",
       "name": "家",
       "description": "独立住宅包含客厅、卧室、厨房和浴室，按屋主区分房间与物件。",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "soul stage",
       "worlds": [
         "3d"
@@ -1365,10 +1365,10 @@
         "objects": 15
       },
       "models": "WebGL 本地渲染，不需要生图模型。",
-      "usage": "安装 Normal 后在世界或对话页选择对应地点。场景加入世界后，同一世界的角色均可使用。",
+      "usage": "安装 Normal 后在世界或通讯录进入住宅。客厅的桌子、灯、盆栽和座椅分别带有 2D 与 3D 外观。切换视图会保留同一房间内的物件状态。",
       "reads": "角色位置、物件和共享场景状态。",
       "worldId": "soulstage.world.normal",
-      "size": 22570
+      "size": 22548
     },
     {
       "type": "scene",
@@ -1461,7 +1461,7 @@
       "id": "soulstage.scene.normal.street-3d",
       "name": "小吃街",
       "description": "沿 50 米步行街探索十间店铺、五处长椅与五盏路灯，支持镜头跟随。",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "soul stage",
       "worlds": [
         "3d"
@@ -1477,16 +1477,16 @@
         "objects": 20
       },
       "models": "WebGL 本地渲染，不需要生图模型。",
-      "usage": "安装 Normal 后在世界或对话页选择对应地点。场景加入世界后，同一世界的角色均可使用。",
+      "usage": "安装 Normal 后进入小吃街。店铺招牌固定在门楣上，灯笼挂在屋檐上方。可从世界或通讯录前往店铺。",
       "reads": "角色位置、物件和共享场景状态。",
       "worldId": "soulstage.world.normal",
-      "size": 10495
+      "size": 10118
     },
     {
       "id": "soulstage.world.normal",
       "type": "world",
       "name": "Normal",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "soul stage",
       "worlds": [
         "2d",
@@ -1524,16 +1524,16 @@
         "soulstage.scene.normal.bistro": "0.1.0",
         "soulstage.scene.normal.coast-3d": "0.1.0",
         "soulstage.scene.normal.harbor-town": "0.1.0",
-        "soulstage.scene.normal.home-3d": "0.1.0",
+        "soulstage.scene.normal.home-3d": "0.1.1",
         "soulstage.scene.normal.kitchen": "0.1.0",
         "soulstage.scene.normal.lake": "0.1.0",
         "soulstage.scene.normal.living": "0.1.0",
-        "soulstage.scene.normal.street-3d": "0.1.0"
+        "soulstage.scene.normal.street-3d": "0.1.1"
       },
       "usage": "在创意工坊安装 Normal 后，从「世界 → 世界设置」选择或新建存档。场景按世界共享，每位住户拥有自己的家。",
       "models": "安装和浏览无需模型。自主活动使用灵魂对话和天理模型。",
       "reads": "读取世界设定和已安装的场景。包内不含角色、私聊、记忆或个人存档。",
-      "size": 905
+      "size": 908
     }
   ]
 }
