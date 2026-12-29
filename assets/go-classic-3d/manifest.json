@@ -1,0 +1,20 @@
+{
+  "id": "soulstage.asset.go-classic-3d",
+  "version": "0.1.0",
+  "name": "九路榧木棋具 · 3D",
+  "worlds": [
+    "3d"
+  ],
+  "requires": {},
+  "description": "围棋的棋盘、棋子、定位标记和落子音色。",
+  "type": "asset",
+  "author": "soul stage",
+  "path": "go-classic-3d.addon.json",
+  "tags": [
+    "围棋",
+    "九路围棋"
+  ],
+  "usage": "安装对应的围棋技能后，进入对局自动使用。",
+  "models": "无需模型。",
+  "reads": "仅提供外观与音色，不读取角色数据。"
+}

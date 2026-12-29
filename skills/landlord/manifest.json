@@ -1,0 +1,24 @@
+{
+  "id": "soulstage.skill.landlord",
+  "name": "斗地主",
+  "version": "0.1.0",
+  "description": "仅限世界的三人斗地主。可本地或跨地点邀请两位居民，都同意后开始叫分、出牌。",
+  "worlds": [
+    "3d"
+  ],
+  "scope": "world",
+  "requires": {
+    "soulstage.asset.landlord-classic": "0.1.0"
+  },
+  "type": "skill",
+  "author": "soul stage",
+  "tags": [
+    "斗地主",
+    "多人互动",
+    "共享世界"
+  ],
+  "path": "landlord.addon.json",
+  "usage": "进入世界，在互动菜单选择斗地主，选择两位居民，可跨地点邀请。居民可以拒绝，可换人。点击手牌选牌，支持提示、不出、重新邀局和离桌。三人都不叫会重新发牌。",
+  "models": "灵魂对话模型负责居民是否应邀。牌局决策在本地运行。",
+  "reads": "读取受邀居民和牌局公开信息，每个出牌策略只能访问自己的手牌。邀请时角色依据个人设定、情绪和关系决定。"
+}

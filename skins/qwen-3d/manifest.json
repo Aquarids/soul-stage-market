@@ -1,0 +1,22 @@
+{
+  "author": "soul stage",
+  "version": "0.1.0",
+  "tags": [
+    "千问娘",
+    "Qwen"
+  ],
+  "characterId": "soulstage.character.qwen",
+  "id": "soulstage.skin.qwen.block",
+  "type": "skin",
+  "name": "千问娘积木版",
+  "worlds": [
+    "3d"
+  ],
+  "rigId": "soulstage.rig.brick-v1",
+  "renderer": "three",
+  "path": "qwen-3d.skin.soulstage",
+  "description": "蓝紫长发、斜帽与蓝白长裙，带折扇和手袋的积木形象。",
+  "usage": "先导入千问娘，再将此皮肤关联到她。进入 3D 世界使用。",
+  "models": "本地三维渲染，无需生图模型。",
+  "reads": "仅含三维部件和关节，沿用角色的身份与记忆。"
+}

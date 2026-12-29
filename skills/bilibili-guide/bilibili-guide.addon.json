@@ -1,0 +1,20 @@
+{
+  "description": "",
+  "entry": "skill",
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.bilibili-guide",
+  "name": "在哔哩哔哩搜索并观看视频的方法",
+  "requires": {},
+  "steps": [
+    {
+      "op": "emit",
+      "out": "answer",
+      "value": "哔哩哔哩首页搜索框支持按视频名称、关键词或UP主名称搜索。搜索结果可按播放量、发布时间和时长筛选。点击视频封面或标题即可观看，播放时可调整清晰度、倍速、音量和弹幕。部分视频需要登录、开通大会员或付费。"
+    }
+  ],
+  "version": "0.1.0",
+  "worlds": [
+    "2d",
+    "3d"
+  ]
+}

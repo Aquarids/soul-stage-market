@@ -1,0 +1,52 @@
+{
+  "id": "soulstage.world.normal",
+  "type": "world",
+  "name": "Normal",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "path": "normal.world.soulstage",
+  "description": "现代海滨小镇。住宅、小吃街、海边公园与公共场所组成可共同生活和探索的世界。",
+  "tags": [
+    "现代",
+    "世界",
+    "小镇",
+    "Normal"
+  ],
+  "world": {
+    "setting": "一座当代海滨小镇。住宅属于各自的住户，公共场所向来访者开放。遵循现实物理规律，日常生活可以使用现代技术。",
+    "rules": [
+      "尊重住宅主人的邀请和物品归属。",
+      "技术和物品的可用性以现场为准。"
+    ],
+    "entry": "visitor",
+    "home": "soulstage.scene.normal.home-3d",
+    "town": "soulstage.scene.normal.harbor-town",
+    "rooms": {
+      "home": "soulstage.scene.normal.living",
+      "bedroom": "soulstage.scene.normal.bedroom",
+      "kitchen": "soulstage.scene.normal.kitchen",
+      "bathroom": "soulstage.scene.normal.bathroom"
+    },
+    "disabledSkills": [],
+    "blockedActions": []
+  },
+  "requires": {
+    "soulstage.scene.normal.bathroom": "0.1.0",
+    "soulstage.scene.normal.bedroom": "0.1.0",
+    "soulstage.scene.normal.bistro": "0.1.0",
+    "soulstage.scene.normal.coast-3d": "0.1.0",
+    "soulstage.scene.normal.harbor-town": "0.1.0",
+    "soulstage.scene.normal.home-3d": "0.1.0",
+    "soulstage.scene.normal.kitchen": "0.1.0",
+    "soulstage.scene.normal.lake": "0.1.0",
+    "soulstage.scene.normal.living": "0.1.0",
+    "soulstage.scene.normal.street-3d": "0.1.0"
+  },
+  "usage": "在创意工坊安装 Normal 后，从「世界 → 世界设置」选择或新建存档。场景按世界共享，每位住户拥有自己的家。",
+  "models": "安装和浏览无需模型。自主活动使用灵魂对话和天理模型。",
+  "reads": "读取世界设定和已安装的场景。包内不含角色、私聊、记忆或个人存档。"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "soulstage.skill.xiangqi",
+  "version": "0.1.0",
+  "name": "中国象棋",
+  "worlds": [
+    "2d"
+  ],
+  "requires": {
+    "soulstage.asset.xiangqi-classic": "0.1.0"
+  },
+  "description": "你执红先行，先选棋子再点亮起的落点。支持将军、将死、困毙，三次同形按和棋处理。",
+  "format": "SoulStage/addon/1",
+  "entry": "activity",
+  "menu": [
+    {
+      "category": "interaction",
+      "label": "下中国象棋",
+      "request": "一起玩「中国象棋」"
+    }
+  ],
+  "keywords": [
+    "中国象棋",
+    "象棋"
+  ],
+  "usage": "在互动菜单选择「下中国象棋」，或说「我们来下中国象棋吧」。你执红先行，先选棋子再点亮起的落点。支持将军、将死、困毙，三次同形按和棋处理。",
+  "size": 9,
+  "layout": "river",
+  "asset": "soulstage.asset.xiangqi-classic",
+  "rules": "const b=input.cells?.slice()??Array(90).fill(0)\nlet t=input.turn??1\nconst side=p=>p>7?2:p?1:0,kind=p=>(p-1)%7+1,x=i=>i%9,y=i=>Math.floor(i/9)\nif(!input.cells){\n for(let i=0;i<9;i++){\n  b[i]=[1,2,3,4,5,4,3,2,1][i]+7;b[81+i]=b[i]-7\n  if(i%2===0){b[27+i]=14;b[54+i]=7}\n }\n b[19]=b[25]=13;b[64]=b[70]=6\n}\nconst from=Math.floor(input.index/90),to=input.index%90\nif(input.index!=null){b[to]=b[from];b[from]=0;t=3-t}\nfunction hits(i,j){\n const p=b[i],k=kind(p),red=p<=7,u=x(j),v=y(j),dx=u-x(i),dy=v-y(i),a=Math.abs(dx),d=Math.abs(dy)\n if(i===j)return false\n if(k===7)return dx===0&&dy===(red?-1:1)||!dy&&a===1&&(red?y(i)<5:y(i)>4)\n if(k===2)return a*d===2&&!b[i+(a===2?dx/2:9*dy/2)]\n if(k===3)return a===2&&d===2&&(red?v>=5:v<=4)&&!b[(i+j)/2]\n if(k===4||k===5){\n  if(k===5&&kind(b[j])===5&&!dx){}\n  else return u>=3&&u<=5&&(red?v>=7:v<=2)&&(k===4?a===1&&d===1:a+d===1)\n }\n if(a&&d)return false\n const step=Math.sign(j-i)*(a?1:9)\n let screens=0\n for(let f=i+step;f!==j;f+=step)if(b[f])screens++\n return screens===(k===6&&b[j]?1:0)\n}\nfunction danger(s){\n const king=b.indexOf(s===1?5:12)\n if(king<0)return true\n for(let i=0;i<90;i++)if(side(b[i])===3-s&&hits(i,king))return true\n return false\n}\nconst options=[],value=[0,95,44,20,20,10000,50,13],names=' 车马相仕帅炮兵车马象士将炮卒',check=danger(t)\nfor(let i=0;i<90;i++)if(side(b[i])===t){\n for(let j=0;j<90;j++){\n const p=b[i],q=b[j]\n if(side(q)===t||!hits(i,j))continue\n b[i]=0;b[j]=p\n if(!danger(t)){\n const attack=danger(3-t)\n const score=value[kind(q)]+(attack?9:0)+4-Math.abs(x(j)-4)+Math.abs(y(j)-y(i))*.1+(kind(p)===2?2:0)\n options.push({index:i*90+j,score,reason:names[p]+(q?'吃'+names[q]:'调位')+(attack?'，将军':check?'，解将':'')})\n }\n b[i]=p;b[j]=q\n }\n}\nconst repeat=input.history.filter(h=>h===b.join(',')).length>=2\nreturn {cells:b,turn:t,options,winner:!options.length?3-t:repeat?3:0,detail:!options.length?check?'将死':'困毙':repeat?'同形三次和棋':check?'将军':''}\n",
+  "analyze": "const a=input.options.sort((a,b)=>b.score-a.score),candidates=a.slice(0,6)\nif(a.length>6)candidates.push(a[Math.max(6,Math.floor(a.length*.6))])\nconst pass=a.find(o=>o.index===input.pass)\nif(pass&&!candidates.includes(pass))candidates.push(pass)\nreturn {candidates}"
+}

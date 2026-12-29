@@ -1,0 +1,45 @@
+{
+  "id": "soulstage.skill.fatigue",
+  "version": "0.1.0",
+  "name": "疲劳与困意",
+  "description": "结合当地时刻、睡眠时长和活动消耗感知疲劳，休息能恢复精力。",
+  "scope": "character",
+  "requires": {},
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "format": "SoulStage/addon/1",
+  "entry": "extension",
+  "events": [
+    "onTick",
+    "beforeThink",
+    "onLife",
+    "invoke",
+    "onSleep",
+    "onWake"
+  ],
+  "permissions": [
+    "environment",
+    "storage",
+    "senses",
+    "life"
+  ],
+  "keywords": [
+    "困意",
+    "疲劳",
+    "睡觉",
+    "精力",
+    "休息"
+  ],
+  "defaults": {
+    "initialFatigue": 18,
+    "growthPerHour": 4.8,
+    "sleepRecovery": 11,
+    "sleepPeakHour": 2,
+    "highThreshold": 60,
+    "veryHighThreshold": 85
+  },
+  "body": "const s=input.state,c=input.config;\nconst pref=(k,v)=>Number.isFinite(c[k])?Math.max(0,Math.min(100,c[k])):v;\nconst clamp=v=>Math.max(0,Math.min(100,v));\nconst e=input.life||{};\nconst h=Math.max(0,Math.min(48,(input.now-(s.at??input.now))/3600000));\nconst sleeping=s.sleeping??input.environment.asleep;\nconst rate=pref('growthPerHour',4.8);\nlet value=clamp((s.fatigue??pref('initialFatigue',18))+h*(sleeping?-pref('sleepRecovery',11):rate));\nif(input.event==='onLife'){\n const amount=Math.min(1,Math.max(0,e.amount??1));\n if(e.kind==='walk')value=clamp(value+1.3);if(e.kind==='rest')value=clamp(value-(e.minutes||0)*0.5);if(e.kind==='work')value=clamp(value+(e.minutes||0)*0.18);\n}\nlet feeling=value;\nconst hour=input.environment.hour??12;const peak=pref('sleepPeakHour',2)%24;const rhythm=Math.cos((hour-peak)*Math.PI/12);feeling=clamp(value+Math.max(0,rhythm)*14);\nconst result={metrics:{fatigue:feeling},state:{fatigue:value,at:input.now,sleeping:input.event==='onSleep'?true:input.event==='onWake'?false:input.environment.asleep}};\nif(input.event==='beforeThink'||input.event==='onTick'||input.event==='onLife') result.senses=feeling>=pref('veryHighThreshold',85)?['眼皮发沉，身体很疲惫。']:feeling>=pref('highThreshold',60)?['身上有些累，注意力开始分散。']:[];\nif(input.event==='invoke')result.answer='疲劳程度：'+Math.round(feeling)+'/100。仅查询，实际行动完成后状态才会变化。';\nreturn result;",
+  "usage": "随时间自动变化，可以问角色累不累。困意只作为感受，由角色决定是否休息或睡觉。"
+}

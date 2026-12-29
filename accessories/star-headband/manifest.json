@@ -1,0 +1,26 @@
+{
+  "type": "accessory",
+  "id": "soulstage.accessory.whale.star-headband",
+  "name": "星星发箍",
+  "characterId": "soulstage.character.whale",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "description": "大肥鱼的配饰，包含 Live2D 与积木版适配。",
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "variants": {
+    "soulstage.skin.whale.original": {
+      "renderer": "live2d"
+    },
+    "soulstage.skin.whale.block": {
+      "renderer": "three",
+      "rigId": "soulstage.rig.brick-v1"
+    }
+  },
+  "path": "star-headband.accessory.soulstage",
+  "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」或在对话中提出搭配。",
+  "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+  "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。"
+}

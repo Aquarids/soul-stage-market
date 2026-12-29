@@ -1,0 +1,22 @@
+{
+  "type": "skin",
+  "id": "soulstage.skin.whale.block",
+  "name": "大肥鱼积木版",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "description": "大肥鱼的三维积木皮肤，自带原装女仆造型、蓝发与鲸尾。其他衣服可从服装分类添加。",
+  "tags": [
+    "小鲸鲸",
+    "大肥鱼"
+  ],
+  "path": "whale-3d.skin.soulstage",
+  "usage": "先从角色分类添加大肥鱼。安装本皮肤后，在对话页切到 3D 世界，点击人物 3D。也可在「角色 → 切换皮肤」中选择。",
+  "models": "使用本地 3D 渲染，不需要图像模型。",
+  "reads": "积木角色模型、骨架、默认服装，不包含身份档案与记忆。",
+  "worlds": [
+    "3d"
+  ],
+  "characterId": "soulstage.character.whale",
+  "rigId": "soulstage.rig.brick-v1",
+  "renderer": "three"
+}

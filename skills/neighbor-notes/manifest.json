@@ -1,0 +1,22 @@
+{
+  "id": "soulstage.skill.neighbor-notes",
+  "version": "0.1.0",
+  "name": "邻里往来",
+  "description": "为每位居民分别记录在场遇见、交谈和收到礼物的次数。",
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "requires": {},
+  "scope": "character",
+  "usage": "加入共享世界后自动触发。同场居民交谈、来访和赠礼时提供往来提示。",
+  "type": "skill",
+  "path": "neighbor-notes.addon.json",
+  "author": "soul stage",
+  "tags": [
+    "社交",
+    "邻居"
+  ],
+  "models": "计数无需模型，角色主动回应使用灵魂模型。",
+  "reads": "仅读取共享世界事件类型、角色标识、昵称和地点，不读取对话正文。"
+}

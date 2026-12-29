@@ -1,0 +1,33 @@
+{
+  "type": "skill",
+  "id": "soulstage.skill.hunger",
+  "name": "持久饥饿系统",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "description": "饥饿随时间和活动变化，睡眠时增长较慢。只有实际消耗食物才恢复。",
+  "scope": "character",
+  "requires": {},
+  "tags": [
+    "饥饿",
+    "饿",
+    "吃饭",
+    "吃点心",
+    "进食",
+    "饱腹"
+  ],
+  "path": "hunger.addon.json",
+  "usage": "启用后自动生效。可询问饥饿程度。到店取食、做饭后用背包食物，或在对话中实际进食。仅提到食物不会改变状态。",
+  "models": "本地更新，无需额外模型。角色自主决定行动时使用灵魂对话模型。",
+  "reads": "仅读取角色自身的上次状态、经过时间、睡眠与已完成动作，不读聊天记录。",
+  "menu": [
+    {
+      "category": "character",
+      "label": "问问饿不饿",
+      "request": "你现在饿不饿？"
+    }
+  ],
+  "worlds": [
+    "2d",
+    "3d"
+  ]
+}

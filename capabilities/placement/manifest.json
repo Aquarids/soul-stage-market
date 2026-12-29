@@ -1,0 +1,17 @@
+{
+  "type": "capability",
+  "id": "soulstage.capability.placement",
+  "name": "场景物件定位",
+  "version": "0.1.0",
+  "minPlatform": "0.1.0",
+  "author": "soul stage",
+  "description": "根据物件轮廓和支撑位置校正场景摆放。",
+  "kind": "placement",
+  "path": "placement.capability.json",
+  "usage": "安装后，在载入含可定位物件的分层场景时自动运行。可以查看地面摆件是否落地、吊挂物是否对齐顶部。画在背景里的固定物件不会单独移动。",
+  "models": "补丁在本地执行，无需配置自进化模型。",
+  "reads": "读取物件边界、可见像素范围、安装方式、动作类型、物件描述和地面高度，计算位置与尺寸。",
+  "worlds": [
+    "2d"
+  ]
+}

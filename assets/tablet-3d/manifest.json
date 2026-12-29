@@ -1,0 +1,22 @@
+{
+  "id": "soulstage.asset.tablet-3d",
+  "name": "海盐蓝平板 · 3D",
+  "version": "0.1.0",
+  "worlds": [
+    "3d"
+  ],
+  "requires": {},
+  "description": "为随身平板提供机身、边框、屏幕、文字及提示色。",
+  "type": "asset",
+  "author": "soul stage",
+  "path": "tablet-3d.addon.json",
+  "tags": [
+    "平板",
+    "屏幕",
+    "检索",
+    "观看视频"
+  ],
+  "usage": "和对应维度的随身平板一起安装，启用后自动加载。",
+  "models": "无需模型。",
+  "reads": "只定义外观，不读取数据。"
+}

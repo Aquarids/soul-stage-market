@@ -1,0 +1,41 @@
+{
+  "id": "soulstage.skill.daily-activities",
+  "version": "0.1.0",
+  "name": "日常起居",
+  "description": "根据现场物件提供做饭、备饮、洗漱、读书、工作与休息。角色决定做什么、做多久。",
+  "scope": "character",
+  "requires": {},
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "format": "SoulStage/addon/1",
+  "entry": "extension",
+  "events": [
+    "opportunities"
+  ],
+  "permissions": [
+    "objects",
+    "life"
+  ],
+  "keywords": [
+    "做饭",
+    "洗澡",
+    "阅读",
+    "工作",
+    "休息",
+    "起居",
+    "备饮"
+  ],
+  "defaults": {
+    "drink": 1,
+    "cook": 20,
+    "wash": 12,
+    "read": 25,
+    "work": 45,
+    "rest": 15,
+    "prepare": 5
+  },
+  "body": "const activities=[];\nfor(const o of input.objects){\n for(const [kind,title,pattern,minutes] of [\n ['drink','接水喝',/水槽|饮水机|饮水台|净水器/,1],\n ['prepare','烧水',/灶台|炉灶|热水壶|饮水机/,5],\n ['cook','做饭',/灶台|炉灶|料理台|烹饪台/,20],\n ['wash','洗漱',/洗手台|盥洗|洗漱台/,5],\n ['wash','泡澡',/浴缸|浴池/,15],\n ['read','读书',/书柜|书架|阅览|书桌/,25],\n ['work','处理手头的工作',/工作台|办公桌|书桌|写字台|茶几/,45],\n ['rest','歇一会儿',/沙发|长椅|躺椅|床$|树下|观海/,15]\n ]){\n  if(!pattern.test(o.name))continue;\n  activities.push({objectId:o.id,kind,title,minutes:Math.max(1,Math.min(180,Number(input.config[kind])||minutes)),...(kind==='cook'?{product:'家常饭'}:kind==='prepare'?{product:'温开水',productType:'drink'}:{})});\n }\n}\nreturn {activities:activities.slice(0,20)};",
+  "usage": "在共享世界开启自主活动。灶台可做饭、烧水，水槽可直接喝水。准备好的食物和水进入背包，能自己吃喝、送给同伴或放到台面上。离开或中止不会获得产物。"
+}

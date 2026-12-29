@@ -1,0 +1,26 @@
+{
+  "type": "scene",
+  "id": "soulstage.scene.normal.bistro",
+  "name": "街角小馆",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "description": "奥克兰街角的温馨小餐馆，转角玻璃窗迎入夏日午间的明亮自然光，浅木地板中央留有宽敞的站立区。",
+  "scene": {
+    "indoor": true,
+    "weather": [
+      "clear",
+      "cloudy",
+      "rain"
+    ],
+    "seasons": [],
+    "objects": 1
+  },
+  "path": "bistro.scene.soulstage",
+  "usage": "安装 Normal 后在世界或对话页选择对应地点。同一世界内的角色共享场景，私人住宅按住户区分。",
+  "models": "安装和显示现有场景无需模型。聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。",
+  "reads": "读取小馆背景、角色站位、窗格位置、场景天气和物件布局。",
+  "worlds": [
+    "2d"
+  ],
+  "worldId": "soulstage.world.normal"
+}

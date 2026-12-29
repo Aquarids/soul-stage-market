@@ -1,0 +1,20 @@
+{
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.tablet-3d",
+  "name": "随身平板 · 3D",
+  "version": "0.1.0",
+  "worlds": [
+    "3d"
+  ],
+  "requires": {
+    "soulstage.asset.tablet-3d": "0.1.0"
+  },
+  "description": "显示角色实际使用的检索词、网页来源、视频片段和阅读记录。",
+  "entry": "display",
+  "asset": "soulstage.asset.tablet-3d",
+  "channels": [
+    "search",
+    "video",
+    "reading"
+  ]
+}

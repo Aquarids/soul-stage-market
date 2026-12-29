@@ -1,0 +1,22 @@
+{
+  "id": "soulstage.asset.landlord-classic",
+  "name": "青松牌桌",
+  "version": "0.1.0",
+  "description": "三人斗地主的深青绒面牌桌、扑克牌花色、大小王与地主标记。",
+  "worlds": [
+    "3d"
+  ],
+  "scope": "world",
+  "requires": {},
+  "type": "asset",
+  "author": "soul stage",
+  "tags": [
+    "斗地主",
+    "多人互动",
+    "共享世界"
+  ],
+  "path": "landlord-classic.addon.json",
+  "usage": "安装斗地主技能后在共享世界开桌时自动使用。",
+  "models": "无需模型。",
+  "reads": "只提供视觉素材，不读取对话或手牌。"
+}

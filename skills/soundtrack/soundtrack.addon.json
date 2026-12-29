@@ -1,0 +1,13 @@
+{
+  "description": "按场景和心情创作纯音乐，在音箱播放。",
+  "entry": "compose",
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.soundtrack",
+  "name": "创作配乐",
+  "requires": {},
+  "version": "0.1.0",
+  "worlds": [
+    "2d",
+    "3d"
+  ]
+}

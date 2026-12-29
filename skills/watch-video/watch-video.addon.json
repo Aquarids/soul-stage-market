@@ -1,0 +1,13 @@
+{
+  "description": "查看本地 MP4 和支持的公开视频链接。",
+  "entry": "watch_video",
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.video",
+  "name": "观看视频",
+  "requires": {},
+  "version": "0.1.0",
+  "worlds": [
+    "2d",
+    "3d"
+  ]
+}

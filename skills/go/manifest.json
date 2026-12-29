@@ -1,0 +1,29 @@
+{
+  "id": "soulstage.skill.go",
+  "version": "0.1.0",
+  "name": "围棋",
+  "worlds": [
+    "2d"
+  ],
+  "requires": {
+    "soulstage.asset.go-classic": "0.1.0"
+  },
+  "description": "九路棋盘，黑先白贴 7.5 目。禁自杀与全局同形再现。双方连续停一手后按盘面活子和围空计分，死子请先提净。",
+  "type": "skill",
+  "author": "soul stage",
+  "path": "go.addon.json",
+  "tags": [
+    "围棋",
+    "九路围棋"
+  ],
+  "usage": "在互动菜单选择「下围棋」，或说「我们来下围棋吧」。九路棋盘，黑先白贴 7.5 目。禁自杀与全局同形再现。双方连续停一手后按盘面活子和围空计分，死子请先提净。",
+  "models": "需要天理通用和灵魂对话模型。规则在本地运行。",
+  "reads": "读取当前棋局、轮次和候选走法，记录棋谱和战绩。",
+  "menu": [
+    {
+      "category": "interaction",
+      "label": "下围棋",
+      "request": "一起玩「围棋」"
+    }
+  ]
+}

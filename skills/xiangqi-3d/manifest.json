@@ -1,0 +1,29 @@
+{
+  "id": "soulstage.skill.xiangqi-3d",
+  "version": "0.1.0",
+  "name": "中国象棋 · 3D",
+  "worlds": [
+    "3d"
+  ],
+  "requires": {
+    "soulstage.asset.xiangqi-classic-3d": "0.1.0"
+  },
+  "description": "你执红先行，先选棋子再点亮起的落点。支持将军、将死、困毙，三次同形按和棋处理。",
+  "type": "skill",
+  "author": "soul stage",
+  "path": "xiangqi-3d.addon.json",
+  "tags": [
+    "中国象棋",
+    "象棋"
+  ],
+  "usage": "在互动菜单选择「下中国象棋」，或说「我们来下中国象棋吧」。你执红先行，先选棋子再点亮起的落点。支持将军、将死、困毙，三次同形按和棋处理。",
+  "models": "需要天理通用和灵魂对话模型。规则在本地运行。",
+  "reads": "读取当前棋局、轮次和候选走法，记录棋谱和战绩。",
+  "menu": [
+    {
+      "category": "interaction",
+      "label": "下中国象棋",
+      "request": "一起玩「中国象棋 · 3D」"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "soulstage.skill.neighbor-notes",
+  "version": "0.1.0",
+  "name": "邻里往来",
+  "description": "为每位居民分别记录在场遇见、交谈和收到礼物的次数。",
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "requires": {},
+  "scope": "character",
+  "usage": "加入共享世界后自动触发。同场居民交谈、来访和赠礼时提供往来提示。",
+  "entry": "extension",
+  "format": "SoulStage/addon/1",
+  "events": [
+    "onSocial"
+  ],
+  "keywords": [
+    "邻里",
+    "往来"
+  ],
+  "permissions": [
+    "social",
+    "storage",
+    "senses"
+  ],
+  "body": "const e=input.social\nif(!e||e.self||e.actor==='user')return {}\nconst state=input.state??{},k=e.actor\nconst counts=state[k]??{visit:0,gift:0,speech:0}\ncounts[e.kind]++\nstate[k]=counts\nreturn {state,senses:[e.name+'与你的往来记录：来访相关事件 '+counts.visit+' 次，同场发言 '+counts.speech+' 次，赠礼 '+counts.gift+' 次。']}"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "soulstage.skill.thirst",
+  "version": "0.1.0",
+  "name": "口渴感知",
+  "description": "感知缺水情况，走动增加口渴，喝到水或饮料后缓解。",
+  "scope": "character",
+  "requires": {},
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "format": "SoulStage/addon/1",
+  "entry": "extension",
+  "events": [
+    "onTick",
+    "beforeThink",
+    "onLife",
+    "invoke",
+    "onSleep",
+    "onWake"
+  ],
+  "permissions": [
+    "environment",
+    "storage",
+    "senses",
+    "life"
+  ],
+  "keywords": [
+    "口渴",
+    "喝水",
+    "饮料",
+    "补水"
+  ],
+  "defaults": {
+    "initialThirst": 15,
+    "growthPerHour": 11,
+    "sleepMultiplier": 0.3,
+    "highThreshold": 60,
+    "veryHighThreshold": 85,
+    "drinkReduction": 48
+  },
+  "body": "const s=input.state,c=input.config;\nconst pref=(k,v)=>Number.isFinite(c[k])?Math.max(0,Math.min(100,c[k])):v;\nconst clamp=v=>Math.max(0,Math.min(100,v));\nconst e=input.life||{};\nconst h=Math.max(0,Math.min(48,(input.now-(s.at??input.now))/3600000));\nconst sleeping=s.sleeping??input.environment.asleep;\nconst rate=pref('growthPerHour',11);\nlet value=clamp((s.thirst??pref('initialThirst',15))+h*(rate*(sleeping?Math.min(1,pref('sleepMultiplier',0.4)):1)));\nif(input.event==='onLife'){\n const amount=Math.min(1,Math.max(0,e.amount??1));\n if(e.kind==='drink')value=clamp(value-pref('drinkReduction',48)*amount);if(e.kind==='walk')value=clamp(value+1.2);\n}\nlet feeling=value;\n\nconst result={metrics:{thirst:feeling},state:{thirst:value,at:input.now,sleeping:input.event==='onSleep'?true:input.event==='onWake'?false:input.environment.asleep}};\nif(input.event==='beforeThink'||input.event==='onTick'||input.event==='onLife') result.senses=feeling>=pref('veryHighThreshold',85)?['很渴，嗓子发干。']:feeling>=pref('highThreshold',60)?['嘴里有点干。']:[];\nif(input.event==='invoke')result.answer='口渴程度：'+Math.round(feeling)+'/100。仅查询，实际行动完成后状态才会变化。';\nreturn result;",
+  "usage": "启用后自动生效。可以问角色渴不渴。角色用水杯喝水或喝背包中的饮料后会缓解口渴。"
+}

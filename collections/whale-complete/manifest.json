@@ -1,0 +1,32 @@
+{
+  "type": "collection",
+  "id": "soulstage.collection.whale.complete",
+  "name": "大肥鱼完整版",
+  "author": "soul stage",
+  "characterId": "soulstage.character.whale",
+  "description": "原版角色、积木皮肤、8 套额外穿搭和 3 款独立配饰。",
+  "version": "0.1.0",
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "requires": {
+    "soulstage.character.whale": "0.1.0",
+    "soulstage.skin.whale.block": "0.1.0",
+    "soulstage.outfit.whale.starry-pajamas": "0.1.0",
+    "soulstage.outfit.whale.starry-slippers": "0.1.0",
+    "soulstage.outfit.whale.black-nightdress": "0.1.0",
+    "soulstage.outfit.whale.casual": "0.1.0",
+    "soulstage.outfit.whale.after-rain": "0.1.0",
+    "soulstage.outfit.whale.silver-night": "0.1.0",
+    "soulstage.outfit.whale.lounge": "0.1.0",
+    "soulstage.outfit.whale.raincoat": "0.1.0",
+    "soulstage.accessory.whale.star-headband": "0.1.0",
+    "soulstage.accessory.whale.fluffy-slippers": "0.1.0",
+    "soulstage.accessory.whale.blue-sneakers": "0.1.0"
+  },
+  "path": "whale-complete.collection.soulstage",
+  "usage": "在线安装会一并下载所需包。选择已有大肥鱼添加资源，或创建一位新伙伴。",
+  "models": "安装无需模型，对话使用灵魂模型。",
+  "reads": "仅记录所需包的 ID 和最低版本，不附带任何个人数据。"
+}

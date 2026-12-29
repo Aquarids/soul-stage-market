@@ -1,0 +1,46 @@
+{
+  "id": "soulstage.asset.landlord-classic",
+  "name": "青松牌桌",
+  "version": "0.1.0",
+  "description": "三人斗地主的深青绒面牌桌、扑克牌花色、大小王与地主标记。",
+  "worlds": [
+    "3d"
+  ],
+  "scope": "world",
+  "requires": {},
+  "format": "SoulStage/addon/1",
+  "entry": "asset",
+  "layout": "landlord",
+  "theme": {
+    "felt": "#15584f",
+    "rail": "#0a3437",
+    "gold": "#ffda92",
+    "paper": "#fff9ec",
+    "red": "#bc383b",
+    "ink": "#162732",
+    "suits": [
+      "♠",
+      "♥",
+      "♣",
+      "♦"
+    ],
+    "ranks": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "J",
+      "Q",
+      "K",
+      "A",
+      "2",
+      "小王",
+      "大王"
+    ],
+    "badge": "地主"
+  }
+}

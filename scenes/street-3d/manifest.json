@@ -1,0 +1,24 @@
+{
+  "id": "soulstage.scene.normal.street-3d",
+  "name": "小吃街",
+  "description": "沿 50 米步行街探索十间店铺、五处长椅与五盏路灯，支持镜头跟随。",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "worlds": [
+    "3d"
+  ],
+  "type": "scene",
+  "path": "street-3d.scene.soulstage",
+  "scene": {
+    "indoor": false,
+    "weather": [
+      "clear"
+    ],
+    "seasons": [],
+    "objects": 20
+  },
+  "models": "WebGL 本地渲染，不需要生图模型。",
+  "usage": "安装 Normal 后在世界或对话页选择对应地点。场景加入世界后，同一世界的角色均可使用。",
+  "reads": "角色位置、物件和共享场景状态。",
+  "worldId": "soulstage.world.normal"
+}

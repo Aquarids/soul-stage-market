@@ -1,0 +1,22 @@
+{
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.asset.tablet",
+  "name": "墨紫平板 · 2D",
+  "version": "0.1.0",
+  "worlds": [
+    "2d"
+  ],
+  "requires": {},
+  "description": "为随身平板提供机身、边框、屏幕、文字及提示色。",
+  "entry": "asset",
+  "layout": "screen",
+  "shape": "round",
+  "theme": {
+    "frame": "#25223d",
+    "edge": "#9182aa",
+    "surface": "#f8f5fc",
+    "ink": "#2a2340",
+    "muted": "#675c7b",
+    "accent": "#6144ab"
+  }
+}

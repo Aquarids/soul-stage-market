@@ -1,0 +1,31 @@
+{
+  "id": "soulstage.skill.go",
+  "version": "0.1.0",
+  "name": "围棋",
+  "worlds": [
+    "2d"
+  ],
+  "requires": {
+    "soulstage.asset.go-classic": "0.1.0"
+  },
+  "description": "九路棋盘，黑先白贴 7.5 目。禁自杀与全局同形再现。双方连续停一手后按盘面活子和围空计分，死子请先提净。",
+  "format": "SoulStage/addon/1",
+  "entry": "activity",
+  "menu": [
+    {
+      "category": "interaction",
+      "label": "下围棋",
+      "request": "一起玩「围棋」"
+    }
+  ],
+  "keywords": [
+    "围棋",
+    "九路围棋"
+  ],
+  "usage": "在互动菜单选择「下围棋」，或说「我们来下围棋吧」。九路棋盘，黑先白贴 7.5 目。禁自杀与全局同形再现。双方连续停一手后按盘面活子和围空计分，死子请先提净。",
+  "size": 9,
+  "layout": "territory",
+  "asset": "soulstage.asset.go-classic",
+  "rules": "const b=input.cells?.slice()??Array(81).fill(0),t=input.turn??1,i=input.index\nconst next=i==null?t:3-t\nconst neighbors=Array.from({length:81},(_,j)=>[j>=9?j-9:-1,j<72?j+9:-1,j%9?j-1:-1,j%9<8?j+1:-1].filter(n=>n>=0))\nfunction group(c,j){\n const stones=new Set([j]),edge=new Set(),lib=new Set()\n for(const k of stones)for(const n of neighbors[k]){\n if(c[n]===c[j])stones.add(n)\n else if(!c[n])lib.add(n)\n else edge.add(c[n])\n }\n return {stones,edge,lib}\n}\nfunction play(c,j,s){\n c[j]=s\n let take=0,save=0\n for(const n of neighbors[j])if(c[n]===3-s){\n const g=group(c,n)\n if(!g.lib.size){for(const p of g.stones)c[p]=0;take+=g.stones.size}\n else if(g.lib.size===1)save++\n }\n const libs=group(c,j).lib.size\n if(!libs||input.history.includes(c.join(',')))return null\n const x=j%9,y=Math.floor(j/9)\n const score=take*30+save*5+libs*2-(libs===1?15:0)-Math.abs(x-4)*.4-Math.abs(y-4)*.4\n return {index:j,score,reason:take?'提取'+take+'子':save?'叫吃':libs===1?'自紧一气':'布局，保留'+libs+'气'}\n}\nif(i!=null&&i!==81)play(b,i,t)\nlet winner=0,detail=''\nconst options=[]\nif(i===81&&input.last===81){\n const points=[0,0,7.5],seen=new Set()\n for(let j=0;j<81;j++){\n if(b[j])points[b[j]]++\n else if(!seen.has(j)){\n const {stones,edge}=group(b,j)\n for(const n of stones)seen.add(n)\n if(edge.size===1)points[[...edge][0]]+=stones.size\n }\n }\n winner=points[1]>points[2]?1:2\n detail='黑 '+points[1]+' · 白 '+points[2]+'（含贴目）'\n}else{\n for(let j=0;j<81;j++)if(!b[j]){\n const choice=play(b.slice(),j,next)\n if(choice)options.push(choice)\n }\n options.push({index:81,score:i===81?12:0,reason:i===81?'停一手，双方数子结算':'停一手'})\n}\nreturn {cells:b,turn:next,winner,detail,options}\n",
+  "analyze": "const a=input.options.sort((a,b)=>b.score-a.score),candidates=a.slice(0,6)\nif(a.length>6)candidates.push(a[Math.max(6,Math.floor(a.length*.6))])\nconst pass=a.find(o=>o.index===input.pass)\nif(pass&&!candidates.includes(pass))candidates.push(pass)\nreturn {candidates}"
+}

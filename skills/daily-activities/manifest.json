@@ -1,0 +1,27 @@
+{
+  "id": "soulstage.skill.daily-activities",
+  "version": "0.1.0",
+  "name": "日常起居",
+  "description": "根据现场物件提供做饭、备饮、洗漱、读书、工作与休息。角色决定做什么、做多久。",
+  "scope": "character",
+  "requires": {},
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "type": "skill",
+  "author": "soul stage",
+  "tags": [
+    "做饭",
+    "洗澡",
+    "阅读",
+    "工作",
+    "休息",
+    "起居",
+    "备饮"
+  ],
+  "path": "daily-activities.addon.json",
+  "usage": "在共享世界开启自主活动。灶台可做饭、烧水，水槽可直接喝水。准备好的食物和水进入背包，能自己吃喝、送给同伴或放到台面上。离开或中止不会获得产物。",
+  "models": "本地更新，无需额外模型。角色自主决定行动时使用灵魂对话模型。",
+  "reads": "读取可接近物件的编号、名称和时长设置，不读对话和私人计划。"
+}

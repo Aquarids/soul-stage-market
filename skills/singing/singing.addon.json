@@ -1,0 +1,13 @@
+{
+  "description": "让角色演唱原创短句。",
+  "entry": "sing",
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.singing",
+  "name": "唱歌",
+  "requires": {},
+  "version": "0.1.0",
+  "worlds": [
+    "2d",
+    "3d"
+  ]
+}

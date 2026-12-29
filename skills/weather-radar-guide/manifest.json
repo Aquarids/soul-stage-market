@@ -1,0 +1,23 @@
+{
+  "type": "skill",
+  "id": "soulstage.skill.weather-radar-guide",
+  "name": "如何看懂天气雷达图判断降雨何时停",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "description": "说明如何根据雷达回波移动方向和速度估计雨停时间。",
+  "scope": "character",
+  "requires": {},
+  "tags": [
+    "天气雷达读图指南",
+    "知识指南",
+    "如何看懂天气雷达图判断降雨何时停"
+  ],
+  "path": "weather-radar-guide.addon.json",
+  "usage": "在聊天中问「怎么看雷达图，估计这场雨还要下多久？」角色可解释怎样根据回波位置和移动速度估算时间。",
+  "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。这条知识无需额外模型。",
+  "reads": "只使用包内的读图方法，不获取你的位置、实时雷达图或降雨实况。",
+  "worlds": [
+    "2d",
+    "3d"
+  ]
+}

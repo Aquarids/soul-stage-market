@@ -1,0 +1,25 @@
+{
+  "id": "soulstage.skill.fatigue",
+  "version": "0.1.0",
+  "name": "疲劳与困意",
+  "description": "结合当地时刻、睡眠时长和活动消耗感知疲劳，休息能恢复精力。",
+  "scope": "character",
+  "requires": {},
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "type": "skill",
+  "author": "soul stage",
+  "tags": [
+    "困意",
+    "疲劳",
+    "睡觉",
+    "精力",
+    "休息"
+  ],
+  "path": "fatigue.addon.json",
+  "usage": "随时间自动变化，可以问角色累不累。困意只作为感受，由角色决定是否休息或睡觉。",
+  "models": "本地更新，无需额外模型。角色自主决定行动时使用灵魂对话模型。",
+  "reads": "仅读取角色自身的上次状态、经过时间、睡眠与已完成动作，不读聊天记录。还读取当前小时。"
+}

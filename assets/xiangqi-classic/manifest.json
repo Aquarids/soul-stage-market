@@ -1,0 +1,20 @@
+{
+  "id": "soulstage.asset.xiangqi-classic",
+  "version": "0.1.0",
+  "name": "楚河汉界棋具",
+  "worlds": [
+    "2d"
+  ],
+  "requires": {},
+  "description": "中国象棋的棋盘、棋子、定位标记和落子音色。",
+  "type": "asset",
+  "author": "soul stage",
+  "path": "xiangqi-classic.addon.json",
+  "tags": [
+    "中国象棋",
+    "象棋"
+  ],
+  "usage": "安装对应的中国象棋技能后，进入对局自动使用。",
+  "models": "无需模型。",
+  "reads": "仅提供外观与音色，不读取角色数据。"
+}

@@ -1,0 +1,19 @@
+{
+  "description": "",
+  "entry": "skill",
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.clothing-design-guide",
+  "name": "衣服设计与制作方法",
+  "requires": {},
+  "steps": [
+    {
+      "op": "emit",
+      "out": "answer",
+      "value": "服装设计与制作流程：确定款式和面料→量体→制版并预留缝份→排料裁剪→缝制拼接→试穿修改→整烫定型。注意面料缩水率和纹理方向，初学者可从松紧腰半身裙或围裙开始练习。"
+    }
+  ],
+  "version": "0.1.0",
+  "worlds": [
+    "2d"
+  ]
+}

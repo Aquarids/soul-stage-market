@@ -1,0 +1,142 @@
+import {readdirSync,readFileSync,statSync,writeFileSync,createReadStream} from "node:fs"
+import {createGunzip,gzipSync} from "node:zlib"
+import {Readable} from "node:stream"
+import {fileURLToPath} from "node:url"
+process.chdir(fileURLToPath(new URL(".",import.meta.url)))
+const folders={asset:"assets",skill:"skills",capability:"capabilities",character:"characters",skin:"skins",outfit:"outfits",accessory:"accessories",collection:"collections",scene:"scenes",world:"worlds"}
+const version=/^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/
+const id=/^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/
+const filename=/^[a-zA-Z0-9_][a-zA-Z0-9._-]*$/u
+const items=[],known=new Map()
+const json=path=>JSON.parse(readFileSync(path,"utf8"))
+async function header(paths){
+ const chunks=async function*(){ for(const file of paths)yield* createReadStream(file) }
+ const input=Readable.from(chunks()),stream=input.pipe(createGunzip())
+ let data=Buffer.alloc(0)
+ try{
+ for await(const b of stream){
+ data=Buffer.concat([data,b])
+ if(data.length<4)continue
+ const length=data.readUInt32BE(0)
+ if(length>8*1024*1024)throw Error("包头过大")
+ if(data.length>=length+4)return JSON.parse(data.subarray(4,4+length)).addon
+ }
+ throw Error("包头不完整")
+ }finally{input.destroy();stream.destroy()}
+}
+for(const [type,dir] of Object.entries(folders)){
+ for(const entry of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name,"en"))){
+ if(!entry.isDirectory()||entry.name.startsWith("."))continue
+ const folder=dir+"/"+entry.name+"/"
+ const check=(ok,field)=>{if(!ok)throw Error(folder+" 检查失败 "+field)}
+ const m=json(folder+"manifest.json")
+ check(Array.isArray(m.worlds)&&m.worlds.length&&m.worlds.every(v=>["2d","3d"].includes(v))&&new Set(m.worlds).size===m.worlds.length&&(!["asset","character","skin","scene"].includes(type)||m.worlds.length===1),"worlds")
+ check(filename.test(entry.name),"目录名")
+ if(type==="skill"||type==="asset")check(/^[a-z][a-z0-9-]*$/.test(entry.name)&&m.path===entry.name+".addon.json","技能使用英文短名，文件名与目录名保持一致")
+ check(typeof m.id==="string"&&m.id.length<=96&&id.test(m.id)&&!known.has(m.id),"id")
+ check(m.type===type&&version.test(m.version),"type / version")
+ for(const [key,max] of [["name",80],["author",80],["description",300]])check(typeof m[key]==="string"&&m[key].trim()&&m[key].length<=max,key)
+ if(m.tags)check(Array.isArray(m.tags)&&m.tags.length<=16&&m.tags.every(t=>typeof t==="string"&&t.trim()&&t.length<=40),"tags")
+ if(m.menu!==undefined){
+   check(type==="skill"&&Array.isArray(m.menu)&&m.menu.length<=8,"menu")
+   const labels=new Set()
+   const valid=(s,n)=>typeof s==="string"&&s.trim()&&s.length<=n&&!/[\r\n\0]/.test(s)
+   for(const row of m.menu){
+     check(["character","interaction","scene","audio"].includes(row?.category)&&valid(row.label,24)&&valid(row.request,160)&&(row.input===undefined||valid(row.input,50)),"菜单入口")
+     const key=row.category+":"+row.label.trim()
+     check(!labels.has(key),"菜单按钮重名")
+     labels.add(key)
+   }
+ }
+ if(m.id.startsWith("soulstage."))check(m.author==="soul stage" && m.id.startsWith("soulstage."+type+"."),"官方包命名")
+ if(type==="world"){
+  check(m.path===entry.name+".world.soulstage" && m.world?.setting?.trim() && m.requires?.[m.world.home] && m.requires?.[m.world.town],"世界清单")
+  check(["visitor","strict","native"].includes(m.world.entry??"visitor"),"准入模式")
+  if(m.world.entry==="strict")check(Array.isArray(m.world.allowedCharacters)&&m.world.allowedCharacters.length>0,"允许入住的角色包")
+  if(m.world.entry==="native")check(m.world.origin?.hometown?.trim()&&m.world.origin?.occupation?.trim(),"原生身份的故乡和职业")
+  const frame=v=>{const b=Buffer.from(JSON.stringify(v)),n=Buffer.alloc(4);n.writeUInt32BE(b.length);return Buffer.concat([n,b])}
+  const content=gzipSync(Buffer.concat([frame({format:"SoulStage/world/1",addon:m}),frame({end:0})]))
+  if(!process.argv.includes("--check"))writeFileSync(folder+m.path,content)
+ }
+
+ const paths=[m.path].flat()
+ check(paths.length>0&&paths.length<=64&&new Set(paths).size===paths.length,"path")
+ let size=0
+ const files=paths.map(name=>{
+ check(typeof name==="string"&&filename.test(name),"文件名")
+ const path=folder+name,stat=statSync(path)
+ check(stat.isFile()&&stat.size&&stat.size<=50*1024*1024,"分片大小")
+ size+=stat.size
+ return path
+ })
+ const code=type==="skill"||type==="asset"||type==="capability"
+ if(code)check(files.length===1 && typeof m.path==="string" && m.path.endsWith(type==="capability"?".capability.json":".addon.json")&&size<=(type==="capability"?2097152:65536),"代码包")
+ const body=code?json(files[0]):await header(files)
+ check(JSON.stringify(body.worlds)===JSON.stringify(m.worlds),"worlds 与包不一致")
+ check(["id","version","name"].every(k=>body?.[k]===m[k]),"清单与包信息不一致")
+ if(code)check(m.minPlatform===body.minPlatform&&(m.minPlatform===undefined||version.test(m.minPlatform)),"最低平台版本")
+ if(type==="asset"){
+ check(body.format==="SoulStage/addon/1"&&body.entry==="asset"&&body.theme&&!body.body&&!Object.keys(body.requires??{}).length,"素材格式")
+ }else if(type==="skill"){
+ check(body.entry!=="asset","素材请放入 assets")
+ if(body.entry==="display"){
+  const asset=known.get(body.asset)
+  check(asset?.type==="asset"&&body.requires?.[body.asset]&&json(asset.path).layout==="screen","平板素材依赖")
+  check(Array.isArray(body.channels)&&body.channels.length&&body.channels.every(v=>["search","reading","video"].includes(v)),"平板活动类型")
+ }
+ if(body.entry==="activity")check(known.get(body.asset)?.type==="asset"&&body.requires?.[body.asset],"互动素材依赖")
+ check(body.format==="SoulStage/addon/1" && (body.scope??"character")===(m.scope??"character"),"技能格式或作用域")
+ check(JSON.stringify(body.requires??{})===JSON.stringify(m.requires??{}),"依赖与包不一致")
+
+ }else if(type==="capability"){
+ check(body.format==="SoulStage/checkpoint/1"&&body.extensions?.length===1&&m.kind===body.extensions[0].kind&&m.name===body.extensions[0].title,"基础能力")
+ }else check(body.type===type,"资源类型")
+ if(type==="scene")check(id.test(m.worldId)&&body.worldId===m.worldId,"场景所属世界")
+ if(type==="world")check(JSON.stringify(m)===JSON.stringify(body),"世界清单与包不一致")
+ if(type==="skin")check(known.get(m.characterId)?.type==="character"&&body.characterId===m.characterId&&id.test(m.rigId)&&m.rigId===body.rigId&&m.renderer===body.renderer&&m.renderer==="three"&&m.worlds[0]==="3d","皮肤关联或渲染器")
+ if(type==="character")check(m.id===m.characterId&&body.characterId===m.id&&m.worlds.every(w=>id.test(m.defaultSkins?.[w])),"角色标识或初始皮肤")
+ if(["accessory","outfit","collection"].includes(type)){
+  check(known.get(m.characterId)?.type==="character"&&body.characterId===m.characterId,"所属角色")
+  if(type==="collection")check(Object.keys(m.requires??{}).length>0&&JSON.stringify(body.requires)===JSON.stringify(m.requires),"整合包依赖")
+  else{
+   const defaults=Object.values(known.get(m.characterId).defaultSkins??{})
+   check(JSON.stringify(m.variants)===JSON.stringify(body.variants)&&Object.keys(m.variants).length>0,"服装适配")
+   for(const [key,v] of Object.entries(m.variants))check((defaults.includes(key)&&v.renderer==="live2d")||(known.get(key)?.type==="skin"&&known.get(key).characterId===m.characterId&&known.get(key).rigId===v.rigId&&known.get(key).renderer===v.renderer),"皮肤或骨架")
+  }
+ }
+ const item={...m,path:Array.isArray(m.path)?files:files[0],size}
+ if(body.scene)item.scene=body.scene
+ known.set(m.id,item);items.push(item)
+ for(const key of ["usage","models","reads"])check(typeof m[key]==="string"&&m[key].trim()&&m[key].length<=600,key)
+ const md=["# "+m.name,m.description,"适用维度　"+m.worlds.join(" / ").toUpperCase(),...(m.worldId?["所属世界　"+m.worldId]:[]),"## 如何使用",m.usage,"**模型配置**　"+m.models,"**读取的信息**　"+m.reads,"版本 "+m.version+" · "+m.author+" · `"+m.id+"`"].join("\n\n")+"\n"
+ if(process.argv.includes("--check"))check(readFileSync(folder+"README.md","utf8")===md,"README.md")
+ else writeFileSync(folder+"README.md",md)
+ }
+}
+const done=new Set()
+function visit(item,chain=[]){
+ if(done.has(item.id))return
+ if(chain.includes(item.id))throw Error("循环依赖 "+item.id)
+ for(const [key,min] of Object.entries(item.requires??{})){
+ const dep=known.get(key)
+ if(!dep||(item.type==="world"?(dep.type!=="scene"||dep.worldId!==item.id||!item.worlds.includes(dep.worlds[0])):item.type==="collection"?(!["character","outfit","skin","accessory"].includes(dep.type)||dep.characterId!==item.characterId):(!["skill","asset"].includes(dep.type)||!item.worlds.every(v=>dep.worlds.includes(v))))||!version.test(min)||dep.version.localeCompare(min,"en",{numeric:true})<0)throw Error("缺少依赖 "+key+" "+min)
+ visit(dep,[...chain,item.id])
+ }
+ done.add(item.id)
+}
+for(const item of items){
+ visit(item)
+ if(item.type==="world"){
+  const w=item.world,home=known.get(w.home),town=known.get(w.town)
+  if(home?.worlds[0]!=="3d"||!home.scene?.indoor||town?.scene?.kind!=="town")throw Error("世界需要匹配的住宅和小镇")
+  for(const id of Object.values(w.rooms??{}))if(!item.requires[id]||known.get(id)?.worlds[0]!=="2d")throw Error("缺少对应平面房间 "+id)
+ }
+ if(item.type==="scene"&&item.id.startsWith("soulstage.")&&known.get(item.worldId)?.type!=="world")throw Error("缺少场景所属世界 "+item.worldId)
+}
+
+const out=JSON.stringify({format:"SoulStage/catalog/1",version:"0.1.0",items},null,2)+"\n"
+if(Buffer.byteLength(out)>1024*1024)throw Error("目录超过 1 MB")
+if(process.argv.includes("--check")){
+ if(readFileSync("catalog.json","utf8")!==out)throw Error("请执行 node build.mjs 更新目录")
+}else writeFileSync("catalog.json",out)
+console.log(items.length+" packages")

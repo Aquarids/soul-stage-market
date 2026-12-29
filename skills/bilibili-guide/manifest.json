@@ -1,0 +1,23 @@
+{
+  "type": "skill",
+  "id": "soulstage.skill.bilibili-guide",
+  "name": "在哔哩哔哩搜索并观看视频的方法",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "description": "介绍如何在哔哩哔哩查找和观看视频。",
+  "scope": "character",
+  "requires": {},
+  "tags": [
+    "哔哩哔哩使用指南",
+    "知识指南",
+    "在哔哩哔哩搜索并观看视频的方法"
+  ],
+  "path": "bilibili-guide.addon.json",
+  "usage": "问角色「怎么在 B 站按 UP 主找视频？」即可询问操作方法。想让角色实际观看视频，请另装「观看视频」，再发送链接或 MP4。",
+  "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。这条知识无需额外模型。",
+  "reads": "只使用包内的搜索和播放说明，不访问 B 站，也不读取账号或观看记录。",
+  "worlds": [
+    "2d",
+    "3d"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "soulstage.asset.xiangqi-classic-3d",
+  "version": "0.1.0",
+  "name": "楚河汉界棋具 · 3D",
+  "worlds": [
+    "3d"
+  ],
+  "requires": {},
+  "description": "中国象棋的棋盘、棋子、定位标记和落子音色。",
+  "format": "SoulStage/addon/1",
+  "entry": "asset",
+  "theme": {
+    "wood": "#edca96",
+    "edge": "#613a27",
+    "grid": "#523626",
+    "accent": "#9c4112",
+    "first": "#ab251b",
+    "second": "#202a37",
+    "firstLight": "#636871",
+    "secondLight": "#fffaf4",
+    "pitch": 375,
+    "marks": []
+  }
+}

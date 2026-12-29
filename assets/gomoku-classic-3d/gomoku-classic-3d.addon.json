@@ -1,0 +1,34 @@
+{
+  "description": "深海蓝与贝壳白棋子，适配 3D 世界。",
+  "entry": "asset",
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.asset.gomoku-classic-3d",
+  "name": "海蓝 · 立体棋具",
+  "requires": {},
+  "theme": {
+    "accent": "#FBC46B",
+    "edge": "#143846",
+    "first": "#152337",
+    "firstLight": "#596B70",
+    "grid": "#244A54",
+    "marks": [
+      48,
+      52,
+      56,
+      108,
+      112,
+      116,
+      168,
+      172,
+      176
+    ],
+    "pitch": 528,
+    "second": "#F5EFE2",
+    "secondLight": "#FFFCF0",
+    "wood": "#78A7B1"
+  },
+  "version": "0.1.0",
+  "worlds": [
+    "3d"
+  ]
+}

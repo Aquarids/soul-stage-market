@@ -1,0 +1,28 @@
+{
+  "type": "skill",
+  "id": "soulstage.skill.singing",
+  "name": "唱歌",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "description": "让角色演唱原创短句。",
+  "scope": "character",
+  "requires": {},
+  "tags": [
+    "唱歌"
+  ],
+  "path": "singing.addon.json",
+  "usage": "打开对话页的角色声音，试着说「为今天下的第一场雪，唱两句你自己写的歌吧」。每次支持 1–4 行原创中文歌词，合计最多 60 字。",
+  "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。另需开启「灵魂 → 配乐与歌声」。歌声由音乐模型生成，音色可能与日常配音不同。",
+  "reads": "读取原创歌词、角色的声线类别、情绪、熄灯状态和可选的 `style` 设置。音乐服务收到歌词、演唱风格和声线类别。",
+  "menu": [
+    {
+      "category": "audio",
+      "label": "唱一小段",
+      "request": "想听你唱两句原创的歌。"
+    }
+  ],
+  "worlds": [
+    "2d",
+    "3d"
+  ]
+}

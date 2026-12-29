@@ -1,0 +1,34 @@
+{
+  "description": "以蜜色榧木为盘，深檀木包边，细褐棋线配朱砂印色与九枚星位。黑子呈青墨玉色，白子如温润羊脂玉，柔和高光衬托棋子质感。落子音采用沉静清脆的中频玉石叩木音色。",
+  "entry": "asset",
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.asset.gomoku-classic",
+  "name": "暖檀·墨玉凝脂",
+  "requires": {},
+  "theme": {
+    "accent": "#B53D2C",
+    "edge": "#70412B",
+    "first": "#121B20",
+    "firstLight": "#596B70",
+    "grid": "#704A30",
+    "marks": [
+      48,
+      52,
+      56,
+      108,
+      112,
+      116,
+      168,
+      172,
+      176
+    ],
+    "pitch": 528,
+    "second": "#DED9C9",
+    "secondLight": "#FFFCF0",
+    "wood": "#DDAF73"
+  },
+  "version": "0.1.0",
+  "worlds": [
+    "2d"
+  ]
+}

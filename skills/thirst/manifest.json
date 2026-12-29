@@ -1,0 +1,24 @@
+{
+  "id": "soulstage.skill.thirst",
+  "version": "0.1.0",
+  "name": "口渴感知",
+  "description": "感知缺水情况，走动增加口渴，喝到水或饮料后缓解。",
+  "scope": "character",
+  "requires": {},
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "type": "skill",
+  "author": "soul stage",
+  "tags": [
+    "口渴",
+    "喝水",
+    "饮料",
+    "补水"
+  ],
+  "path": "thirst.addon.json",
+  "usage": "启用后自动生效。可以问角色渴不渴。角色用水杯喝水或喝背包中的饮料后会缓解口渴。",
+  "models": "本地更新，无需额外模型。角色自主决定行动时使用灵魂对话模型。",
+  "reads": "仅读取角色自身的上次状态、经过时间、睡眠与已完成动作，不读聊天记录。"
+}

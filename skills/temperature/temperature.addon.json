@@ -1,0 +1,40 @@
+{
+  "body": "if(input.event!=='beforeThink')return {};\nconst env=input.environment;\nif(!env||typeof env!=='object')return {};\nconst cfg=input.config||{};\nconst valid=v=>typeof v==='number'&&Number.isFinite(v);\nlet cold=valid(cfg.coldThreshold)?cfg.coldThreshold:10;\nlet hot=valid(cfg.hotThreshold)?cfg.hotThreshold:30;\nif(cold>=hot){cold=10;hot=30;}\nconst temp=valid(env.temp)?env.temp:null;\nconst feels=valid(env.feels)?env.feels:null;\nconst wind=valid(env.windMs)&&env.windMs>=0?env.windMs:null;\nconst weather=typeof env.weather==='string'?env.weather.trim():'';\nconst parts=[];\nconst metrics={};\nif(weather)parts.push(weather);\nif(temp!==null){parts.push('气温'+temp+'℃');metrics.temp=temp;}\nif(feels!==null){parts.push('体感温度'+feels+'℃');metrics.feels=feels;}\nif(wind!==null){parts.push('风速'+wind+'米/秒');metrics.windMs=wind;}\nif(!parts.length)return {};\nlet text='';\nif(env.indoor===true){text='窗外：'+parts.join('，')+'。';}\nelse if(env.indoor===false){\nconst basis=feels!==null?feels:temp;\nlet feeling='';\nif(basis!==null){\nconst label=feels!==null?'体感':'气温';\nif(basis<=cold)feeling=label+'偏冷';\nelse if(basis>=hot)feeling=label+'偏热';\n}\ntext='室外'+(feeling?feeling+'，':'：')+parts.join('，')+'。';\n}else{text='当地室外天气：'+parts.join('，')+'。';}\nreturn {senses:[text],metrics:metrics};",
+  "defaults": {
+    "coldThreshold": 10,
+    "hotThreshold": 30
+  },
+  "description": "思考前感知当地室外体感温度、实际气温和风速，根据可配置阈值判断冷热。室内仅报告窗外天气，不推测室内温度，缺失数据自动略过。",
+  "entry": "extension",
+  "events": [
+    "beforeThink"
+  ],
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.temperature",
+  "keywords": [
+    "温度",
+    "气温",
+    "体感温度",
+    "天气",
+    "风速",
+    "寒冷",
+    "炎热",
+    "凉爽",
+    "冷热",
+    "室外",
+    "窗外"
+  ],
+  "name": "温度感知",
+  "permissions": [
+    "environment",
+    "senses"
+  ],
+  "requires": {},
+  "scope": "character",
+  "usage": "思考前自动感知天气。coldThreshold 和 hotThreshold 分别设置冷、热阈值，单位为摄氏度。",
+  "version": "0.1.0",
+  "worlds": [
+    "2d",
+    "3d"
+  ]
+}

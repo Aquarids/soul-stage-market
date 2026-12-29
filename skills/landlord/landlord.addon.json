@@ -1,0 +1,23 @@
+{
+  "id": "soulstage.skill.landlord",
+  "name": "斗地主",
+  "version": "0.1.0",
+  "description": "仅限世界的三人斗地主。可本地或跨地点邀请两位居民，都同意后开始叫分、出牌。",
+  "worlds": [
+    "3d"
+  ],
+  "scope": "world",
+  "requires": {
+    "soulstage.asset.landlord-classic": "0.1.0"
+  },
+  "format": "SoulStage/addon/1",
+  "entry": "activity",
+  "layout": "landlord",
+  "asset": "soulstage.asset.landlord-classic",
+  "usage": "在世界的互动菜单邀请两位居民斗地主。",
+  "keywords": [
+    "斗地主",
+    "打牌"
+  ],
+  "analyze": "const {hand,seat,landlord,last,remaining,options}=input\nconst rank=c=>c>=52?c-39:Math.floor(c/4)\nconst counts=Array(15).fill(0)\nfor(const c of hand)counts[rank(c)]++\nif(input.phase==='bid'){\n const power=counts[12]+counts[13]*1.6+counts[14]*2+counts[11]*.45+counts.filter(n=>n===4).length*2.6\n const bid=power>=5?3:power>=3?2:power>=2?1:0\n return {bid:bid>input.bid?bid:0}\n}\nif(!options.length)return {pass:true}\nconst finish=options.findIndex(o=>o.cards.length===hand.length)\nif(finish>=0)return {index:finish}\nif(last&&seat!==landlord&&last.seat!==landlord&&(remaining[last.seat]<=4||last.high>=9||remaining[landlord]>2))return {pass:true}\nconst next=(seat+1)%3,urgent=remaining[next]===1&&(seat===landlord||next===landlord)\nlet best=-Infinity,index=0\noptions.forEach((o,i)=>{\n const used=Array(15).fill(0)\n for(const c of o.cards)used[rank(c)]++\n const split=used.reduce((cost,n,k)=>cost+(n&&n<counts[k]?(counts[k]===4?30:counts[k]===3?6:2):0),0)\n const value=o.cards.length*3-o.high*.63-o.power*48-split+(urgent&&o.kind==='单张'?o.high*1.6-11:0)\n if(value>best){best=value;index=i}\n})\nreturn last&&best < -25&&remaining[last.seat]>4&&hand.length>6?{pass:true}:{index}"
+}

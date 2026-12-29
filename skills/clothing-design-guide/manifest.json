@@ -1,0 +1,22 @@
+{
+  "type": "skill",
+  "id": "soulstage.skill.clothing-design-guide",
+  "name": "衣服设计与制作方法",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "description": "介绍从选料、制版到试穿修改的服装设计步骤。",
+  "scope": "character",
+  "requires": {},
+  "tags": [
+    "服装设计指南",
+    "知识指南",
+    "衣服设计与制作方法"
+  ],
+  "path": "clothing-design-guide.addon.json",
+  "usage": "在聊天中问「我想自己做一条裙子，从选布到试穿要分几步？」角色可参考这份说明回答。它只讲制作流程，不会生成衣服或改变穿搭。",
+  "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。这条知识无需额外模型。",
+  "reads": "只使用包内保存的制衣步骤，不读取衣橱或角色图片。",
+  "worlds": [
+    "2d"
+  ]
+}

@@ -1,0 +1,1651 @@
+{
+  "format": "SoulStage/catalog/1",
+  "version": "0.1.0",
+  "items": [
+    {
+      "id": "soulstage.asset.go-classic",
+      "version": "0.1.0",
+      "name": "九路榧木棋具",
+      "worlds": [
+        "2d"
+      ],
+      "requires": {},
+      "description": "围棋的棋盘、棋子、定位标记和落子音色。",
+      "type": "asset",
+      "author": "soul stage",
+      "path": "assets/go-classic/go-classic.addon.json",
+      "tags": [
+        "围棋",
+        "九路围棋"
+      ],
+      "usage": "安装对应的围棋技能后，进入对局自动使用。",
+      "models": "无需模型。",
+      "reads": "仅提供外观与音色，不读取角色数据。",
+      "size": 580
+    },
+    {
+      "id": "soulstage.asset.go-classic-3d",
+      "version": "0.1.0",
+      "name": "九路榧木棋具 · 3D",
+      "worlds": [
+        "3d"
+      ],
+      "requires": {},
+      "description": "围棋的棋盘、棋子、定位标记和落子音色。",
+      "type": "asset",
+      "author": "soul stage",
+      "path": "assets/go-classic-3d/go-classic-3d.addon.json",
+      "tags": [
+        "围棋",
+        "九路围棋"
+      ],
+      "usage": "安装对应的围棋技能后，进入对局自动使用。",
+      "models": "无需模型。",
+      "reads": "仅提供外观与音色，不读取角色数据。",
+      "size": 589
+    },
+    {
+      "type": "asset",
+      "id": "soulstage.asset.gomoku-classic",
+      "name": "暖檀·墨玉凝脂",
+      "version": "0.1.0",
+      "description": "以蜜色榧木为盘，深檀木包边，细褐棋线配朱砂印色与九枚星位。黑子呈青墨玉色，白子如温润羊脂玉，柔和高光衬托棋子质感。落子音采用沉静清脆的中频玉石叩木音色。",
+      "author": "soul stage",
+      "path": "assets/gomoku-classic/gomoku-classic.addon.json",
+      "requires": {},
+      "tags": [
+        "棋盘",
+        "五子棋",
+        "墨玉",
+        "木纹"
+      ],
+      "usage": "随「弈心·自由五子棋」自动安装。进入棋局后应用木纹棋盘、玉石棋子和落子音效。",
+      "models": "无需模型。",
+      "reads": "只提供颜色、星位与音效频率，不读取角色信息。",
+      "worlds": [
+        "2d"
+      ],
+      "size": 803
+    },
+    {
+      "type": "asset",
+      "id": "soulstage.asset.gomoku-classic-3d",
+      "name": "海蓝 · 立体棋具",
+      "version": "0.1.0",
+      "description": "深海蓝与贝壳白棋子，适配 3D 世界。",
+      "author": "soul stage",
+      "path": "assets/gomoku-classic-3d/gomoku-classic-3d.addon.json",
+      "requires": {},
+      "tags": [
+        "棋盘",
+        "五子棋",
+        "墨玉",
+        "木纹"
+      ],
+      "usage": "由 3D 五子棋技能加载。",
+      "models": "无需模型。",
+      "reads": "只提供颜色、星位与音效频率，不读取角色信息。",
+      "worlds": [
+        "3d"
+      ],
+      "size": 629
+    },
+    {
+      "id": "soulstage.asset.landlord-classic",
+      "name": "青松牌桌",
+      "version": "0.1.0",
+      "description": "三人斗地主的深青绒面牌桌、扑克牌花色、大小王与地主标记。",
+      "worlds": [
+        "3d"
+      ],
+      "scope": "world",
+      "requires": {},
+      "type": "asset",
+      "author": "soul stage",
+      "tags": [
+        "斗地主",
+        "多人互动",
+        "共享世界"
+      ],
+      "path": "assets/landlord-classic/landlord-classic.addon.json",
+      "usage": "安装斗地主技能后在共享世界开桌时自动使用。",
+      "models": "无需模型。",
+      "reads": "只提供视觉素材，不读取对话或手牌。",
+      "size": 790
+    },
+    {
+      "id": "soulstage.asset.tablet",
+      "name": "墨紫平板 · 2D",
+      "version": "0.1.0",
+      "worlds": [
+        "2d"
+      ],
+      "requires": {},
+      "description": "为随身平板提供机身、边框、屏幕、文字及提示色。",
+      "type": "asset",
+      "author": "soul stage",
+      "path": "assets/tablet/tablet.addon.json",
+      "tags": [
+        "平板",
+        "屏幕",
+        "检索",
+        "观看视频"
+      ],
+      "usage": "和对应维度的随身平板一起安装，启用后自动加载。",
+      "models": "无需模型。",
+      "reads": "只定义外观，不读取数据。",
+      "size": 483
+    },
+    {
+      "id": "soulstage.asset.tablet-3d",
+      "name": "海盐蓝平板 · 3D",
+      "version": "0.1.0",
+      "worlds": [
+        "3d"
+      ],
+      "requires": {},
+      "description": "为随身平板提供机身、边框、屏幕、文字及提示色。",
+      "type": "asset",
+      "author": "soul stage",
+      "path": "assets/tablet-3d/tablet-3d.addon.json",
+      "tags": [
+        "平板",
+        "屏幕",
+        "检索",
+        "观看视频"
+      ],
+      "usage": "和对应维度的随身平板一起安装，启用后自动加载。",
+      "models": "无需模型。",
+      "reads": "只定义外观，不读取数据。",
+      "size": 490
+    },
+    {
+      "id": "soulstage.asset.xiangqi-classic",
+      "version": "0.1.0",
+      "name": "楚河汉界棋具",
+      "worlds": [
+        "2d"
+      ],
+      "requires": {},
+      "description": "中国象棋的棋盘、棋子、定位标记和落子音色。",
+      "type": "asset",
+      "author": "soul stage",
+      "path": "assets/xiangqi-classic/xiangqi-classic.addon.json",
+      "tags": [
+        "中国象棋",
+        "象棋"
+      ],
+      "usage": "安装对应的中国象棋技能后，进入对局自动使用。",
+      "models": "无需模型。",
+      "reads": "仅提供外观与音色，不读取角色数据。",
+      "size": 537
+    },
+    {
+      "id": "soulstage.asset.xiangqi-classic-3d",
+      "version": "0.1.0",
+      "name": "楚河汉界棋具 · 3D",
+      "worlds": [
+        "3d"
+      ],
+      "requires": {},
+      "description": "中国象棋的棋盘、棋子、定位标记和落子音色。",
+      "type": "asset",
+      "author": "soul stage",
+      "path": "assets/xiangqi-classic-3d/xiangqi-classic-3d.addon.json",
+      "tags": [
+        "中国象棋",
+        "象棋"
+      ],
+      "usage": "安装对应的中国象棋技能后，进入对局自动使用。",
+      "models": "无需模型。",
+      "reads": "仅提供外观与音色，不读取角色数据。",
+      "size": 546
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.bilibili-guide",
+      "name": "在哔哩哔哩搜索并观看视频的方法",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "介绍如何在哔哩哔哩查找和观看视频。",
+      "scope": "character",
+      "requires": {},
+      "tags": [
+        "哔哩哔哩使用指南",
+        "知识指南",
+        "在哔哩哔哩搜索并观看视频的方法"
+      ],
+      "path": "skills/bilibili-guide/bilibili-guide.addon.json",
+      "usage": "问角色「怎么在 B 站按 UP 主找视频？」即可询问操作方法。想让角色实际观看视频，请另装「观看视频」，再发送链接或 MP4。",
+      "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。这条知识无需额外模型。",
+      "reads": "只使用包内的搜索和播放说明，不访问 B 站，也不读取账号或观看记录。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "size": 643
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.calculator",
+      "name": "计算器",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "无状态数学计算器，支持四则运算、正负数、括号、小数及常用乘除符号，按照运算优先级精确计算，自动检查非法输入并拒绝除零。",
+      "scope": "shared",
+      "requires": {},
+      "tags": [
+        "计算器",
+        "计算",
+        "算一下",
+        "数学",
+        "四则运算",
+        "加减乘除"
+      ],
+      "path": "skills/calculator/calculator.addon.json",
+      "usage": "在聊天里问「帮我算一下 37 × (8 + 4)」。角色调用后会得到 444。天理也可调用。可在技能配置中用 `precision` 设置循环小数保留位数，默认 16，范围 1–100。",
+      "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。此技能在本地执行，无需额外模型。",
+      "reads": "读取本次传入的算式和精度设置。计算器不保存计算历史。",
+      "menu": [
+        {
+          "category": "interaction",
+          "label": "帮我算算",
+          "request": "帮我用计算器算一下",
+          "input": "输入算式，例如 37 × 12"
+        }
+      ],
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "size": 3787
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.clothing-design-guide",
+      "name": "衣服设计与制作方法",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "介绍从选料、制版到试穿修改的服装设计步骤。",
+      "scope": "character",
+      "requires": {},
+      "tags": [
+        "服装设计指南",
+        "知识指南",
+        "衣服设计与制作方法"
+      ],
+      "path": "skills/clothing-design-guide/clothing-design-guide.addon.json",
+      "usage": "在聊天中问「我想自己做一条裙子，从选布到试穿要分几步？」角色可参考这份说明回答。它只讲制作流程，不会生成衣服或改变穿搭。",
+      "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。这条知识无需额外模型。",
+      "reads": "只使用包内保存的制衣步骤，不读取衣橱或角色图片。",
+      "worlds": [
+        "2d"
+      ],
+      "size": 569
+    },
+    {
+      "id": "soulstage.skill.daily-activities",
+      "version": "0.1.0",
+      "name": "日常起居",
+      "description": "根据现场物件提供做饭、备饮、洗漱、读书、工作与休息。角色决定做什么、做多久。",
+      "scope": "character",
+      "requires": {},
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "type": "skill",
+      "author": "soul stage",
+      "tags": [
+        "做饭",
+        "洗澡",
+        "阅读",
+        "工作",
+        "休息",
+        "起居",
+        "备饮"
+      ],
+      "path": "skills/daily-activities/daily-activities.addon.json",
+      "usage": "在共享世界开启自主活动。灶台可做饭、烧水，水槽可直接喝水。准备好的食物和水进入背包，能自己吃喝、送给同伴或放到台面上。离开或中止不会获得产物。",
+      "models": "本地更新，无需额外模型。角色自主决定行动时使用灵魂对话模型。",
+      "reads": "读取可接近物件的编号、名称和时长设置，不读对话和私人计划。",
+      "size": 1855
+    },
+    {
+      "id": "soulstage.skill.fatigue",
+      "version": "0.1.0",
+      "name": "疲劳与困意",
+      "description": "结合当地时刻、睡眠时长和活动消耗感知疲劳，休息能恢复精力。",
+      "scope": "character",
+      "requires": {},
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "type": "skill",
+      "author": "soul stage",
+      "tags": [
+        "困意",
+        "疲劳",
+        "睡觉",
+        "精力",
+        "休息"
+      ],
+      "path": "skills/fatigue/fatigue.addon.json",
+      "usage": "随时间自动变化，可以问角色累不累。困意只作为感受，由角色决定是否休息或睡觉。",
+      "models": "本地更新，无需额外模型。角色自主决定行动时使用灵魂对话模型。",
+      "reads": "仅读取角色自身的上次状态、经过时间、睡眠与已完成动作，不读聊天记录。还读取当前小时。",
+      "size": 2398
+    },
+    {
+      "id": "soulstage.skill.go",
+      "version": "0.1.0",
+      "name": "围棋",
+      "worlds": [
+        "2d"
+      ],
+      "requires": {
+        "soulstage.asset.go-classic": "0.1.0"
+      },
+      "description": "九路棋盘，黑先白贴 7.5 目。禁自杀与全局同形再现。双方连续停一手后按盘面活子和围空计分，死子请先提净。",
+      "type": "skill",
+      "author": "soul stage",
+      "path": "skills/go/go.addon.json",
+      "tags": [
+        "围棋",
+        "九路围棋"
+      ],
+      "usage": "在互动菜单选择「下围棋」，或说「我们来下围棋吧」。九路棋盘，黑先白贴 7.5 目。禁自杀与全局同形再现。双方连续停一手后按盘面活子和围空计分，死子请先提净。",
+      "models": "需要天理通用和灵魂对话模型。规则在本地运行。",
+      "reads": "读取当前棋局、轮次和候选走法，记录棋谱和战绩。",
+      "menu": [
+        {
+          "category": "interaction",
+          "label": "下围棋",
+          "request": "一起玩「围棋」"
+        }
+      ],
+      "size": 2946
+    },
+    {
+      "id": "soulstage.skill.go-3d",
+      "version": "0.1.0",
+      "name": "围棋 · 3D",
+      "worlds": [
+        "3d"
+      ],
+      "requires": {
+        "soulstage.asset.go-classic-3d": "0.1.0"
+      },
+      "description": "九路棋盘，黑先白贴 7.5 目。禁自杀与全局同形再现。双方连续停一手后按盘面活子和围空计分，死子请先提净。",
+      "type": "skill",
+      "author": "soul stage",
+      "path": "skills/go-3d/go-3d.addon.json",
+      "tags": [
+        "围棋",
+        "九路围棋"
+      ],
+      "usage": "在互动菜单选择「下围棋」，或说「我们来下围棋吧」。九路棋盘，黑先白贴 7.5 目。禁自杀与全局同形再现。双方连续停一手后按盘面活子和围空计分，死子请先提净。",
+      "models": "需要天理通用和灵魂对话模型。规则在本地运行。",
+      "reads": "读取当前棋局、轮次和候选走法，记录棋谱和战绩。",
+      "menu": [
+        {
+          "category": "interaction",
+          "label": "下围棋",
+          "request": "一起玩「围棋 · 3D」"
+        }
+      ],
+      "size": 2967
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.gomoku",
+      "name": "弈心·自由五子棋",
+      "version": "0.1.0",
+      "description": "在温润木盘上与角色执黑白双玉对弈。采用15×15自由五子棋规则，兼顾进攻、防守、布局与让棋策略，由角色自主决定每一步。",
+      "author": "soul stage",
+      "path": "skills/gomoku/gomoku.addon.json",
+      "requires": {
+        "soulstage.asset.gomoku-classic": "0.1.0"
+      },
+      "tags": [
+        "五子棋",
+        "自由五子棋",
+        "下棋",
+        "陪我下棋",
+        "来一盘",
+        "棋局",
+        "黑白棋子",
+        "五子连珠",
+        "对弈"
+      ],
+      "usage": "点对话页的互动按钮邀请角色，或说「来一盘五子棋吧」。黑方先行，双方轮流在空交叉点放置一枚棋子。横、竖或两个斜向任意方向连续五枚及以上同色棋子即获胜，无禁手，棋盘落满仍无胜者则为平局。角色参考候选落点及其攻防理由，根据性格、棋力和对局气氛自主选择落子，也可以适当让棋。",
+      "models": "聊天需配置天理通用管理模型和灵魂角色对话模型。规则与局势分析在本机运行，由角色对话模型选点。",
+      "reads": "规则和评分只读取棋盘、轮次与落点。保存当前进度，角色按棋谱、候选和自身状态决定下一步。",
+      "menu": [
+        {
+          "category": "interaction",
+          "label": "下五子棋",
+          "request": "一起玩「弈心·自由五子棋」"
+        }
+      ],
+      "worlds": [
+        "2d"
+      ],
+      "size": 6576
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.gomoku-3d",
+      "name": "海蓝 · 立体五子棋",
+      "version": "0.1.0",
+      "description": "3D 世界的五子棋对局，使用海蓝棋具。",
+      "author": "soul stage",
+      "path": "skills/gomoku-3d/gomoku-3d.addon.json",
+      "requires": {
+        "soulstage.asset.gomoku-classic-3d": "0.1.0"
+      },
+      "tags": [
+        "五子棋",
+        "自由五子棋",
+        "下棋",
+        "陪我下棋",
+        "来一盘",
+        "棋局",
+        "黑白棋子",
+        "五子连珠",
+        "对弈"
+      ],
+      "usage": "点对话页的互动按钮邀请角色，或说「来一盘五子棋吧」。黑方先行，双方轮流在空交叉点放置一枚棋子。横、竖或两个斜向任意方向连续五枚及以上同色棋子即获胜，无禁手，棋盘落满仍无胜者则为平局。角色参考候选落点及其攻防理由，根据性格、棋力和对局气氛自主选择落子，也可以适当让棋。",
+      "models": "聊天需配置天理通用管理模型和灵魂角色对话模型。规则与局势分析在本机运行，由角色对话模型选点。",
+      "reads": "规则和评分只读取棋盘、轮次与落点。保存当前进度，角色按棋谱、候选和自身状态决定下一步。",
+      "menu": [
+        {
+          "category": "interaction",
+          "label": "下五子棋",
+          "request": "一起玩「弈心·自由五子棋」"
+        }
+      ],
+      "worlds": [
+        "3d"
+      ],
+      "size": 6470
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.hunger",
+      "name": "持久饥饿系统",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "饥饿随时间和活动变化，睡眠时增长较慢。只有实际消耗食物才恢复。",
+      "scope": "character",
+      "requires": {},
+      "tags": [
+        "饥饿",
+        "饿",
+        "吃饭",
+        "吃点心",
+        "进食",
+        "饱腹"
+      ],
+      "path": "skills/hunger/hunger.addon.json",
+      "usage": "启用后自动生效。可询问饥饿程度。到店取食、做饭后用背包食物，或在对话中实际进食。仅提到食物不会改变状态。",
+      "models": "本地更新，无需额外模型。角色自主决定行动时使用灵魂对话模型。",
+      "reads": "仅读取角色自身的上次状态、经过时间、睡眠与已完成动作，不读聊天记录。",
+      "menu": [
+        {
+          "category": "character",
+          "label": "问问饿不饿",
+          "request": "你现在饿不饿？"
+        }
+      ],
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "size": 2473
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.item-durability",
+      "name": "万物寿命与耐久",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "按物体名称区分易腐食物、桌子、椅子和其他物品，根据经过时间与使用次数持续消耗完好度，按物体ID持久保存小数精度，过期或破损时产生感知提示，不删除物体。",
+      "scope": "world",
+      "requires": {},
+      "tags": [
+        "物体寿命",
+        "耐久度",
+        "完好度",
+        "磨损",
+        "腐败",
+        "过期"
+      ],
+      "path": "skills/item-durability/item-durability.addon.json",
+      "usage": "启用后由天理自动运行。时间流逝会消耗物品寿命，使用物品时会额外磨损。易腐食物默认寿命为 36 小时，耗尽时会提示，物件仍会保留。",
+      "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。此技能在本地执行，无需额外模型。",
+      "reads": "读取场景物件和物品的名称、ID、经过时间、使用事件及分类配置。按物体 ID 保存剩余完好度。",
+      "worlds": [
+        "2d"
+      ],
+      "size": 5749
+    },
+    {
+      "id": "soulstage.skill.landlord",
+      "name": "斗地主",
+      "version": "0.1.0",
+      "description": "仅限世界的三人斗地主。可本地或跨地点邀请两位居民，都同意后开始叫分、出牌。",
+      "worlds": [
+        "3d"
+      ],
+      "scope": "world",
+      "requires": {
+        "soulstage.asset.landlord-classic": "0.1.0"
+      },
+      "type": "skill",
+      "author": "soul stage",
+      "tags": [
+        "斗地主",
+        "多人互动",
+        "共享世界"
+      ],
+      "path": "skills/landlord/landlord.addon.json",
+      "usage": "进入世界，在互动菜单选择斗地主，选择两位居民，可跨地点邀请。居民可以拒绝，可换人。点击手牌选牌，支持提示、不出、重新邀局和离桌。三人都不叫会重新发牌。",
+      "models": "灵魂对话模型负责居民是否应邀。牌局决策在本地运行。",
+      "reads": "读取受邀居民和牌局公开信息，每个出牌策略只能访问自己的手牌。邀请时角色依据个人设定、情绪和关系决定。",
+      "size": 1792
+    },
+    {
+      "id": "soulstage.skill.neighbor-notes",
+      "version": "0.1.0",
+      "name": "邻里往来",
+      "description": "为每位居民分别记录在场遇见、交谈和收到礼物的次数。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "requires": {},
+      "scope": "character",
+      "usage": "加入共享世界后自动触发。同场居民交谈、来访和赠礼时提供往来提示。",
+      "type": "skill",
+      "path": "skills/neighbor-notes/neighbor-notes.addon.json",
+      "author": "soul stage",
+      "tags": [
+        "社交",
+        "邻居"
+      ],
+      "models": "计数无需模型，角色主动回应使用灵魂模型。",
+      "reads": "仅读取共享世界事件类型、角色标识、昵称和地点，不读取对话正文。",
+      "size": 953
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.singing",
+      "name": "唱歌",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "让角色演唱原创短句。",
+      "scope": "character",
+      "requires": {},
+      "tags": [
+        "唱歌"
+      ],
+      "path": "skills/singing/singing.addon.json",
+      "usage": "打开对话页的角色声音，试着说「为今天下的第一场雪，唱两句你自己写的歌吧」。每次支持 1–4 行原创中文歌词，合计最多 60 字。",
+      "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。另需开启「灵魂 → 配乐与歌声」。歌声由音乐模型生成，音色可能与日常配音不同。",
+      "reads": "读取原创歌词、角色的声线类别、情绪、熄灯状态和可选的 `style` 设置。音乐服务收到歌词、演唱风格和声线类别。",
+      "menu": [
+        {
+          "category": "audio",
+          "label": "唱一小段",
+          "request": "想听你唱两句原创的歌。"
+        }
+      ],
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "size": 239
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.soundtrack",
+      "name": "创作配乐",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "按场景和心情创作纯音乐，在音箱播放。",
+      "scope": "character",
+      "requires": {},
+      "tags": [
+        "创作配乐"
+      ],
+      "path": "skills/soundtrack/soundtrack.addon.json",
+      "usage": "对角色说「给这个雨夜写一段安静的钢琴曲，在音箱里放出来」。创作完成后通过房间音箱播放。想播放已有歌曲时，直接使用音乐库。",
+      "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。另需开启「灵魂 → 配乐与歌声」。",
+      "reads": "读取角色拟定的乐器、节奏和氛围描述，以及可选的 `prefix` 风格前缀。合并后最多发送 400 个字符给音乐服务。",
+      "menu": [
+        {
+          "category": "audio",
+          "label": "创作配乐",
+          "request": "给我们写一段纯音乐吧。",
+          "input": "想听什么风格？"
+        }
+      ],
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "size": 275
+    },
+    {
+      "id": "soulstage.skill.tablet",
+      "name": "随身平板 · 2D",
+      "version": "0.1.0",
+      "worlds": [
+        "2d"
+      ],
+      "requires": {
+        "soulstage.asset.tablet": "0.1.0"
+      },
+      "description": "显示角色实际使用的检索词、网页来源、视频片段和阅读记录。",
+      "type": "skill",
+      "author": "soul stage",
+      "path": "skills/tablet/tablet.addon.json",
+      "tags": [
+        "平板",
+        "屏幕",
+        "检索",
+        "观看视频"
+      ],
+      "usage": "安装并启用后，点聊天记录上方的平板，或在世界里选中居民再点平板。让角色搜索公开资料，或发公开视频链接请她观看。平板只显示实际调用，不代替角色决定是否执行。",
+      "models": "显示本身不调用模型。联网需天理通用模型支持搜索。视频需启用观看视频技能，配置角色视频或支持视频的视觉模型。",
+      "reads": "仅显示当次服务运行期间该角色最近 12 条相关活动。包括公开检索词、结果摘要、来源、视频标题或附件名、预览帧、时间段与画面描述。私聊与世界分开，仅读取活动回执。",
+      "size": 437
+    },
+    {
+      "id": "soulstage.skill.tablet-3d",
+      "name": "随身平板 · 3D",
+      "version": "0.1.0",
+      "worlds": [
+        "3d"
+      ],
+      "requires": {
+        "soulstage.asset.tablet-3d": "0.1.0"
+      },
+      "description": "显示角色实际使用的检索词、网页来源、视频片段和阅读记录。",
+      "type": "skill",
+      "author": "soul stage",
+      "path": "skills/tablet-3d/tablet-3d.addon.json",
+      "tags": [
+        "平板",
+        "屏幕",
+        "检索",
+        "观看视频"
+      ],
+      "usage": "安装并启用后，点聊天记录上方的平板，或在世界里选中居民再点平板。让角色搜索公开资料，或发公开视频链接请她观看。平板只显示实际调用，不代替角色决定是否执行。",
+      "models": "显示本身不调用模型。联网需天理通用模型支持搜索。视频需启用观看视频技能，配置角色视频或支持视频的视觉模型。",
+      "reads": "仅显示当次服务运行期间该角色最近 12 条相关活动。包括公开检索词、结果摘要、来源、视频标题或附件名、预览帧、时间段与画面描述。私聊与世界分开，仅读取活动回执。",
+      "size": 446
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.temperature",
+      "name": "温度感知",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "思考前感知当地室外体感温度、实际气温和风速，根据可配置阈值判断冷热。室内仅报告窗外天气，不推测室内温度，缺失数据自动略过。",
+      "scope": "character",
+      "requires": {},
+      "tags": [
+        "温度",
+        "气温",
+        "体感温度",
+        "天气",
+        "风速",
+        "寒冷"
+      ],
+      "path": "skills/temperature/temperature.addon.json",
+      "usage": "在对话页的场景设置中选好当前城市，开启「跟随当地天气」。角色每次思考前会自动感知温度。试着问「现在出门需要外套吗？」室内只提示窗外天气。",
+      "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。此技能在本地执行，无需额外模型。需要工作台能获取当地天气。",
+      "reads": "读取室内外状态、天气、气温、体感温度、风速和冷热阈值。默认冷、热阈值为 10°C 和 30°C，可在技能配置中调整。",
+      "menu": [
+        {
+          "category": "scene",
+          "label": "问问冷暖",
+          "request": "你觉得外面冷吗？"
+        }
+      ],
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "size": 2286
+    },
+    {
+      "id": "soulstage.skill.thirst",
+      "version": "0.1.0",
+      "name": "口渴感知",
+      "description": "感知缺水情况，走动增加口渴，喝到水或饮料后缓解。",
+      "scope": "character",
+      "requires": {},
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "type": "skill",
+      "author": "soul stage",
+      "tags": [
+        "口渴",
+        "喝水",
+        "饮料",
+        "补水"
+      ],
+      "path": "skills/thirst/thirst.addon.json",
+      "usage": "启用后自动生效。可以问角色渴不渴。角色用水杯喝水或喝背包中的饮料后会缓解口渴。",
+      "models": "本地更新，无需额外模型。角色自主决定行动时使用灵魂对话模型。",
+      "reads": "仅读取角色自身的上次状态、经过时间、睡眠与已完成动作，不读聊天记录。",
+      "size": 2143
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.video",
+      "name": "观看视频",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "查看本地 MP4 和支持的公开视频链接。",
+      "scope": "character",
+      "requires": {},
+      "tags": [
+        "观看视频"
+      ],
+      "path": "skills/watch-video/watch-video.addon.json",
+      "usage": "用聊天框的附件按钮上传 MP4，或发送 B 站、YouTube、Vimeo 的公开视频链接。可以问「从第 30 秒开始，镜头里发生了什么？」每次最多看 90 秒，只分析画面。",
+      "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。开启「灵魂 → 角色视频」。留空时可复用支持原生视频输入的「角色视觉」模型。手动关闭角色视频会一并停用回退。",
+      "reads": "读取当前附件或指定链接、起始秒数和观察问题。附件优先。模型收到截取的无声视频和问题，公开链接需由工作台联网获取。",
+      "menu": [
+        {
+          "category": "interaction",
+          "label": "一起看视频",
+          "request": "我们一起看看这段视频吧。",
+          "input": "粘贴公开视频链接"
+        }
+      ],
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "size": 270
+    },
+    {
+      "type": "skill",
+      "id": "soulstage.skill.weather-radar-guide",
+      "name": "如何看懂天气雷达图判断降雨何时停",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "说明如何根据雷达回波移动方向和速度估计雨停时间。",
+      "scope": "character",
+      "requires": {},
+      "tags": [
+        "天气雷达读图指南",
+        "知识指南",
+        "如何看懂天气雷达图判断降雨何时停"
+      ],
+      "path": "skills/weather-radar-guide/weather-radar-guide.addon.json",
+      "usage": "在聊天中问「怎么看雷达图，估计这场雨还要下多久？」角色可解释怎样根据回波位置和移动速度估算时间。",
+      "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。这条知识无需额外模型。",
+      "reads": "只使用包内的读图方法，不获取你的位置、实时雷达图或降雨实况。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "size": 980
+    },
+    {
+      "id": "soulstage.skill.xiangqi",
+      "version": "0.1.0",
+      "name": "中国象棋",
+      "worlds": [
+        "2d"
+      ],
+      "requires": {
+        "soulstage.asset.xiangqi-classic": "0.1.0"
+      },
+      "description": "你执红先行，先选棋子再点亮起的落点。支持将军、将死、困毙，三次同形按和棋处理。",
+      "type": "skill",
+      "author": "soul stage",
+      "path": "skills/xiangqi/xiangqi.addon.json",
+      "tags": [
+        "中国象棋",
+        "象棋"
+      ],
+      "usage": "在互动菜单选择「下中国象棋」，或说「我们来下中国象棋吧」。你执红先行，先选棋子再点亮起的落点。支持将军、将死、困毙，三次同形按和棋处理。",
+      "models": "需要天理通用和灵魂对话模型。规则在本地运行。",
+      "reads": "读取当前棋局、轮次和候选走法，记录棋谱和战绩。",
+      "menu": [
+        {
+          "category": "interaction",
+          "label": "下中国象棋",
+          "request": "一起玩「中国象棋」"
+        }
+      ],
+      "size": 3182
+    },
+    {
+      "id": "soulstage.skill.xiangqi-3d",
+      "version": "0.1.0",
+      "name": "中国象棋 · 3D",
+      "worlds": [
+        "3d"
+      ],
+      "requires": {
+        "soulstage.asset.xiangqi-classic-3d": "0.1.0"
+      },
+      "description": "你执红先行，先选棋子再点亮起的落点。支持将军、将死、困毙，三次同形按和棋处理。",
+      "type": "skill",
+      "author": "soul stage",
+      "path": "skills/xiangqi-3d/xiangqi-3d.addon.json",
+      "tags": [
+        "中国象棋",
+        "象棋"
+      ],
+      "usage": "在互动菜单选择「下中国象棋」，或说「我们来下中国象棋吧」。你执红先行，先选棋子再点亮起的落点。支持将军、将死、困毙，三次同形按和棋处理。",
+      "models": "需要天理通用和灵魂对话模型。规则在本地运行。",
+      "reads": "读取当前棋局、轮次和候选走法，记录棋谱和战绩。",
+      "menu": [
+        {
+          "category": "interaction",
+          "label": "下中国象棋",
+          "request": "一起玩「中国象棋 · 3D」"
+        }
+      ],
+      "size": 3203
+    },
+    {
+      "type": "capability",
+      "id": "soulstage.capability.placement",
+      "name": "场景物件定位",
+      "version": "0.1.0",
+      "minPlatform": "0.1.0",
+      "author": "soul stage",
+      "description": "根据物件轮廓和支撑位置校正场景摆放。",
+      "kind": "placement",
+      "path": "capabilities/placement/placement.capability.json",
+      "usage": "安装后，在载入含可定位物件的分层场景时自动运行。可以查看地面摆件是否落地、吊挂物是否对齐顶部。画在背景里的固定物件不会单独移动。",
+      "models": "补丁在本地执行，无需配置自进化模型。",
+      "reads": "读取物件边界、可见像素范围、安装方式、动作类型、物件描述和地面高度，计算位置与尺寸。",
+      "worlds": [
+        "2d"
+      ],
+      "size": 1425
+    },
+    {
+      "type": "capability",
+      "id": "soulstage.capability.production",
+      "name": "制作流程纠错",
+      "version": "0.1.0",
+      "minPlatform": "0.1.0",
+      "author": "soul stage",
+      "description": "根据试穿反馈调整服装分层和颈部衔接。",
+      "kind": "production",
+      "path": "capabilities/production/production.capability.json",
+      "usage": "安装后，制作或返修衣服进入分层或领口校准时自动运行。已有衣服不会自动重做，需要发起相应的检修。",
+      "models": "补丁在本地执行，无需配置自进化模型。需要重绘和复检时，另启用「天理 → 图像生成」「天理 → 视觉检查」和「灵魂 → 角色视觉」。",
+      "reads": "读取当前制作阶段、颈部宽高、肩线、内外领位置、偏移量和重叠量。补丁只处理测量值。",
+      "worlds": [
+        "2d"
+      ],
+      "size": 2116
+    },
+    {
+      "author": "soul stage",
+      "version": "0.1.0",
+      "tags": [
+        "千问娘",
+        "Qwen"
+      ],
+      "characterId": "soulstage.character.qwen",
+      "id": "soulstage.character.qwen",
+      "type": "character",
+      "name": "千问大小姐",
+      "family": "soulstage.character.qwen",
+      "worlds": [
+        "2d"
+      ],
+      "defaultSkins": {
+        "2d": "soulstage.skin.qwen.original"
+      },
+      "path": "characters/qwen/qwen.character.soulstage",
+      "description": "千问大小姐，昵称小酒窝。包含原装动态形象、四向行走、24 帧转身、表情口型、音色及睡眠图。",
+      "usage": "导入通讯录，进入 2D 房间或在 3D 世界选择 2D 人物。让她向两侧走、走到窗边或转身，即可看到相应动作。积木形象可通过关联的 3D 皮肤添加。",
+      "models": "天理通用与灵魂对话模型。语音使用 Fish 配音服务，关闭时可使用文字。",
+      "reads": "角色档案、绑定参考图、分层素材、Cubism 模型、动作与合成音色，不含会话历史或密钥。",
+      "size": 23728305
+    },
+    {
+      "type": "character",
+      "id": "soulstage.character.whale",
+      "name": "大肥鱼",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼，爱称小鲸鲸。自带原装女仆造型、音色与基础动作，其他穿搭按需安装。",
+      "tags": [
+        "小鲸鲸",
+        "大肥鱼"
+      ],
+      "path": "characters/whale/whale.character.soulstage",
+      "usage": "从市场导入一次即可。自带原版 Live2D，可进入 2D 和 3D 世界。可在皮肤分类安装「大肥鱼积木版」，沿用同一角色的聊天和记忆。",
+      "models": "聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。想听到角色说话，再配置「灵魂 → 配音模型」。使用现有形象无需重新生图。",
+      "reads": "初始档案、音色和原装 Live2D 形象。没有聊天、记忆或模型密钥。",
+      "worlds": [
+        "2d"
+      ],
+      "family": "soulstage.character.whale",
+      "characterId": "soulstage.character.whale",
+      "defaultSkins": {
+        "2d": "soulstage.skin.whale.original"
+      },
+      "size": 29232103
+    },
+    {
+      "author": "soul stage",
+      "version": "0.1.0",
+      "tags": [
+        "千问娘",
+        "Qwen"
+      ],
+      "characterId": "soulstage.character.qwen",
+      "id": "soulstage.skin.qwen.block",
+      "type": "skin",
+      "name": "千问娘积木版",
+      "worlds": [
+        "3d"
+      ],
+      "rigId": "soulstage.rig.brick-v1",
+      "renderer": "three",
+      "path": "skins/qwen-3d/qwen-3d.skin.soulstage",
+      "description": "蓝紫长发、斜帽与蓝白长裙，带折扇和手袋的积木形象。",
+      "usage": "先导入千问娘，再将此皮肤关联到她。进入 3D 世界使用。",
+      "models": "本地三维渲染，无需生图模型。",
+      "reads": "仅含三维部件和关节，沿用角色的身份与记忆。",
+      "size": 2130
+    },
+    {
+      "type": "skin",
+      "id": "soulstage.skin.whale.block",
+      "name": "大肥鱼积木版",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的三维积木皮肤，自带原装女仆造型、蓝发与鲸尾。其他衣服可从服装分类添加。",
+      "tags": [
+        "小鲸鲸",
+        "大肥鱼"
+      ],
+      "path": "skins/whale-3d/whale-3d.skin.soulstage",
+      "usage": "先从角色分类添加大肥鱼。安装本皮肤后，在对话页切到 3D 世界，点击人物 3D。也可在「角色 → 切换皮肤」中选择。",
+      "models": "使用本地 3D 渲染，不需要图像模型。",
+      "reads": "积木角色模型、骨架、默认服装，不包含身份档案与记忆。",
+      "worlds": [
+        "3d"
+      ],
+      "characterId": "soulstage.character.whale",
+      "rigId": "soulstage.rig.brick-v1",
+      "renderer": "three",
+      "size": 2446
+    },
+    {
+      "type": "outfit",
+      "id": "soulstage.outfit.whale.after-rain",
+      "name": "雨停星星睡衣",
+      "characterId": "soulstage.character.whale",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的服装，包含 Live2D 与积木版适配。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "variants": {
+        "soulstage.skin.whale.original": {
+          "renderer": "live2d"
+        },
+        "soulstage.skin.whale.block": {
+          "renderer": "three",
+          "rigId": "soulstage.rig.brick-v1"
+        }
+      },
+      "path": "outfits/after-rain/after-rain.outfit.soulstage",
+      "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」邀请她换上。",
+      "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+      "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。",
+      "size": 8051887
+    },
+    {
+      "type": "outfit",
+      "id": "soulstage.outfit.whale.black-nightdress",
+      "name": "黑色吊带睡裙配黑丝",
+      "characterId": "soulstage.character.whale",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的服装，包含 Live2D 与积木版适配。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "variants": {
+        "soulstage.skin.whale.original": {
+          "renderer": "live2d"
+        },
+        "soulstage.skin.whale.block": {
+          "renderer": "three",
+          "rigId": "soulstage.rig.brick-v1"
+        }
+      },
+      "path": "outfits/black-nightdress/black-nightdress.outfit.soulstage",
+      "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」邀请她换上。",
+      "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+      "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。",
+      "size": 9573669
+    },
+    {
+      "type": "outfit",
+      "id": "soulstage.outfit.whale.casual",
+      "name": "出门休闲装",
+      "characterId": "soulstage.character.whale",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的服装，包含 Live2D 与积木版适配。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "variants": {
+        "soulstage.skin.whale.original": {
+          "renderer": "live2d"
+        },
+        "soulstage.skin.whale.block": {
+          "renderer": "three",
+          "rigId": "soulstage.rig.brick-v1"
+        }
+      },
+      "path": "outfits/casual/casual.outfit.soulstage",
+      "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」邀请她换上。",
+      "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+      "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。",
+      "size": 8762862
+    },
+    {
+      "type": "outfit",
+      "id": "soulstage.outfit.whale.lounge",
+      "name": "居家拖鞋休闲装",
+      "characterId": "soulstage.character.whale",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的服装，包含 Live2D 与积木版适配。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "variants": {
+        "soulstage.skin.whale.original": {
+          "renderer": "live2d"
+        },
+        "soulstage.skin.whale.block": {
+          "renderer": "three",
+          "rigId": "soulstage.rig.brick-v1"
+        }
+      },
+      "path": "outfits/lounge/lounge.outfit.soulstage",
+      "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」邀请她换上。",
+      "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+      "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。",
+      "size": 9479671
+    },
+    {
+      "type": "outfit",
+      "id": "soulstage.outfit.whale.raincoat",
+      "name": "淋雨出门装",
+      "characterId": "soulstage.character.whale",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的服装，包含 Live2D 与积木版适配。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "variants": {
+        "soulstage.skin.whale.original": {
+          "renderer": "live2d"
+        },
+        "soulstage.skin.whale.block": {
+          "renderer": "three",
+          "rigId": "soulstage.rig.brick-v1"
+        }
+      },
+      "path": "outfits/raincoat/raincoat.outfit.soulstage",
+      "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」邀请她换上。",
+      "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+      "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。",
+      "size": 10195799
+    },
+    {
+      "type": "outfit",
+      "id": "soulstage.outfit.whale.silver-night",
+      "name": "苗银夜色",
+      "characterId": "soulstage.character.whale",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的服装，包含 Live2D 与积木版适配。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "variants": {
+        "soulstage.skin.whale.original": {
+          "renderer": "live2d"
+        },
+        "soulstage.skin.whale.block": {
+          "renderer": "three",
+          "rigId": "soulstage.rig.brick-v1"
+        }
+      },
+      "path": "outfits/silver-night/silver-night.outfit.soulstage",
+      "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」邀请她换上。",
+      "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+      "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。",
+      "size": 13434028
+    },
+    {
+      "type": "outfit",
+      "id": "soulstage.outfit.whale.starry-pajamas",
+      "name": "星星睡衣",
+      "characterId": "soulstage.character.whale",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的服装，包含 Live2D 与积木版适配。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "variants": {
+        "soulstage.skin.whale.original": {
+          "renderer": "live2d"
+        },
+        "soulstage.skin.whale.block": {
+          "renderer": "three",
+          "rigId": "soulstage.rig.brick-v1"
+        }
+      },
+      "path": "outfits/starry-pajamas/starry-pajamas.outfit.soulstage",
+      "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」邀请她换上。",
+      "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+      "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。",
+      "size": 8017656
+    },
+    {
+      "type": "outfit",
+      "id": "soulstage.outfit.whale.starry-slippers",
+      "name": "星星睡衣配毛绒拖鞋",
+      "characterId": "soulstage.character.whale",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的服装，包含 Live2D 与积木版适配。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "variants": {
+        "soulstage.skin.whale.original": {
+          "renderer": "live2d"
+        },
+        "soulstage.skin.whale.block": {
+          "renderer": "three",
+          "rigId": "soulstage.rig.brick-v1"
+        }
+      },
+      "path": "outfits/starry-slippers/starry-slippers.outfit.soulstage",
+      "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」邀请她换上。",
+      "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+      "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。",
+      "size": 7932518
+    },
+    {
+      "type": "accessory",
+      "id": "soulstage.accessory.whale.blue-sneakers",
+      "name": "蓝色帆布鞋",
+      "characterId": "soulstage.character.whale",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的配饰，包含 Live2D 与积木版适配。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "variants": {
+        "soulstage.skin.whale.original": {
+          "renderer": "live2d"
+        },
+        "soulstage.skin.whale.block": {
+          "renderer": "three",
+          "rigId": "soulstage.rig.brick-v1"
+        }
+      },
+      "path": "accessories/blue-sneakers/blue-sneakers.accessory.soulstage",
+      "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」或在对话中提出搭配。",
+      "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+      "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。",
+      "size": 543331
+    },
+    {
+      "type": "accessory",
+      "id": "soulstage.accessory.whale.fluffy-slippers",
+      "name": "星星毛绒拖鞋",
+      "characterId": "soulstage.character.whale",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的配饰，包含 Live2D 与积木版适配。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "variants": {
+        "soulstage.skin.whale.original": {
+          "renderer": "live2d"
+        },
+        "soulstage.skin.whale.block": {
+          "renderer": "three",
+          "rigId": "soulstage.rig.brick-v1"
+        }
+      },
+      "path": "accessories/fluffy-slippers/fluffy-slippers.accessory.soulstage",
+      "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」或在对话中提出搭配。",
+      "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+      "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。",
+      "size": 841084
+    },
+    {
+      "type": "accessory",
+      "id": "soulstage.accessory.whale.star-headband",
+      "name": "星星发箍",
+      "characterId": "soulstage.character.whale",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "大肥鱼的配饰，包含 Live2D 与积木版适配。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "variants": {
+        "soulstage.skin.whale.original": {
+          "renderer": "live2d"
+        },
+        "soulstage.skin.whale.block": {
+          "renderer": "three",
+          "rigId": "soulstage.rig.brick-v1"
+        }
+      },
+      "path": "accessories/star-headband/star-headband.accessory.soulstage",
+      "usage": "安装后在本地已安装里选择大肥鱼，加入衣橱。进入对话页的「互动 → 衣橱与演出」或在对话中提出搭配。",
+      "models": "载入无需模型，角色决定换装时使用灵魂对话模型。",
+      "reads": "只包含穿搭素材和绑定信息，不读取聊天与记忆。",
+      "size": 292454
+    },
+    {
+      "type": "collection",
+      "id": "soulstage.collection.whale.complete",
+      "name": "大肥鱼完整版",
+      "author": "soul stage",
+      "characterId": "soulstage.character.whale",
+      "description": "原版角色、积木皮肤、8 套额外穿搭和 3 款独立配饰。",
+      "version": "0.1.0",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "requires": {
+        "soulstage.character.whale": "0.1.0",
+        "soulstage.skin.whale.block": "0.1.0",
+        "soulstage.outfit.whale.starry-pajamas": "0.1.0",
+        "soulstage.outfit.whale.starry-slippers": "0.1.0",
+        "soulstage.outfit.whale.black-nightdress": "0.1.0",
+        "soulstage.outfit.whale.casual": "0.1.0",
+        "soulstage.outfit.whale.after-rain": "0.1.0",
+        "soulstage.outfit.whale.silver-night": "0.1.0",
+        "soulstage.outfit.whale.lounge": "0.1.0",
+        "soulstage.outfit.whale.raincoat": "0.1.0",
+        "soulstage.accessory.whale.star-headband": "0.1.0",
+        "soulstage.accessory.whale.fluffy-slippers": "0.1.0",
+        "soulstage.accessory.whale.blue-sneakers": "0.1.0"
+      },
+      "path": "collections/whale-complete/whale-complete.collection.soulstage",
+      "usage": "在线安装会一并下载所需包。选择已有大肥鱼添加资源，或创建一位新伙伴。",
+      "models": "安装无需模型，对话使用灵魂模型。",
+      "reads": "仅记录所需包的 ID 和最低版本，不附带任何个人数据。",
+      "size": 652
+    },
+    {
+      "type": "scene",
+      "id": "soulstage.scene.normal.bathroom",
+      "name": "浴室",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "家中温暖安静的小浴室，暖白瓷砖映着角落小窗透进的灰白天光，空气里带着雨天的清凉与柔和。",
+      "scene": {
+        "indoor": true,
+        "weather": [
+          "clear"
+        ],
+        "seasons": [],
+        "objects": 0
+      },
+      "path": "scenes/bathroom/bathroom.scene.soulstage",
+      "usage": "安装 Normal 后在世界或对话页选择对应地点。同一世界内的角色共享场景，私人住宅按住户区分。",
+      "models": "安装和显示现有场景无需模型。聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。",
+      "reads": "读取浴室背景和站位布局。当前场景未标定可显示天气的窗格。",
+      "worlds": [
+        "2d"
+      ],
+      "worldId": "soulstage.world.normal",
+      "size": 1922858
+    },
+    {
+      "type": "scene",
+      "id": "soulstage.scene.normal.bedroom",
+      "name": "卧室",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "床边亮着一盏暖灯，窗外能看见城市天际线，床前有柔软的地毯。",
+      "scene": {
+        "indoor": true,
+        "weather": [
+          "clear",
+          "cloudy",
+          "rain",
+          "snow"
+        ],
+        "seasons": [],
+        "objects": 0
+      },
+      "path": "scenes/bedroom/bedroom.scene.soulstage",
+      "usage": "安装 Normal 后在世界或对话页选择对应地点。同一世界内的角色共享场景，私人住宅按住户区分。",
+      "models": "安装和显示现有场景无需模型。聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。",
+      "reads": "读取卧室背景、窗格位置、角色当地时间和场景天气。",
+      "worlds": [
+        "2d"
+      ],
+      "worldId": "soulstage.world.normal",
+      "size": 2113381
+    },
+    {
+      "type": "scene",
+      "id": "soulstage.scene.normal.bistro",
+      "name": "街角小馆",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "奥克兰街角的温馨小餐馆，转角玻璃窗迎入夏日午间的明亮自然光，浅木地板中央留有宽敞的站立区。",
+      "scene": {
+        "indoor": true,
+        "weather": [
+          "clear",
+          "cloudy",
+          "rain"
+        ],
+        "seasons": [],
+        "objects": 1
+      },
+      "path": "scenes/bistro/bistro.scene.soulstage",
+      "usage": "安装 Normal 后在世界或对话页选择对应地点。同一世界内的角色共享场景，私人住宅按住户区分。",
+      "models": "安装和显示现有场景无需模型。聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。",
+      "reads": "读取小馆背景、角色站位、窗格位置、场景天气和物件布局。",
+      "worlds": [
+        "2d"
+      ],
+      "worldId": "soulstage.world.normal",
+      "size": 3192311
+    },
+    {
+      "id": "soulstage.scene.normal.coast-3d",
+      "name": "海边公园",
+      "description": "沿海岸步道散步，在树下落座或走到观海栈道尽头。",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "3d"
+      ],
+      "type": "scene",
+      "path": "scenes/coast-3d/coast-3d.scene.soulstage",
+      "scene": {
+        "indoor": false,
+        "weather": [
+          "clear"
+        ],
+        "seasons": [],
+        "objects": 8
+      },
+      "models": "WebGL 本地渲染，不需要生图模型。",
+      "usage": "安装 Normal 后在世界或对话页选择对应地点。场景加入世界后，同一世界的角色均可使用。",
+      "reads": "角色位置、物件和共享场景状态。",
+      "worldId": "soulstage.world.normal",
+      "size": 13563
+    },
+    {
+      "id": "soulstage.scene.normal.harbor-town",
+      "name": "海风小镇",
+      "type": "scene",
+      "author": "soul stage",
+      "version": "0.1.0",
+      "worlds": [
+        "3d"
+      ],
+      "description": "共享世界的小镇布局。沿街住宅、海滨步道与夜市道路。",
+      "path": "scenes/harbor-town/harbor-town.scene.soulstage",
+      "scene": {
+        "kind": "town",
+        "indoor": false,
+        "weather": [
+          "clear",
+          "rain",
+          "cloudy",
+          "snow"
+        ],
+        "seasons": [],
+        "objects": 0
+      },
+      "usage": "安装 Normal 后在世界或对话页选择对应地点。小镇会按世界清单连接住宅与室外地点。",
+      "models": "无需生成模型。",
+      "reads": "读取已加载的室外场景和居民住宅入口，不携带角色或聊天。",
+      "worldId": "soulstage.world.normal",
+      "size": 846
+    },
+    {
+      "id": "soulstage.scene.normal.home-3d",
+      "name": "家",
+      "description": "独立住宅包含客厅、卧室、厨房和浴室，按屋主区分房间与物件。",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "3d"
+      ],
+      "type": "scene",
+      "path": "scenes/home-3d/home-3d.scene.soulstage",
+      "scene": {
+        "indoor": true,
+        "weather": [
+          "clear"
+        ],
+        "seasons": [],
+        "objects": 15
+      },
+      "models": "WebGL 本地渲染，不需要生图模型。",
+      "usage": "安装 Normal 后在世界或对话页选择对应地点。场景加入世界后，同一世界的角色均可使用。",
+      "reads": "角色位置、物件和共享场景状态。",
+      "worldId": "soulstage.world.normal",
+      "size": 22570
+    },
+    {
+      "type": "scene",
+      "id": "soulstage.scene.normal.kitchen",
+      "name": "厨房",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "薄荷绿橱柜围着料理台，窗前是水槽，左边的灶台上放着红锅。",
+      "scene": {
+        "indoor": true,
+        "weather": [
+          "clear",
+          "cloudy",
+          "rain",
+          "snow"
+        ],
+        "seasons": [],
+        "objects": 0
+      },
+      "path": "scenes/kitchen/kitchen.scene.soulstage",
+      "usage": "安装 Normal 后在世界或对话页选择对应地点。同一世界内的角色共享场景，私人住宅按住户区分。",
+      "models": "安装和显示现有场景无需模型。聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。",
+      "reads": "使用厨房背景、窗户范围和角色站位。",
+      "worlds": [
+        "2d"
+      ],
+      "worldId": "soulstage.world.normal",
+      "size": 2245384
+    },
+    {
+      "type": "scene",
+      "id": "soulstage.scene.normal.lake",
+      "name": "湖畔公园",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "初夏傍晚的湖畔公园，晚霞染亮蓝紫色天际线，暖金色路灯初亮，湖面映着柔和暮光。",
+      "scene": {
+        "indoor": false,
+        "weather": [
+          "clear",
+          "cloudy",
+          "rain"
+        ],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ],
+        "objects": 4
+      },
+      "path": "scenes/lake/lake.scene.soulstage",
+      "usage": "安装 Normal 后在世界或对话页选择对应地点。同一世界内的角色共享场景，私人住宅按住户区分。",
+      "models": "安装和显示现有场景无需模型。聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。",
+      "reads": "读取季节、场景天气、步道位置、角色站位和物件布局，按季节选择背景。",
+      "worlds": [
+        "2d"
+      ],
+      "worldId": "soulstage.world.normal",
+      "size": 13255636
+    },
+    {
+      "type": "scene",
+      "id": "soulstage.scene.normal.living",
+      "name": "客厅",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "description": "客厅里，窗前有一块空地毯。",
+      "scene": {
+        "indoor": true,
+        "weather": [
+          "rain",
+          "cloudy",
+          "clear"
+        ],
+        "seasons": [],
+        "objects": 0
+      },
+      "path": "scenes/living/living.scene.soulstage",
+      "usage": "安装 Normal 后在世界或对话页选择对应地点。同一世界内的角色共享场景，私人住宅按住户区分。",
+      "models": "安装和显示现有场景无需模型。聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。",
+      "reads": "读取客厅背景、地面和窗格位置、角色当地时间与场景天气。",
+      "worlds": [
+        "2d"
+      ],
+      "worldId": "soulstage.world.normal",
+      "size": 1901433
+    },
+    {
+      "id": "soulstage.scene.normal.street-3d",
+      "name": "小吃街",
+      "description": "沿 50 米步行街探索十间店铺、五处长椅与五盏路灯，支持镜头跟随。",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "3d"
+      ],
+      "type": "scene",
+      "path": "scenes/street-3d/street-3d.scene.soulstage",
+      "scene": {
+        "indoor": false,
+        "weather": [
+          "clear"
+        ],
+        "seasons": [],
+        "objects": 20
+      },
+      "models": "WebGL 本地渲染，不需要生图模型。",
+      "usage": "安装 Normal 后在世界或对话页选择对应地点。场景加入世界后，同一世界的角色均可使用。",
+      "reads": "角色位置、物件和共享场景状态。",
+      "worldId": "soulstage.world.normal",
+      "size": 10495
+    },
+    {
+      "id": "soulstage.world.normal",
+      "type": "world",
+      "name": "Normal",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "path": "worlds/normal/normal.world.soulstage",
+      "description": "现代海滨小镇。住宅、小吃街、海边公园与公共场所组成可共同生活和探索的世界。",
+      "tags": [
+        "现代",
+        "世界",
+        "小镇",
+        "Normal"
+      ],
+      "world": {
+        "setting": "一座当代海滨小镇。住宅属于各自的住户，公共场所向来访者开放。遵循现实物理规律，日常生活可以使用现代技术。",
+        "rules": [
+          "尊重住宅主人的邀请和物品归属。",
+          "技术和物品的可用性以现场为准。"
+        ],
+        "entry": "visitor",
+        "home": "soulstage.scene.normal.home-3d",
+        "town": "soulstage.scene.normal.harbor-town",
+        "rooms": {
+          "home": "soulstage.scene.normal.living",
+          "bedroom": "soulstage.scene.normal.bedroom",
+          "kitchen": "soulstage.scene.normal.kitchen",
+          "bathroom": "soulstage.scene.normal.bathroom"
+        },
+        "disabledSkills": [],
+        "blockedActions": []
+      },
+      "requires": {
+        "soulstage.scene.normal.bathroom": "0.1.0",
+        "soulstage.scene.normal.bedroom": "0.1.0",
+        "soulstage.scene.normal.bistro": "0.1.0",
+        "soulstage.scene.normal.coast-3d": "0.1.0",
+        "soulstage.scene.normal.harbor-town": "0.1.0",
+        "soulstage.scene.normal.home-3d": "0.1.0",
+        "soulstage.scene.normal.kitchen": "0.1.0",
+        "soulstage.scene.normal.lake": "0.1.0",
+        "soulstage.scene.normal.living": "0.1.0",
+        "soulstage.scene.normal.street-3d": "0.1.0"
+      },
+      "usage": "在创意工坊安装 Normal 后，从「世界 → 世界设置」选择或新建存档。场景按世界共享，每位住户拥有自己的家。",
+      "models": "安装和浏览无需模型。自主活动使用灵魂对话和天理模型。",
+      "reads": "读取世界设定和已安装的场景。包内不含角色、私聊、记忆或个人存档。",
+      "size": 905
+    }
+  ]
+}

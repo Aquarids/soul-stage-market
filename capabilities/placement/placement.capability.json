@@ -1,0 +1,28 @@
+{
+  "format": "SoulStage/checkpoint/1",
+  "version": "0.1.0",
+  "minPlatform": "0.1.0",
+  "runtime": "soulstage-extension/1",
+  "database": {
+    "min": 1,
+    "max": 1
+  },
+  "id": "soulstage.capability.placement",
+  "name": "场景物件定位",
+  "description": "根据物件轮廓和支撑位置校正场景摆放。",
+  "extensions": [
+    {
+      "kind": "placement",
+      "title": "场景物件定位",
+      "steps": [
+        {
+          "op": "js",
+          "body": "const [l,t,r,b] = input.box;\nconst [il,it,ir,ib] = input.ink || input.box;\nconst src = [Math.min(l,il),Math.min(t,it),Math.max(r,ir),Math.max(b,ib)];\nconst detail = String(input.detail || \"\");\nconst suspended = /吊线|吊绳|吊链|吊杆|吊装|顶装|吸顶|天花板悬挂|从顶部垂下|(?:天花板|顶棚|屋顶|顶部)[^，。；]*?(?:悬挂|吊挂|垂下|吊下)/.test(detail);\nconst mount = [\"floor\",\"wall\",\"ceiling\"].includes(input.mount) ? input.mount : (suspended ? \"ceiling\" : input.motion === \"hang\" ? \"wall\" : \"floor\");\nconst x = (src[0]+src[2])/2;\nconst height = src[3]-src[1];\nconst transparentTop = Math.max(0,it-src[1]);\nlet y = src[3];\nif (mount === \"ceiling\") {\n  y = height - transparentTop;\n} else if (mount === \"floor\") {\n  y = Math.max(b,input.floor + Math.min(0.13,(b-t)*0.2)) + (src[3]-b);\n}\nreturn {src,x,y,height,mount};"
+        }
+      ]
+    }
+  ],
+  "worlds": [
+    "2d"
+  ]
+}

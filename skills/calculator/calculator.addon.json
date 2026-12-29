@@ -1,0 +1,41 @@
+{
+  "body": "if(input.event!=='invoke')return {};\nif(typeof input.query!=='string'||!input.query.trim())return {answer:'请输入表达式'};\nif(input.query.length>2048)return {answer:'表达式过长'};\nconst s=input.query.trim().replace(/[×✕＊]/g,'*').replace(/[÷／]/g,'/').replace(/[−－]/g,'-').replace(/＋/g,'+').replace(/（/g,'(').replace(/）/g,')').replace(/．/g,'.').replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296));\nconst configured=input.config&&input.config.precision;\nconst precision=Number.isInteger(configured)?Math.max(1,Math.min(100,configured)):16;\nlet pos=0,depth=0;\nfunction fail(){throw '表达式错误';}\nfunction skip(){while(pos<s.length&&/\\s/.test(s[pos]))pos++;}\nfunction peek(){skip();return s[pos];}\nfunction gcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b!==0n){const t=a%b;a=b;b=t;}return a;}\nfunction fraction(n,d){if(d===0n)throw '不能除以零';if(n===0n)return [0n,1n];if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return [n/g,d/g];}\nfunction number(){skip();const start=pos;let digits=0,places=0;while(pos<s.length&&s[pos]>='0'&&s[pos]<='9'){pos++;digits++;}if(s[pos]==='.'){pos++;while(pos<s.length&&s[pos]>='0'&&s[pos]<='9'){pos++;digits++;places++;}}if(!digits)fail();const raw=s.slice(start,pos).replace('.','');return fraction(BigInt(raw),10n**BigInt(places));}\nfunction factor(){let sign=1n;while(true){const c=peek();if(c!=='+'&&c!=='-')break;if(c==='-')sign=-sign;pos++;}let v;if(peek()==='('){pos++;depth++;if(depth>128)throw '括号嵌套过深';v=expression();if(peek()!==')')fail();pos++;depth--;}else{v=number();}return [sign*v[0],v[1]];}\nfunction term(){let a=factor();while(true){const op=peek();if(op!=='*'&&op!=='/')break;pos++;const b=factor();if(op==='*'){a=fraction(a[0]*b[0],a[1]*b[1]);}else{if(b[0]===0n)throw '不能除以零';a=fraction(a[0]*b[1],a[1]*b[0]);}}return a;}\nfunction expression(){let a=term();while(true){const op=peek();if(op!=='+'&&op!=='-')break;pos++;const b=term();const n=op==='+'?a[0]*b[1]+b[0]*a[1]:a[0]*b[1]-b[0]*a[1];a=fraction(n,a[1]*b[1]);}return a;}\nfunction format(v){let n=v[0],d=v[1];if(n===0n)return '0';const negative=n<0n;if(negative)n=-n;let rest=d,twos=0,fives=0;while(rest%2n===0n){rest/=2n;twos++;}while(rest%5n===0n){rest/=5n;fives++;}const places=rest===1n?Math.max(twos,fives):precision;const scale=10n**BigInt(places);const scaled=n*scale;let rounded=scaled/d;if((scaled%d)*2n>=d)rounded++;if(rounded===0n)return '0';let text=rounded.toString();if(places>0){text=text.padStart(places+1,'0');const cut=text.length-places;const tail=text.slice(cut).replace(/0+$/,'');text=text.slice(0,cut)+(tail?'.'+tail:'');}return (negative?'-':'')+text;}\ntry{if(/[^0-9+\\-*/().\\s]/.test(s))return {answer:'表达式包含非法字符'};const result=expression();skip();if(pos!==s.length)fail();return {answer:format(result)};}catch(e){return {answer:typeof e==='string'?e:'表达式错误'};}",
+  "defaults": {
+    "precision": 16
+  },
+  "description": "无状态数学计算器，支持四则运算、正负数、括号、小数及常用乘除符号，按照运算优先级精确计算，自动检查非法输入并拒绝除零。",
+  "entry": "extension",
+  "events": [
+    "invoke"
+  ],
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.calculator",
+  "keywords": [
+    "计算器",
+    "计算",
+    "算一下",
+    "数学",
+    "四则运算",
+    "加减乘除",
+    "+",
+    "-",
+    "*",
+    "/",
+    "×",
+    "÷",
+    "(",
+    ")",
+    "＋",
+    "－"
+  ],
+  "name": "计算器",
+  "permissions": [],
+  "requires": {},
+  "scope": "shared",
+  "usage": "调用时将数学表达式放入 query，如 (5+3)×2.5，返回十进制结果或简短中文错误。循环小数按配置四舍五入。",
+  "version": "0.1.0",
+  "worlds": [
+    "2d",
+    "3d"
+  ]
+}

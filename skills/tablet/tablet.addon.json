@@ -1,0 +1,20 @@
+{
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.tablet",
+  "name": "随身平板 · 2D",
+  "version": "0.1.0",
+  "worlds": [
+    "2d"
+  ],
+  "requires": {
+    "soulstage.asset.tablet": "0.1.0"
+  },
+  "description": "显示角色实际使用的检索词、网页来源、视频片段和阅读记录。",
+  "entry": "display",
+  "asset": "soulstage.asset.tablet",
+  "channels": [
+    "search",
+    "video",
+    "reading"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "format": "SoulStage/checkpoint/1",
+  "version": "0.1.0",
+  "minPlatform": "0.1.0",
+  "runtime": "soulstage-extension/1",
+  "database": {
+    "min": 1,
+    "max": 1
+  },
+  "id": "soulstage.capability.production",
+  "name": "制作流程纠错",
+  "description": "根据试穿反馈调整服装分层和颈部衔接。",
+  "extensions": [
+    {
+      "kind": "production",
+      "title": "制作流程纠错",
+      "steps": [
+        {
+          "op": "js",
+          "body": "const v=input.value;\nif(input.stage==='layering'&&v!==null&&typeof v==='object'&&!Array.isArray(v)){\n  const {sourceNeckHeight:h,sourceNeckWidth:w,shoulderY,topY,offset,innerY,overlap}=v;\n  if(![h,w,shoulderY,topY,offset,innerY,overlap].every(Number.isFinite)||h<=0||w<=0||shoulderY<=0||offset<0||overlap<0)return {value:'unsupported'};\n  const visibleStart=topY+offset;\n  if(!Number.isFinite(visibleStart)||h>=shoulderY)return {value:'unsupported'};\n  const neckEnd=h;\n  const join=overlap>0?overlap:Math.min(1,h/2);\n  if(join>=neckEnd)return {value:'unsupported'};\n  const underY=neckEnd-join;\n  const outerY=underY-offset;\n  const edge=outerY+offset;\n  const tolerance=Number.EPSILON*Math.max(1,h,Math.abs(outerY),offset)*4;\n  if(!Number.isFinite(edge)||underY<=0||edge-underY>tolerance||overlap-(neckEnd-underY)>tolerance)return {value:'unsupported'};\n  if(![outerY,underY,neckEnd].every(Number.isFinite)||neckEnd<=underY||neckEnd>shoulderY)return {value:'unsupported'};\n  return {value:{outerY,underY,neckEnd,neckWidth:w}};\n}\nif(input.stage!=='collar'||v===null||typeof v!=='object'||Array.isArray(v))return {value:v};\nconst {topY,offset,innerY,overlap}=v;\nif(![topY,offset,innerY,overlap].every(Number.isFinite)||offset<0||overlap<0)return {value:'unsupported'};\nconst visibleStart=topY+offset;\nconst exposedHeight=visibleStart-innerY;\nconst correction=exposedHeight+overlap;\nif(correction===0)return {value:v};\nconst newTopY=innerY-overlap-offset;\nif(!Number.isFinite(newTopY))return {value:'unsupported'};\nreturn {value:{...v,topY:newTopY}};"
+        }
+      ]
+    }
+  ],
+  "worlds": [
+    "2d"
+  ]
+}

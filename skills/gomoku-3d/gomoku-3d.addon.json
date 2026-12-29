@@ -1,0 +1,30 @@
+{
+  "analyze": "const n=input.size,b=input.cells,p=input.turn,q=3-p,N=n*n,m=(n-1)/2,D=[[1,0],[0,1],[1,1],[1,-1]];let used=0;for(let i=0;i<N;i++)if(b[i]!==0)used++;if(!used){const c=Math.floor(n/2),k=c*n+c;return {candidates:[{index:k,score:10000,reason:'天元开局，四面伸展，兼顾两条斜线与中央控制。'}]};}function assess(x,y,s){let win=0,open4=0,four=0,open3=0,three=0,two=0,links=0;for(let d=0;d<4;d++){const dx=D[d][0],dy=D[d][1];let t='';for(let j=-4;j<=4;j++){const a=x+j*dx,c=y+j*dy;if(j===0)t+='X';else if(a<0||a>=n||c<0||c>=n)t+='#';else{const v=b[c*n+a];t+=v===s?'X':v===0?'.':'#';}}let run=1;for(let j=3;j>=0&&t[j]==='X';j--)run++;for(let j=5;j<9&&t[j]==='X';j++)run++;if(run>=5){win++;continue;}links+=run-1;let gaps=0,last=-1,best=0,ways=0;for(let a=0;a<=4;a++){let count=0,gap=-1,ok=true;for(let j=a;j<a+5;j++){if(t[j]==='#'){ok=false;break;}if(t[j]==='X')count++;else gap=j;}if(!ok)continue;if(count===4&&gap!==last){gaps++;last=gap;}if(count>best){best=count;ways=1;}else if(count===best)ways++;}if(gaps>=2){open4++;continue;}if(gaps===1){four++;continue;}if(t.indexOf('.XXX..')>=0||t.indexOf('..XXX.')>=0||t.indexOf('.XX.X.')>=0||t.indexOf('.X.XX.')>=0){open3++;continue;}if(best===3){three++;continue;}if(best===2)two+=ways>=2?2:1;}let value=open4*120000+four*24000+open3*6500+three*1100+two*160+links*75;if(four>=2)value+=95000;if(four&&open3)value+=65000;if(open3>=2)value+=42000;if(open3&&three)value+=2300;if(three>=2)value+=1100;return {win:win,o4:open4,f4:four,o3:open3,t3:three,t2:two,v:value};}let all=[];for(let k=0;k<N;k++){if(b[k]!==0)continue;const x=k%n,y=Math.floor(k/n);let near=0,own=0,opp=0;for(let dy=-2;dy<=2;dy++){const yy=y+dy;if(yy<0||yy>=n)continue;for(let dx=-2;dx<=2;dx++){const xx=x+dx;if(xx<0||xx>=n)continue;const v=b[yy*n+xx];if(!v)continue;const w=Math.max(Math.abs(dx),Math.abs(dy))===1?3:1;near+=w;if(v===p)own+=w;else opp+=w;}}if(!near)continue;const A=assess(x,y,p),B=assess(x,y,q),center=Math.round(n*3-2*(Math.abs(x-m)+Math.abs(y-m))),pos=center+near*4+own*3+opp*2;let score=0,reason='',kind=0;if(A.win){score=10000000+A.win*100000+Math.min(90000,A.v+B.v)+pos;reason=A.win>1?'一子同时贯通多条五连，立即获胜。':'直接连成五子或长连，立即获胜。';kind=5;}else if(B.win){score=7000000+B.win*100000+Math.min(90000,A.v+Math.floor(B.v/2))+pos;reason=A.f4||A.o4?'封住对手立即获胜点，同时形成己方四子攻势。':'对手下一手可成五，优先占据其必胜点。';kind=4;}else{score=Math.round(A.v*1.08+B.v*0.96)+pos;if(A.o4){reason='形成活四，留下两个不同的成五点。';kind=3;}else if(A.f4>=2){reason='制造双四，多个方向同时威胁成五。';kind=3;}else if(A.f4&&A.o3){reason='形成四三复合威胁，迫使对手应对。';kind=3;}else if(B.o4||B.f4>=2){reason='抢占关键交叉点，阻止对手形成活四或双四。';kind=2;}else if(B.f4&&B.o3){reason='提前拆解对手的四三复合攻势。';kind=2;}else if(A.o3>=2){reason='构成双活三，为后续多方向进攻创造机会。';kind=3;}else if(B.o3>=2){reason='封锁对手双活三的关键落点，降低连续威胁。';kind=2;}else if(A.f4){reason='形成冲四，争取主动并迫使对手防守。';kind=3;}else if(B.f4&&B.v>A.v){reason='压制对手潜在冲四，避免被连续追击。';kind=2;}else if(A.o3&&B.o3){reason='攻守兼备，形成己方活三并限制对方伸展。';kind=3;}else if(A.o3){reason='形成活三，保留两端延伸的进攻机会。';kind=3;}else if(B.o3){reason='抢占对方活三要点，打断其后续进攻。';kind=2;}else if(A.t3&&A.v>=B.v){reason='连接己方棋形，积累后续冲四机会。';kind=1;}else if(B.t3&&B.v>A.v){reason='限制对方已有棋形，稳步巩固防线。';kind=2;}else if(A.t2>=3){reason='兼顾多个发展方向，铺设后续进攻棋路。';kind=1;}else if(Math.abs(x-m)+Math.abs(y-m)<=3){reason='稳占中央附近，保留灵活的布局空间。';kind=0;}else{reason='平缓扩展棋形，保留周旋空间，适合轻松对弈。';kind=0;}}all.push({index:k,score:score,reason:reason,kind:kind});}all.sort((a,c)=>c.score-a.score||a.index-c.index);let out=[],seen={};function add(v){if(v&&out.length<6&&!seen[v.index]){seen[v.index]=true;out.push({index:v.index,score:v.score,reason:v.reason});}}for(let i=0;i<all.length&&i<4;i++)add(all[i]);for(let i=4;i<all.length&&out.length<6;i++){if(all[i].kind>=4)add(all[i]);else break;}let hasAttack=false,hasDef=false;for(let i=0;i<4&&i<all.length;i++){if(all[i].kind===3||all[i].kind===5)hasAttack=true;if(all[i].kind===2||all[i].kind===4)hasDef=true;}if(out.length<5){for(let i=4;i<all.length;i++){const v=all[i];if((!hasAttack&&v.kind===3)||(!hasDef&&v.kind===2)){add(v);break;}}}if(out.length<6){let mild=null;for(let i=4;i<all.length;i++){const v=all[i];if(!seen[v.index]&&v.kind<=1){mild=v;break;}}add(mild);}for(let i=0;i<all.length&&out.length<6;i++)add(all[i]);out.sort((a,c)=>c.score-a.score||a.index-c.index);return {candidates:out};",
+  "asset": "soulstage.asset.gomoku-classic-3d",
+  "description": "3D 世界的五子棋对局，使用海蓝棋具。",
+  "entry": "activity",
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.gomoku-3d",
+  "keywords": [
+    "五子棋",
+    "自由五子棋",
+    "下棋",
+    "陪我下棋",
+    "来一盘",
+    "棋局",
+    "黑白棋子",
+    "五子连珠",
+    "对弈"
+  ],
+  "name": "海蓝 · 立体五子棋",
+  "requires": {
+    "soulstage.asset.gomoku-classic-3d": "0.1.0"
+  },
+  "rules": "const n=input.size,b=input.cells.slice(),p=input.turn,k=input.index,x=k%n,y=Math.floor(k/n),dirs=[[1,0],[0,1],[1,1],[1,-1]];b[k]=p;let winner=0,line=[];for(let d=0;d<dirs.length;d++){const dx=dirs[d][0],dy=dirs[d][1];let a=x-dx,c=y-dy,L=[];while(a>=0&&a<n&&c>=0&&c<n&&b[c*n+a]===p){L.push(c*n+a);a-=dx;c-=dy;}L.reverse();L.push(k);a=x+dx;c=y+dy;while(a>=0&&a<n&&c>=0&&c<n&&b[c*n+a]===p){L.push(c*n+a);a+=dx;c+=dy;}if(L.length>=5&&L.length>line.length){winner=p;line=L;}}if(!winner&&b.indexOf(0)===-1)winner=3;return {cells:b,turn:3-p,winner:winner,line:line};",
+  "size": 15,
+  "usage": "黑方先行，双方轮流在空交叉点放置一枚棋子。横、竖或两个斜向任意方向连续五枚及以上同色棋子即获胜，无禁手，棋盘落满仍无胜者则为平局。角色参考候选落点及其攻防理由，根据性格、棋力和对局气氛自主选择落子，也可以适当让棋。",
+  "version": "0.1.0",
+  "worlds": [
+    "3d"
+  ]
+}

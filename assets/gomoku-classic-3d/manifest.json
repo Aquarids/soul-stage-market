@@ -1,0 +1,22 @@
+{
+  "type": "asset",
+  "id": "soulstage.asset.gomoku-classic-3d",
+  "name": "海蓝 · 立体棋具",
+  "version": "0.1.0",
+  "description": "深海蓝与贝壳白棋子，适配 3D 世界。",
+  "author": "soul stage",
+  "path": "gomoku-classic-3d.addon.json",
+  "requires": {},
+  "tags": [
+    "棋盘",
+    "五子棋",
+    "墨玉",
+    "木纹"
+  ],
+  "usage": "由 3D 五子棋技能加载。",
+  "models": "无需模型。",
+  "reads": "只提供颜色、星位与音效频率，不读取角色信息。",
+  "worlds": [
+    "3d"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "soulstage.scene.normal.home-3d",
+  "name": "家",
+  "description": "独立住宅包含客厅、卧室、厨房和浴室，按屋主区分房间与物件。",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "worlds": [
+    "3d"
+  ],
+  "type": "scene",
+  "path": "home-3d.scene.soulstage",
+  "scene": {
+    "indoor": true,
+    "weather": [
+      "clear"
+    ],
+    "seasons": [],
+    "objects": 15
+  },
+  "models": "WebGL 本地渲染，不需要生图模型。",
+  "usage": "安装 Normal 后在世界或对话页选择对应地点。场景加入世界后，同一世界的角色均可使用。",
+  "reads": "角色位置、物件和共享场景状态。",
+  "worldId": "soulstage.world.normal"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "asset",
+  "id": "soulstage.asset.gomoku-classic",
+  "name": "暖檀·墨玉凝脂",
+  "version": "0.1.0",
+  "description": "以蜜色榧木为盘，深檀木包边，细褐棋线配朱砂印色与九枚星位。黑子呈青墨玉色，白子如温润羊脂玉，柔和高光衬托棋子质感。落子音采用沉静清脆的中频玉石叩木音色。",
+  "author": "soul stage",
+  "path": "gomoku-classic.addon.json",
+  "requires": {},
+  "tags": [
+    "棋盘",
+    "五子棋",
+    "墨玉",
+    "木纹"
+  ],
+  "usage": "随「弈心·自由五子棋」自动安装。进入棋局后应用木纹棋盘、玉石棋子和落子音效。",
+  "models": "无需模型。",
+  "reads": "只提供颜色、星位与音效频率，不读取角色信息。",
+  "worlds": [
+    "2d"
+  ]
+}

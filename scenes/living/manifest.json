@@ -1,0 +1,26 @@
+{
+  "type": "scene",
+  "id": "soulstage.scene.normal.living",
+  "name": "客厅",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "description": "客厅里，窗前有一块空地毯。",
+  "scene": {
+    "indoor": true,
+    "weather": [
+      "rain",
+      "cloudy",
+      "clear"
+    ],
+    "seasons": [],
+    "objects": 0
+  },
+  "path": "living.scene.soulstage",
+  "usage": "安装 Normal 后在世界或对话页选择对应地点。同一世界内的角色共享场景，私人住宅按住户区分。",
+  "models": "安装和显示现有场景无需模型。聊天需配置「天理 → 通用管理模型」和「灵魂 → 角色对话模型」。",
+  "reads": "读取客厅背景、地面和窗格位置、角色当地时间与场景天气。",
+  "worlds": [
+    "2d"
+  ],
+  "worldId": "soulstage.world.normal"
+}
