@@ -1,6 +1,6 @@
 # 大肥鱼完整版
 
-原版角色、积木皮肤、8 套额外穿搭和 3 款独立配饰。
+原版角色、积木皮肤、4 套额外穿搭和 3 款独立配饰。
 
 适用维度　2D / 3D
 
@@ -12,4 +12,4 @@
 
 **读取的信息**　仅记录所需包的 ID 和最低版本，不附带任何个人数据。
 
-版本 0.1.0 · soul stage · `soulstage.collection.whale.complete`
+版本 0.1.2 · soul stage · `soulstage.collection.whale.complete`

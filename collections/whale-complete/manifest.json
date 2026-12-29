@@ -4,8 +4,8 @@
   "name": "大肥鱼完整版",
   "author": "soul stage",
   "characterId": "soulstage.character.whale",
-  "description": "原版角色、积木皮肤、8 套额外穿搭和 3 款独立配饰。",
-  "version": "0.1.0",
+  "description": "原版角色、积木皮肤、4 套额外穿搭和 3 款独立配饰。",
+  "version": "0.1.2",
   "worlds": [
     "2d",
     "3d"
@@ -13,14 +13,10 @@
   "requires": {
     "soulstage.character.whale": "0.1.0",
     "soulstage.skin.whale.block": "0.1.0",
-    "soulstage.outfit.whale.starry-pajamas": "0.1.0",
     "soulstage.outfit.whale.starry-slippers": "0.1.0",
     "soulstage.outfit.whale.black-nightdress": "0.1.0",
     "soulstage.outfit.whale.casual": "0.1.0",
-    "soulstage.outfit.whale.after-rain": "0.1.0",
     "soulstage.outfit.whale.silver-night": "0.1.0",
-    "soulstage.outfit.whale.lounge": "0.1.0",
-    "soulstage.outfit.whale.raincoat": "0.1.0",
     "soulstage.accessory.whale.star-headband": "0.1.0",
     "soulstage.accessory.whale.fluffy-slippers": "0.1.0",
     "soulstage.accessory.whale.blue-sneakers": "0.1.0"
