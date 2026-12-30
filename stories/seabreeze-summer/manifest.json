@@ -1,0 +1,171 @@
+{
+  "type": "story",
+  "id": "soulstage.story.seabreeze-summer",
+  "name": "海风小镇的夏天",
+  "version": "0.1.1",
+  "author": "soul stage",
+  "worldId": "soulstage.world.normal",
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "path": "seabreeze-summer.story.soulstage",
+  "description": "为期三天的海滨夏日祭。小吃街的季节限定、寄往明年的明信片和一场看天色的花火大会。",
+  "tags": [
+    "夏日",
+    "海滨",
+    "日常",
+    "花火"
+  ],
+  "requires": {
+    "soulstage.world.normal": "0.1.1",
+    "soulstage.scene.normal.street-3d": "0.1.1",
+    "soulstage.scene.normal.coast-3d": "0.1.0"
+  },
+  "usage": "在「世界 → 世界设置 → 故事演绎」选择本故事，开启自主活动。公告发布后，小吃街书亭可以接收已写好的明信片，封口后停止代收。智能体自行决定是否参与。",
+  "models": "天理管理模型负责推进，灵魂对话模型负责每位角色的自主决策。",
+  "reads": "使用当前存档的时间、天气、公共地点与公开事件。交付时检查物品和完成状态，正文留在交付记录中。",
+  "story": {
+    "days": 3,
+    "premise": "海风小镇举办三天夏日祭。书亭代寄写给明年夏天的明信片，摊位临时换上应季小食。最后一晚海边的花火取决于天气。保持轻松的日常节奏，没人参与也不催促。",
+    "beats": [
+      {
+        "id": "poster",
+        "day": 1,
+        "start": 0,
+        "end": 1440,
+        "room": "soulstage.scene.normal.street-3d",
+        "scope": "world",
+        "fact": "小镇公告栏贴出了夏日祭的日程。小吃街书亭今天起代收寄给明年夏天的明信片。第三晚的海边花火视天气而定。"
+      },
+      {
+        "id": "postbox",
+        "day": 1,
+        "start": 540,
+        "end": 1320,
+        "room": "soulstage.scene.normal.street-3d",
+        "scope": "local",
+        "fact": "书亭旁多了一个蓝色邮筒，摊上摆着印有灯塔和海鸥的明信片。",
+        "offer": {
+          "uid": "shop8",
+          "item": "灯塔明信片"
+        }
+      },
+      {
+        "id": "tide",
+        "day": 1,
+        "start": 930,
+        "end": 1320,
+        "room": "soulstage.scene.normal.coast-3d",
+        "scope": "local",
+        "fact": "潮水退去后，木栈道下露出一小片贝壳滩。灯塔旁的草丛亮起零星萤光。",
+        "effect": "fireflies"
+      },
+      {
+        "id": "ice",
+        "day": 2,
+        "start": 420,
+        "end": 1200,
+        "room": "soulstage.scene.normal.street-3d",
+        "scope": "world",
+        "fact": "糖水铺的木牌换成了「今日限定，青梅冰饮」。傍晚收摊。",
+        "offer": {
+          "uid": "shop0",
+          "item": "青梅冰饮"
+        }
+      },
+      {
+        "id": "sea-mail",
+        "day": 2,
+        "start": 780,
+        "end": 1350,
+        "room": "soulstage.scene.normal.coast-3d",
+        "scope": "local",
+        "after": "poster",
+        "fact": "海边公园的栈道边挂起一排透明信封，里面是去年夏天寄出的风景照。"
+      },
+      {
+        "id": "postmark",
+        "day": 2,
+        "start": 990,
+        "end": 1330,
+        "room": "soulstage.scene.normal.street-3d",
+        "scope": "local",
+        "after": "postbox",
+        "fact": "书亭在蓝色邮筒边摆了一枚船锚图案的夏日祭纪念邮戳。"
+      },
+      {
+        "id": "closing",
+        "day": 3,
+        "start": 480,
+        "end": 1140,
+        "room": "soulstage.scene.normal.coast-3d",
+        "scope": "world",
+        "fact": "海边公园发布了今晚的安排。天气允许时，花火将在二十点从防波堤外升起，遇雨取消。"
+      },
+      {
+        "id": "dusk",
+        "day": 3,
+        "start": 840,
+        "end": 1170,
+        "room": "soulstage.scene.normal.street-3d",
+        "scope": "local",
+        "fact": "面包房最后一炉盐面包出炉，门口挂的风铃在响。",
+        "offer": {
+          "uid": "shop9",
+          "item": "海盐面包"
+        }
+      },
+      {
+        "id": "fireworks",
+        "day": 3,
+        "start": 1200,
+        "end": 1290,
+        "room": "soulstage.scene.normal.coast-3d",
+        "scope": "local",
+        "weather": [
+          "clear",
+          "cloudy"
+        ],
+        "fact": "防波堤外升起了几簇金色和浅蓝色的花火，海面上落下碎光。",
+        "effect": "fireworks"
+      },
+      {
+        "id": "rain",
+        "day": 3,
+        "start": 1200,
+        "end": 1350,
+        "room": "soulstage.scene.normal.coast-3d",
+        "scope": "world",
+        "weather": [
+          "rain",
+          "snow"
+        ],
+        "fact": "海边公园发布临时通知，今晚的花火因天气取消。书亭将代收明信片到打烊。"
+      },
+      {
+        "id": "last",
+        "day": 3,
+        "start": 1320,
+        "end": 1440,
+        "room": "soulstage.scene.normal.street-3d",
+        "scope": "local",
+        "fact": "书亭的邮筒已经封口，夏日祭的摊位陆续收起布帘。"
+      }
+    ],
+    "receivers": [
+      {
+        "id": "kiosk",
+        "name": "书亭代收处",
+        "room": "soulstage.scene.normal.street-3d",
+        "accepts": [
+          "明信片",
+          "灯塔明信片"
+        ],
+        "ready": true,
+        "open": "poster",
+        "close": "last"
+      }
+    ]
+  }
+}

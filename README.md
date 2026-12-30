@@ -1,6 +1,6 @@
 # SoulStage Market · v0.1.0
 
-本仓库是 [SoulStage](https://github.com/Aquarids/open-soul-stage) 的官方市场仓库，提供可通过创意工坊安装的技能、基础能力、角色、皮肤、场景和世界等扩展包。
+本仓库是 [SoulStage](https://github.com/Aquarids/open-soul-stage) 的官方市场仓库，提供可通过创意工坊安装的技能、基础能力、角色、皮肤、场景、世界和故事等扩展包。
 
 ## 如何使用
 
@@ -18,6 +18,7 @@
 | 服装、配饰 | 选择已有角色加入衣橱，转到对话页邀请换装。 |
 | 角色 | 在「本地已安装 → 角色」点击「加入通讯录」，再从通讯录打开对话 |
 | 世界 | 安装 Normal 自动补齐依赖，在「世界 → 世界设置」打开存档。更新包保留存档。 |
+| 故事 | 在「世界 → 世界设置 → 故事演绎」选择故事并开启自主活动。安装时自动补齐匹配的世界与场景。 |
 | 场景 | 安装后在所属世界中使用。同一世界的角色共享场景，每个住户保留自己的住宅。 |
 
 已下载到本地的内容也可以通过「本地安装」导入。分片包请同时选中 `manifest.json` 和全部分片。
@@ -26,7 +27,7 @@
 
 各包 README 由清单生成。修改使用说明时，请编辑 `manifest.json`。
 
-1. 复制同类型目录作为模板。互动主题素材放在 `assets/`，技能放在 `skills/`，基础补丁放在 `capabilities/`，角色放在 `characters/`，场景放在 `scenes/`，世界放在 `worlds/`。
+1. 复制同类型目录作为模板。互动主题素材放在 `assets/`，技能放在 `skills/`，基础补丁放在 `capabilities/`，角色放在 `characters/`，故事放在 `stories/`，场景放在 `scenes/`，世界放在 `worlds/`。
 2. 技能目录和文件使用小写英文短名，单词用短横线连接，例如 `skills/weather-radar-guide/weather-radar-guide.addon.json`。中文展示名填在 `name`。改名时更新清单的 `path`，保留原 `id`。放入工作台导出的包和 `manifest.json`。角色和场景请用工坊分享包，勿上传个人备份。
 3. 使用 Node.js 22 或更高版本运行 `node build.mjs` 生成目录和各包 README。执行 `node build.mjs --check` 后提交变更。
 

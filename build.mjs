@@ -3,7 +3,7 @@ import {createGunzip,gzipSync} from "node:zlib"
 import {Readable} from "node:stream"
 import {fileURLToPath} from "node:url"
 process.chdir(fileURLToPath(new URL(".",import.meta.url)))
-const folders={asset:"assets",skill:"skills",capability:"capabilities",character:"characters",skin:"skins",outfit:"outfits",accessory:"accessories",collection:"collections",scene:"scenes",world:"worlds"}
+const folders={asset:"assets",skill:"skills",capability:"capabilities",character:"characters",skin:"skins",outfit:"outfits",accessory:"accessories",collection:"collections",scene:"scenes",world:"worlds",story:"stories"}
 const version=/^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/
 const id=/^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/
 const filename=/^[a-zA-Z0-9_][a-zA-Z0-9._-]*$/u
@@ -49,13 +49,31 @@ for(const [type,dir] of Object.entries(folders)){
    }
  }
  if(m.id.startsWith("soulstage."))check(m.author==="soul stage" && m.id.startsWith("soulstage."+type+"."),"官方包命名")
+ if(type==="story"){
+  check(m.path===entry.name+".story.soulstage" && m.requires?.[m.worldId] && m.story?.premise?.trim() && Number.isInteger(m.story.days) && m.story.days>0 && m.story.days<=90 && m.story.beats?.length>0 && m.story.beats.length<=64,"故事清单")
+  const seen=new Set()
+  for(const b of m.story.beats){
+   check(!seen.has(b.id)&&(!b.after||seen.has(b.after))&&m.requires[b.room]&&b.fact?.trim()&&b.fact.length<=160&&["world","local"].includes(b.scope)&&b.day>0&&b.day<=m.story.days&&b.start>=0&&b.end<=1440&&b.start<b.end,"故事事件")
+   seen.add(b.id)
+  }
+ }
  if(type==="world"){
   check(m.path===entry.name+".world.soulstage" && m.world?.setting?.trim() && m.requires?.[m.world.home] && m.requires?.[m.world.town],"世界清单")
   check(["visitor","strict","native"].includes(m.world.entry??"visitor"),"准入模式")
   if(m.world.entry==="strict")check(Array.isArray(m.world.allowedCharacters)&&m.world.allowedCharacters.length>0,"允许入住的角色包")
   if(m.world.entry==="native")check(m.world.origin?.hometown?.trim()&&m.world.origin?.occupation?.trim(),"原生身份的故乡和职业")
+ }
+ if(type==="world"||type==="story"){
+  const receivers=m[type].receivers??[],ids=new Set(),beats=new Set(m.story?.beats?.map(b=>b.id))
+  check(Array.isArray(receivers)&&receivers.length<=24,"交付点数量")
+  for(const r of receivers){
+   check(typeof r.id==="string"&&/^[a-z][a-z0-9_-]{0,47}$/.test(r.id)&&!ids.has(r.id)&&r.name?.trim()&&r.name.length<=48&&m.requires[r.room]&&r.room!==m.worldId&&Array.isArray(r.accepts)&&r.accepts.length>0&&r.accepts.length<=24&&r.accepts.every(n=>n?.trim()&&n.length<=32)&&[r.open,r.close].every(k=>k===undefined||beats.has(k))&&(r.ready===undefined||typeof r.ready==="boolean"),"交付点")
+   ids.add(r.id)
+  }
+ }
+ if(type==="world"||type==="story"){
   const frame=v=>{const b=Buffer.from(JSON.stringify(v)),n=Buffer.alloc(4);n.writeUInt32BE(b.length);return Buffer.concat([n,b])}
-  const content=gzipSync(Buffer.concat([frame({format:"SoulStage/world/1",addon:m}),frame({end:0})]))
+  const content=gzipSync(Buffer.concat([frame({format:"SoulStage/"+type+"/1",addon:m}),frame({end:0})]))
   if(!process.argv.includes("--check"))writeFileSync(folder+m.path,content)
  }
 
@@ -79,6 +97,11 @@ for(const [type,dir] of Object.entries(folders)){
  check(body.format==="SoulStage/addon/1"&&body.entry==="asset"&&body.theme&&!body.body&&!Object.keys(body.requires??{}).length,"素材格式")
  }else if(type==="skill"){
  check(body.entry!=="asset","素材请放入 assets")
+ if(body.entry==="publication"){
+  check(body.writer===(body.scope==="world"?"management":"soul"),"刊物撰稿模型")
+  const sources=body.scope==="world"?["action","speech","environment","exchange"]:["action","exchange","speech","work","plan","contact"]
+  check(["character","world"].includes(body.scope)&&!body.body&&!body.steps&&Array.isArray(body.sections)&&body.sections.length>0&&body.sections.every(v=>sources.includes(v))&&new Set(body.sections).size===body.sections.length&&/^#[0-9a-f]{6}$/i.test(body.accent)&&Number.isInteger(body.highlights)&&body.highlights>=3&&body.highlights<=10,"刊物范围、版面或配色")
+ }
  if(body.entry==="display"){
   const asset=known.get(body.asset)
   check(asset?.type==="asset"&&body.requires?.[body.asset]&&json(asset.path).layout==="screen","平板素材依赖")
@@ -92,7 +115,7 @@ for(const [type,dir] of Object.entries(folders)){
  check(body.format==="SoulStage/checkpoint/1"&&body.extensions?.length===1&&m.kind===body.extensions[0].kind&&m.name===body.extensions[0].title,"基础能力")
  }else check(body.type===type,"资源类型")
  if(type==="scene")check(id.test(m.worldId)&&body.worldId===m.worldId,"场景所属世界")
- if(type==="world")check(JSON.stringify(m)===JSON.stringify(body),"世界清单与包不一致")
+ if(type==="world"||type==="story")check(JSON.stringify(m)===JSON.stringify(body),"世界或故事清单与包不一致")
  if(type==="skin")check(known.get(m.characterId)?.type==="character"&&body.characterId===m.characterId&&id.test(m.rigId)&&m.rigId===body.rigId&&m.renderer===body.renderer&&m.renderer==="three"&&m.worlds[0]==="3d","皮肤关联或渲染器")
  if(type==="character")check(m.id===m.characterId&&body.characterId===m.id&&m.worlds.every(w=>id.test(m.defaultSkins?.[w])),"角色标识或初始皮肤")
  if(["accessory","outfit","collection"].includes(type)){
@@ -106,6 +129,7 @@ for(const [type,dir] of Object.entries(folders)){
  }
  const item={...m,path:Array.isArray(m.path)?files:files[0],size}
  if(body.scene)item.scene=body.scene
+ if(type==="story")delete item.story
  known.set(m.id,item);items.push(item)
  for(const key of ["usage","models","reads"])check(typeof m[key]==="string"&&m[key].trim()&&m[key].length<=600,key)
  const md=["# "+m.name,m.description,"适用维度　"+m.worlds.join(" / ").toUpperCase(),...(m.worldId?["所属世界　"+m.worldId]:[]),"## 如何使用",m.usage,"**模型配置**　"+m.models,"**读取的信息**　"+m.reads,"版本 "+m.version+" · "+m.author+" · `"+m.id+"`"].join("\n\n")+"\n"
@@ -119,7 +143,7 @@ function visit(item,chain=[]){
  if(chain.includes(item.id))throw Error("循环依赖 "+item.id)
  for(const [key,min] of Object.entries(item.requires??{})){
  const dep=known.get(key)
- if(!dep||(item.type==="world"?(dep.type!=="scene"||dep.worldId!==item.id||!item.worlds.includes(dep.worlds[0])):item.type==="collection"?(!["character","outfit","skin","accessory"].includes(dep.type)||dep.characterId!==item.characterId):(!["skill","asset"].includes(dep.type)||!item.worlds.every(v=>dep.worlds.includes(v))))||!version.test(min)||dep.version.localeCompare(min,"en",{numeric:true})<0)throw Error("缺少依赖 "+key+" "+min)
+ if(!dep||(item.type==="story"?(key===item.worldId?dep.type!=="world":dep.type!=="scene"||dep.worldId!==item.worldId||!dep.worlds.includes("3d")):item.type==="world"?(dep.type!=="scene"||dep.worldId!==item.id||!item.worlds.includes(dep.worlds[0])):item.type==="collection"?(!["character","outfit","skin","accessory"].includes(dep.type)||dep.characterId!==item.characterId):(!["skill","asset"].includes(dep.type)||!item.worlds.every(v=>dep.worlds.includes(v))))||!version.test(min)||dep.version.localeCompare(min,"en",{numeric:true})<0)throw Error("缺少依赖 "+key+" "+min)
  visit(dep,[...chain,item.id])
  }
  done.add(item.id)

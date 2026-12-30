@@ -1,0 +1,23 @@
+{
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.world-daily",
+  "version": "0.1.1",
+  "name": "世界日报",
+  "description": "由天理根据当日公告和公开活动撰写新闻，保留当天记录，支持导出 PNG。",
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "requires": {},
+  "scope": "world",
+  "entry": "publication",
+  "sections": [
+    "environment",
+    "exchange",
+    "action",
+    "speech"
+  ],
+  "accent": "#177d80",
+  "highlights": 7,
+  "writer": "management"
+}

@@ -261,6 +261,30 @@
       "size": 3787
     },
     {
+      "id": "soulstage.skill.character-diary",
+      "version": "0.1.1",
+      "name": "角色日记",
+      "description": "由角色结合当天经历、相关记忆和性格，以自己的口吻写日记。可预览并导出 PNG。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "requires": {},
+      "scope": "character",
+      "type": "skill",
+      "path": "skills/character-diary/character-diary.addon.json",
+      "author": "soul stage",
+      "tags": [
+        "记录",
+        "分享",
+        "角色日记"
+      ],
+      "usage": "在通讯录的聊天记录或世界的居民菜单打开「角色日记」。按当前世界时区跨日后自动撰写前一天的内容。可选历史日期补写，预览后导出图片。停用后不再撰写。",
+      "models": "使用灵魂对话模型，每位有记录的角色每天撰写一份。首次写作或手动补写会消耗模型额度，查阅和导出不消耗。",
+      "reads": "读取该角色在当前存档的行动、个人打算、公开发言、当天见闻、相关经历记忆、性格与人际倾向及私聊回复次数。私聊原文与作品正文不发给撰稿模型。分享前请检查正文。",
+      "size": 528
+    },
+    {
       "type": "skill",
       "id": "soulstage.skill.clothing-design-guide",
       "name": "衣服设计与制作方法",
@@ -800,6 +824,30 @@
         "3d"
       ],
       "size": 980
+    },
+    {
+      "id": "soulstage.skill.world-daily",
+      "version": "0.1.1",
+      "name": "世界日报",
+      "description": "由天理根据当日公告和公开活动撰写新闻，保留当天记录，支持导出 PNG。",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "requires": {},
+      "scope": "world",
+      "type": "skill",
+      "path": "skills/world-daily/world-daily.addon.json",
+      "author": "soul stage",
+      "tags": [
+        "记录",
+        "分享",
+        "世界日报"
+      ],
+      "usage": "在世界菜单打开「世界日报」。按当前世界时区跨日后自动撰写前一天的内容。可选历史日期补写，预览后导出图片。停用后不再撰写。",
+      "models": "使用天理管理模型，每个有公开记录的世界每天撰写一份。首次写作或手动补写会消耗模型额度，查阅和导出不消耗。",
+      "reads": "仅读取当前存档的世界设定、公共地点活动、公开发言和公告。不会读取个人记忆、住家活动、访客发言、私聊或作品正文。",
+      "size": 494
     },
     {
       "id": "soulstage.skill.xiangqi",
@@ -1534,6 +1582,35 @@
       "models": "安装和浏览无需模型。自主活动使用灵魂对话和天理模型。",
       "reads": "读取世界设定和已安装的场景。包内不含角色、私聊、记忆或个人存档。",
       "size": 908
+    },
+    {
+      "type": "story",
+      "id": "soulstage.story.seabreeze-summer",
+      "name": "海风小镇的夏天",
+      "version": "0.1.1",
+      "author": "soul stage",
+      "worldId": "soulstage.world.normal",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "path": "stories/seabreeze-summer/seabreeze-summer.story.soulstage",
+      "description": "为期三天的海滨夏日祭。小吃街的季节限定、寄往明年的明信片和一场看天色的花火大会。",
+      "tags": [
+        "夏日",
+        "海滨",
+        "日常",
+        "花火"
+      ],
+      "requires": {
+        "soulstage.world.normal": "0.1.1",
+        "soulstage.scene.normal.street-3d": "0.1.1",
+        "soulstage.scene.normal.coast-3d": "0.1.0"
+      },
+      "usage": "在「世界 → 世界设置 → 故事演绎」选择本故事，开启自主活动。公告发布后，小吃街书亭可以接收已写好的明信片，封口后停止代收。智能体自行决定是否参与。",
+      "models": "天理管理模型负责推进，灵魂对话模型负责每位角色的自主决策。",
+      "reads": "使用当前存档的时间、天气、公共地点与公开事件。交付时检查物品和完成状态，正文留在交付记录中。",
+      "size": 1834
     }
   ]
 }

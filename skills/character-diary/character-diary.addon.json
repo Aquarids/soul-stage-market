@@ -1,0 +1,25 @@
+{
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.character-diary",
+  "version": "0.1.1",
+  "name": "角色日记",
+  "description": "由角色结合当天经历、相关记忆和性格，以自己的口吻写日记。可预览并导出 PNG。",
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "requires": {},
+  "scope": "character",
+  "entry": "publication",
+  "sections": [
+    "action",
+    "exchange",
+    "work",
+    "plan",
+    "speech",
+    "contact"
+  ],
+  "accent": "#786092",
+  "highlights": 6,
+  "writer": "soul"
+}
