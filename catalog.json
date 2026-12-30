@@ -114,6 +114,28 @@
       "size": 790
     },
     {
+      "id": "soulstage.asset.seaside-fireworks",
+      "name": "海上烟花",
+      "description": "夜空中的升空拖尾、彩色花球、金柳和环形烟花。可由故事事件触发。",
+      "version": "0.1.0",
+      "worlds": [
+        "3d"
+      ],
+      "requires": {},
+      "author": "soul stage",
+      "type": "asset",
+      "path": "assets/seaside-fireworks/seaside-fireworks.addon.json",
+      "tags": [
+        "烟花",
+        "跨年",
+        "环境特效"
+      ],
+      "usage": "安装并启用后，在 3D 世界中选择引用本素材的故事，在事件指定的室外地点观看烟花。",
+      "models": "烟花特效由本机实时绘制，无需模型。",
+      "reads": "读取故事事件的地点和开始时间，不访问角色资料或对话。",
+      "size": 2217
+    },
+    {
       "id": "soulstage.asset.tablet",
       "name": "墨紫平板 · 2D",
       "version": "0.1.0",

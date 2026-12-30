@@ -54,6 +54,7 @@ for(const [type,dir] of Object.entries(folders)){
   const seen=new Set()
   for(const b of m.story.beats){
    check(!seen.has(b.id)&&(!b.after||seen.has(b.after))&&m.requires[b.room]&&b.fact?.trim()&&b.fact.length<=160&&["world","local"].includes(b.scope)&&b.day>0&&b.day<=m.story.days&&b.start>=0&&b.end<=1440&&b.start<b.end,"故事事件")
+   if(b.asset) check(b.effect==="fireworks"&&m.requires[b.asset]&&known.get(b.asset)?.type==="asset","故事特效依赖")
    seen.add(b.id)
   }
  }
@@ -143,7 +144,7 @@ function visit(item,chain=[]){
  if(chain.includes(item.id))throw Error("循环依赖 "+item.id)
  for(const [key,min] of Object.entries(item.requires??{})){
  const dep=known.get(key)
- if(!dep||(item.type==="story"?(key===item.worldId?dep.type!=="world":dep.type!=="scene"||dep.worldId!==item.worldId||!dep.worlds.includes("3d")):item.type==="world"?(dep.type!=="scene"||dep.worldId!==item.id||!item.worlds.includes(dep.worlds[0])):item.type==="collection"?(!["character","outfit","skin","accessory"].includes(dep.type)||dep.characterId!==item.characterId):(!["skill","asset"].includes(dep.type)||!item.worlds.every(v=>dep.worlds.includes(v))))||!version.test(min)||dep.version.localeCompare(min,"en",{numeric:true})<0)throw Error("缺少依赖 "+key+" "+min)
+ if(!dep||(item.type==="story"?(key===item.worldId?dep.type!=="world":dep.type==="asset"?json(dep.path).layout!=="fireworks":dep.type!=="scene"||dep.worldId!==item.worldId||!dep.worlds.includes("3d")):item.type==="world"?(dep.type!=="scene"||dep.worldId!==item.id||!item.worlds.includes(dep.worlds[0])):item.type==="collection"?(!["character","outfit","skin","accessory"].includes(dep.type)||dep.characterId!==item.characterId):(!["skill","asset"].includes(dep.type)||!item.worlds.every(v=>dep.worlds.includes(v))))||!version.test(min)||dep.version.localeCompare(min,"en",{numeric:true})<0)throw Error("缺少依赖 "+key+" "+min)
  visit(dep,[...chain,item.id])
  }
  done.add(item.id)
