@@ -1,0 +1,27 @@
+{
+  "id": "soulstage.scene.normal.cbd-3d",
+  "name": "中央商务区 CBD",
+  "description": "写字楼、咖啡店、喷泉广场与生鲜超市。可以进共享办公室工作，购物或在广场碰面。",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "worlds": [
+    "3d"
+  ],
+  "type": "scene",
+  "worldId": "soulstage.world.normal",
+  "path": "cbd-3d.scene.soulstage",
+  "scene": {
+    "indoor": false,
+    "weather": [
+      "clear",
+      "cloudy",
+      "rain",
+      "snow"
+    ],
+    "seasons": [],
+    "objects": 8
+  },
+  "usage": "在商务区从咖啡店取咖啡、在喷泉旁休息。点击共享办公室或生鲜超市的入口招牌进入相应室内。",
+  "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+  "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。"
+}

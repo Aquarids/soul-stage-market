@@ -1,0 +1,22 @@
+{
+  "id": "soulstage.scene.normal.market-3d",
+  "name": "生鲜超市",
+  "description": "有鸡蛋、大米、面条、青菜、苹果、牛奶、面包和矿泉水。可以从货架上逐件取货。",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "worlds": [
+    "3d"
+  ],
+  "type": "scene",
+  "worldId": "soulstage.world.normal",
+  "path": "market-3d.scene.soulstage",
+  "scene": {
+    "indoor": true,
+    "weather": [],
+    "seasons": [],
+    "objects": 9
+  },
+  "usage": "从 CBD 的超市入口进店，走近对应货架领取食材或饮料，能带走、交给同伴或放在打包台上。",
+  "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+  "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。"
+}

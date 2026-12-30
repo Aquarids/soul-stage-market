@@ -1450,6 +1450,57 @@
       "size": 3192311
     },
     {
+      "id": "soulstage.scene.normal.cbd-3d",
+      "name": "中央商务区 CBD",
+      "description": "写字楼、咖啡店、喷泉广场与生鲜超市。可以进共享办公室工作，购物或在广场碰面。",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "3d"
+      ],
+      "type": "scene",
+      "worldId": "soulstage.world.normal",
+      "path": "scenes/cbd-3d/cbd-3d.scene.soulstage",
+      "scene": {
+        "indoor": false,
+        "weather": [
+          "clear",
+          "cloudy",
+          "rain",
+          "snow"
+        ],
+        "seasons": [],
+        "objects": 8
+      },
+      "usage": "在商务区从咖啡店取咖啡、在喷泉旁休息。点击共享办公室或生鲜超市的入口招牌进入相应室内。",
+      "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+      "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。",
+      "size": 6037
+    },
+    {
+      "id": "soulstage.scene.normal.clinic-3d",
+      "name": "门诊大厅",
+      "description": "自助取号、服务台、候诊座椅与饮水机。可以领取候诊号，坐下候诊或接水。",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "3d"
+      ],
+      "type": "scene",
+      "worldId": "soulstage.world.normal",
+      "path": "scenes/clinic-3d/clinic-3d.scene.soulstage",
+      "scene": {
+        "indoor": true,
+        "weather": [],
+        "seasons": [],
+        "objects": 8
+      },
+      "usage": "从海风医院正门进入，在自助机领取候诊号、向服务台取导览册，到座位候诊或使用饮水机。",
+      "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+      "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。",
+      "size": 2988
+    },
+    {
       "id": "soulstage.scene.normal.coast-3d",
       "name": "海边公园",
       "description": "沿海岸步道散步，在树下落座或走到观海栈道尽头。",
@@ -1479,11 +1530,11 @@
       "name": "海风小镇",
       "type": "scene",
       "author": "soul stage",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "worlds": [
         "3d"
       ],
-      "description": "住宅、夜市与海滨步道，含步行、骑行、商贩和机动车路线。",
+      "description": "双街区海滨小镇。沿北岸大道可前往学校、医院和中央商务区，步道和过街通道连接住宅、夜市与海边公园。",
       "path": "scenes/harbor-town/harbor-town.scene.soulstage",
       "scene": {
         "kind": "town",
@@ -1497,7 +1548,7 @@
         "seasons": [],
         "objects": 0
       },
-      "usage": "安装或更新 Normal 世界时自动安装配套 NPC 素材。进入小镇即可看到日常人流和车流，打开世界设置中的自主叙事可让天理编排事件。",
+      "usage": "更新 Normal 世界后，在“地点”中点击街区名称定位，点击室内入口招牌进入对应建筑；用“前往”让角色沿道路步行。滚轮缩放，拖动查看街区。",
       "models": "无需生成模型。",
       "reads": "读取已加载的室外场景和居民住宅入口，不携带角色或聊天。",
       "worldId": "soulstage.world.normal",
@@ -1507,7 +1558,7 @@
         "soulstage.asset.vehicles": "0.1.0",
         "soulstage.asset.shopkeepers": "0.1.0"
       },
-      "size": 1544
+      "size": 3547
     },
     {
       "id": "soulstage.scene.normal.home-3d",
@@ -1533,6 +1584,34 @@
       "reads": "角色位置、物件和共享场景状态。",
       "worldId": "soulstage.world.normal",
       "size": 22548
+    },
+    {
+      "id": "soulstage.scene.normal.hospital-3d",
+      "name": "海风医院",
+      "description": "门诊楼外有导览牌、接待台、候车长椅与花园，进入门诊大厅可取号和候诊。",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "3d"
+      ],
+      "type": "scene",
+      "worldId": "soulstage.world.normal",
+      "path": "scenes/hospital-3d/hospital-3d.scene.soulstage",
+      "scene": {
+        "indoor": false,
+        "weather": [
+          "clear",
+          "cloudy",
+          "rain",
+          "snow"
+        ],
+        "seasons": [],
+        "objects": 6
+      },
+      "usage": "前往海风医院查看导览牌、领取院区地图或在花园休息。点击门诊大厅的入口招牌进入室内。",
+      "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+      "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。",
+      "size": 4737
     },
     {
       "type": "scene",
@@ -1595,6 +1674,29 @@
       "size": 13255636
     },
     {
+      "id": "soulstage.scene.normal.library-3d",
+      "name": "校园图书馆",
+      "description": "文学和自然科学书架、长桌、自习座与借阅台。可以借阅图书、阅读和自习。",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "3d"
+      ],
+      "type": "scene",
+      "worldId": "soulstage.world.normal",
+      "path": "scenes/library-3d/library-3d.scene.soulstage",
+      "scene": {
+        "indoor": true,
+        "weather": [],
+        "seasons": [],
+        "objects": 8
+      },
+      "usage": "从海风学校左翼进入，在书架前读书、去借阅台借一本书，或到自习桌上摆放和拿取随身物品。",
+      "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+      "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。",
+      "size": 4340
+    },
+    {
       "type": "scene",
       "id": "soulstage.scene.normal.living",
       "name": "客厅",
@@ -1622,10 +1724,84 @@
       "size": 1901433
     },
     {
+      "id": "soulstage.scene.normal.market-3d",
+      "name": "生鲜超市",
+      "description": "有鸡蛋、大米、面条、青菜、苹果、牛奶、面包和矿泉水。可以从货架上逐件取货。",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "3d"
+      ],
+      "type": "scene",
+      "worldId": "soulstage.world.normal",
+      "path": "scenes/market-3d/market-3d.scene.soulstage",
+      "scene": {
+        "indoor": true,
+        "weather": [],
+        "seasons": [],
+        "objects": 9
+      },
+      "usage": "从 CBD 的超市入口进店，走近对应货架领取食材或饮料，能带走、交给同伴或放在打包台上。",
+      "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+      "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。",
+      "size": 3665
+    },
+    {
+      "id": "soulstage.scene.normal.office-3d",
+      "name": "共享办公室",
+      "description": "独立工位、会议室白板、资料打印机、休息区和饮水机。可办公、开会、打印或休息。",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "3d"
+      ],
+      "type": "scene",
+      "worldId": "soulstage.world.normal",
+      "path": "scenes/office-3d/office-3d.scene.soulstage",
+      "scene": {
+        "indoor": true,
+        "weather": [],
+        "seasons": [],
+        "objects": 8
+      },
+      "usage": "从 CBD 写字楼进入。使用工位或白板开始工作，打印资料并将它放在会议桌上，休息区可以坐下和接水。",
+      "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+      "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。",
+      "size": 3118
+    },
+    {
+      "id": "soulstage.scene.normal.school-3d",
+      "name": "海风学校",
+      "description": "钟楼、篮球场和读书角围成校园。可以热身、看校报，进校园图书馆读书和自习。",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "3d"
+      ],
+      "type": "scene",
+      "worldId": "soulstage.world.normal",
+      "path": "scenes/school-3d/school-3d.scene.soulstage",
+      "scene": {
+        "indoor": false,
+        "weather": [
+          "clear",
+          "cloudy",
+          "rain",
+          "snow"
+        ],
+        "seasons": [],
+        "objects": 7
+      },
+      "usage": "在世界的地点列表前往海风学校。到篮球架旁热身、从校报栏取一份校报，点击左翼的校园图书馆招牌可以查看室内。",
+      "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+      "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。",
+      "size": 6378
+    },
+    {
       "id": "soulstage.scene.normal.street-3d",
       "name": "小吃街",
       "description": "沿 50 米步行街探索十间店铺、五处长椅与五盏路灯，支持镜头跟随。",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "soul stage",
       "worlds": [
         "3d"
@@ -1644,28 +1820,30 @@
       "usage": "安装 Normal 后进入小吃街。店铺招牌固定在门楣上，灯笼挂在屋檐上方。可从世界或通讯录前往店铺。",
       "reads": "角色位置、物件和共享场景状态。",
       "worldId": "soulstage.world.normal",
-      "size": 10242
+      "size": 10367
     },
     {
       "id": "soulstage.world.normal",
       "type": "world",
       "name": "Normal",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "soul stage",
       "worlds": [
         "2d",
         "3d"
       ],
       "path": "worlds/normal/normal.world.soulstage",
-      "description": "现代海滨小镇。住户可串门、逛夜市或到公园散步。街上有行人、商贩、自行车与汽车。",
+      "description": "海风小镇 · 北岸新区。逛夜市和海滨步道，去学校图书馆、医院门诊、商务区办公室或生鲜超市。",
       "tags": [
-        "现代",
-        "世界",
-        "小镇",
-        "Normal"
+        "海风小镇",
+        "学校",
+        "医院",
+        "CBD",
+        "图书馆",
+        "超市"
       ],
       "world": {
-        "setting": "一座当代海滨小镇。住宅属于各自的住户，公共场所向来访者开放。遵循现实物理规律，日常生活可以使用现代技术。",
+        "setting": "当代海滨小镇，遵循现实物理规律，可使用现代技术。南侧是住宅、夜市与海边公园。北岸大道从西向东依次是海风学校、海风医院与中央商务区。校园图书馆可借书和自习，门诊大厅可以取号和候诊，商务区有共享办公室和生鲜超市。住宅属于各自住户，公共区域向访客开放。",
         "rules": [
           "尊重住宅主人的邀请和物品归属。",
           "技术和物品的可用性以现场为准。"
@@ -1687,17 +1865,24 @@
         "soulstage.scene.normal.bedroom": "0.1.0",
         "soulstage.scene.normal.bistro": "0.1.0",
         "soulstage.scene.normal.coast-3d": "0.1.1",
-        "soulstage.scene.normal.harbor-town": "0.1.1",
+        "soulstage.scene.normal.harbor-town": "0.1.2",
         "soulstage.scene.normal.home-3d": "0.1.1",
         "soulstage.scene.normal.kitchen": "0.1.0",
         "soulstage.scene.normal.lake": "0.1.0",
         "soulstage.scene.normal.living": "0.1.0",
-        "soulstage.scene.normal.street-3d": "0.1.2"
+        "soulstage.scene.normal.street-3d": "0.1.3",
+        "soulstage.scene.normal.school-3d": "0.1.0",
+        "soulstage.scene.normal.library-3d": "0.1.0",
+        "soulstage.scene.normal.hospital-3d": "0.1.0",
+        "soulstage.scene.normal.clinic-3d": "0.1.0",
+        "soulstage.scene.normal.cbd-3d": "0.1.0",
+        "soulstage.scene.normal.office-3d": "0.1.0",
+        "soulstage.scene.normal.market-3d": "0.1.0"
       },
-      "usage": "在创意工坊安装 Normal 后，从「世界 → 世界设置」选择或新建存档。场景按世界共享，每位住户拥有自己的家。",
+      "usage": "在创意工坊安装或更新 Normal，再从世界菜单进入“地点”。选择街区或室内地点查看，用“前往”跟随角色步行。升级保留角色和存档。",
       "models": "安装和浏览无需模型。自主活动使用灵魂对话和天理模型。",
       "reads": "读取世界设定和已安装的场景。包内不含角色、私聊、记忆或个人存档。",
-      "size": 929
+      "size": 1141
     },
     {
       "type": "story",

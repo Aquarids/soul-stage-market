@@ -1,0 +1,22 @@
+{
+  "id": "soulstage.scene.normal.library-3d",
+  "name": "校园图书馆",
+  "description": "文学和自然科学书架、长桌、自习座与借阅台。可以借阅图书、阅读和自习。",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "worlds": [
+    "3d"
+  ],
+  "type": "scene",
+  "worldId": "soulstage.world.normal",
+  "path": "library-3d.scene.soulstage",
+  "scene": {
+    "indoor": true,
+    "weather": [],
+    "seasons": [],
+    "objects": 8
+  },
+  "usage": "从海风学校左翼进入，在书架前读书、去借阅台借一本书，或到自习桌上摆放和拿取随身物品。",
+  "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+  "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。"
+}

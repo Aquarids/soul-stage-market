@@ -1,0 +1,27 @@
+{
+  "id": "soulstage.scene.normal.hospital-3d",
+  "name": "海风医院",
+  "description": "门诊楼外有导览牌、接待台、候车长椅与花园，进入门诊大厅可取号和候诊。",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "worlds": [
+    "3d"
+  ],
+  "type": "scene",
+  "worldId": "soulstage.world.normal",
+  "path": "hospital-3d.scene.soulstage",
+  "scene": {
+    "indoor": false,
+    "weather": [
+      "clear",
+      "cloudy",
+      "rain",
+      "snow"
+    ],
+    "seasons": [],
+    "objects": 6
+  },
+  "usage": "前往海风医院查看导览牌、领取院区地图或在花园休息。点击门诊大厅的入口招牌进入室内。",
+  "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+  "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。"
+}

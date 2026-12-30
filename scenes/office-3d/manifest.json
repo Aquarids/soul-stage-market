@@ -1,0 +1,22 @@
+{
+  "id": "soulstage.scene.normal.office-3d",
+  "name": "共享办公室",
+  "description": "独立工位、会议室白板、资料打印机、休息区和饮水机。可办公、开会、打印或休息。",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "worlds": [
+    "3d"
+  ],
+  "type": "scene",
+  "worldId": "soulstage.world.normal",
+  "path": "office-3d.scene.soulstage",
+  "scene": {
+    "indoor": true,
+    "weather": [],
+    "seasons": [],
+    "objects": 8
+  },
+  "usage": "从 CBD 写字楼进入。使用工位或白板开始工作，打印资料并将它放在会议桌上，休息区可以坐下和接水。",
+  "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+  "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。"
+}

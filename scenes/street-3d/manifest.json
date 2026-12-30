@@ -2,7 +2,7 @@
   "id": "soulstage.scene.normal.street-3d",
   "name": "小吃街",
   "description": "沿 50 米步行街探索十间店铺、五处长椅与五盏路灯，支持镜头跟随。",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": "soul stage",
   "worlds": [
     "3d"

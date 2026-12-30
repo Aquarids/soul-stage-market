@@ -2,22 +2,24 @@
   "id": "soulstage.world.normal",
   "type": "world",
   "name": "Normal",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": "soul stage",
   "worlds": [
     "2d",
     "3d"
   ],
   "path": "normal.world.soulstage",
-  "description": "现代海滨小镇。住户可串门、逛夜市或到公园散步。街上有行人、商贩、自行车与汽车。",
+  "description": "海风小镇 · 北岸新区。逛夜市和海滨步道，去学校图书馆、医院门诊、商务区办公室或生鲜超市。",
   "tags": [
-    "现代",
-    "世界",
-    "小镇",
-    "Normal"
+    "海风小镇",
+    "学校",
+    "医院",
+    "CBD",
+    "图书馆",
+    "超市"
   ],
   "world": {
-    "setting": "一座当代海滨小镇。住宅属于各自的住户，公共场所向来访者开放。遵循现实物理规律，日常生活可以使用现代技术。",
+    "setting": "当代海滨小镇，遵循现实物理规律，可使用现代技术。南侧是住宅、夜市与海边公园。北岸大道从西向东依次是海风学校、海风医院与中央商务区。校园图书馆可借书和自习，门诊大厅可以取号和候诊，商务区有共享办公室和生鲜超市。住宅属于各自住户，公共区域向访客开放。",
     "rules": [
       "尊重住宅主人的邀请和物品归属。",
       "技术和物品的可用性以现场为准。"
@@ -39,14 +41,21 @@
     "soulstage.scene.normal.bedroom": "0.1.0",
     "soulstage.scene.normal.bistro": "0.1.0",
     "soulstage.scene.normal.coast-3d": "0.1.1",
-    "soulstage.scene.normal.harbor-town": "0.1.1",
+    "soulstage.scene.normal.harbor-town": "0.1.2",
     "soulstage.scene.normal.home-3d": "0.1.1",
     "soulstage.scene.normal.kitchen": "0.1.0",
     "soulstage.scene.normal.lake": "0.1.0",
     "soulstage.scene.normal.living": "0.1.0",
-    "soulstage.scene.normal.street-3d": "0.1.2"
+    "soulstage.scene.normal.street-3d": "0.1.3",
+    "soulstage.scene.normal.school-3d": "0.1.0",
+    "soulstage.scene.normal.library-3d": "0.1.0",
+    "soulstage.scene.normal.hospital-3d": "0.1.0",
+    "soulstage.scene.normal.clinic-3d": "0.1.0",
+    "soulstage.scene.normal.cbd-3d": "0.1.0",
+    "soulstage.scene.normal.office-3d": "0.1.0",
+    "soulstage.scene.normal.market-3d": "0.1.0"
   },
-  "usage": "在创意工坊安装 Normal 后，从「世界 → 世界设置」选择或新建存档。场景按世界共享，每位住户拥有自己的家。",
+  "usage": "在创意工坊安装或更新 Normal，再从世界菜单进入“地点”。选择街区或室内地点查看，用“前往”跟随角色步行。升级保留角色和存档。",
   "models": "安装和浏览无需模型。自主活动使用灵魂对话和天理模型。",
   "reads": "读取世界设定和已安装的场景。包内不含角色、私聊、记忆或个人存档。"
 }
