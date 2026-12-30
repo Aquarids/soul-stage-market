@@ -95,6 +95,7 @@ for(const [type,dir] of Object.entries(folders)){
  check(["id","version","name"].every(k=>body?.[k]===m[k]),"清单与包信息不一致")
  if(code)check(m.minPlatform===body.minPlatform&&(m.minPlatform===undefined||version.test(m.minPlatform)),"最低平台版本")
  if(type==="asset"){
+ if(body.layout==="npc")check(m.worlds[0]==="3d"&&body.theme?.parts?.length&&body.theme.joints?.length&&body.theme.speed>0&&body.theme.actions?.length&&body.theme.variants?.length,"NPC 素材")
  check(body.format==="SoulStage/addon/1"&&body.entry==="asset"&&body.theme&&!body.body&&!Object.keys(body.requires??{}).length,"素材格式")
  }else if(type==="skill"){
  check(body.entry!=="asset","素材请放入 assets")
@@ -144,7 +145,7 @@ function visit(item,chain=[]){
  if(chain.includes(item.id))throw Error("循环依赖 "+item.id)
  for(const [key,min] of Object.entries(item.requires??{})){
  const dep=known.get(key)
- if(!dep||(item.type==="story"?(key===item.worldId?dep.type!=="world":dep.type==="asset"?json(dep.path).layout!=="fireworks":dep.type!=="scene"||dep.worldId!==item.worldId||!dep.worlds.includes("3d")):item.type==="world"?(dep.type!=="scene"||dep.worldId!==item.id||!item.worlds.includes(dep.worlds[0])):item.type==="collection"?(!["character","outfit","skin","accessory"].includes(dep.type)||dep.characterId!==item.characterId):(!["skill","asset"].includes(dep.type)||!item.worlds.every(v=>dep.worlds.includes(v))))||!version.test(min)||dep.version.localeCompare(min,"en",{numeric:true})<0)throw Error("缺少依赖 "+key+" "+min)
+ if(!dep||(item.type==="scene"&&item.scene.kind==="town"?dep.type!=="asset"||json(dep.path).layout!=="npc":item.type==="story"?(key===item.worldId?dep.type!=="world":dep.type==="asset"?json(dep.path).layout!=="fireworks":dep.type!=="scene"||dep.worldId!==item.worldId||!dep.worlds.includes("3d")):item.type==="world"?(dep.type!=="scene"||dep.worldId!==item.id||!item.worlds.includes(dep.worlds[0])):item.type==="collection"?(!["character","outfit","skin","accessory"].includes(dep.type)||dep.characterId!==item.characterId):(!["skill","asset"].includes(dep.type)||!item.worlds.every(v=>dep.worlds.includes(v))))||!version.test(min)||dep.version.localeCompare(min,"en",{numeric:true})<0)throw Error("缺少依赖 "+key+" "+min)
  visit(dep,[...chain,item.id])
  }
  done.add(item.id)

@@ -3,6 +3,28 @@
   "version": "0.1.0",
   "items": [
     {
+      "id": "soulstage.asset.bicycles",
+      "name": "自行车与骑行者",
+      "description": "带骑行者的自行车，车轮滚动、交替踩踏，支持停车、说话和按铃。",
+      "version": "0.1.0",
+      "worlds": [
+        "3d"
+      ],
+      "requires": {},
+      "author": "soul stage",
+      "type": "asset",
+      "path": "assets/bicycles/bicycles.addon.json",
+      "tags": [
+        "NPC",
+        "小镇",
+        "骑行者"
+      ],
+      "usage": "在创意工坊安装并启用，进入带有骑行者路线的三维小镇。日常模式会按时段和天气自动出现，开启自主叙事后天理可以编排临时事件。",
+      "models": "日常出场无需模型。自主叙事使用天理的管理模型，不为 NPC 配置对话模型。",
+      "reads": "只提供三维模型、配色、动作和速度。路线和时间由世界提供，素材不读取角色档案或对话。",
+      "size": 8412
+    },
+    {
       "id": "soulstage.asset.go-classic",
       "version": "0.1.0",
       "name": "九路榧木棋具",
@@ -114,6 +136,28 @@
       "size": 790
     },
     {
+      "id": "soulstage.asset.pedestrians",
+      "name": "街头行人",
+      "description": "背包行人，可以步行、停留、挥手、说话和留下物品。",
+      "version": "0.1.0",
+      "worlds": [
+        "3d"
+      ],
+      "requires": {},
+      "author": "soul stage",
+      "type": "asset",
+      "path": "assets/pedestrians/pedestrians.addon.json",
+      "tags": [
+        "NPC",
+        "小镇",
+        "行人"
+      ],
+      "usage": "在创意工坊安装并启用，进入带有行人路线的三维小镇。日常模式会按时段和天气自动出现，开启自主叙事后天理可以编排临时事件。",
+      "models": "日常出场无需模型。自主叙事使用天理的管理模型，不为 NPC 配置对话模型。",
+      "reads": "只提供三维模型、配色、动作和速度。路线和时间由世界提供，素材不读取角色档案或对话。",
+      "size": 5344
+    },
+    {
       "id": "soulstage.asset.seaside-fireworks",
       "name": "海上烟花",
       "description": "夜空中的升空拖尾、彩色花球、金柳和环形烟花。可由故事事件触发。",
@@ -134,6 +178,28 @@
       "models": "烟花特效由本机实时绘制，无需模型。",
       "reads": "读取故事事件的地点和开始时间，不访问角色资料或对话。",
       "size": 2217
+    },
+    {
+      "id": "soulstage.asset.shopkeepers",
+      "name": "沿街商贩",
+      "description": "戴帽子和围裙的摊主，可以招手、吆喝、停留或放下物品。",
+      "version": "0.1.0",
+      "worlds": [
+        "3d"
+      ],
+      "requires": {},
+      "author": "soul stage",
+      "type": "asset",
+      "path": "assets/shopkeepers/shopkeepers.addon.json",
+      "tags": [
+        "NPC",
+        "小镇",
+        "商贩"
+      ],
+      "usage": "在创意工坊安装并启用，进入带有商贩路线的三维小镇。日常模式会按时段和天气自动出现，开启自主叙事后天理可以编排临时事件。",
+      "models": "日常出场无需模型。自主叙事使用天理的管理模型，不为 NPC 配置对话模型。",
+      "reads": "只提供三维模型、配色、动作和速度。路线和时间由世界提供，素材不读取角色档案或对话。",
+      "size": 5675
     },
     {
       "id": "soulstage.asset.tablet",
@@ -180,6 +246,28 @@
       "models": "无需模型。",
       "reads": "只定义外观，不读取数据。",
       "size": 490
+    },
+    {
+      "id": "soulstage.asset.vehicles",
+      "name": "小镇汽车",
+      "description": "带车灯的小汽车，按车道行驶，可以停车和鸣笛。",
+      "version": "0.1.0",
+      "worlds": [
+        "3d"
+      ],
+      "requires": {},
+      "author": "soul stage",
+      "type": "asset",
+      "path": "assets/vehicles/vehicles.addon.json",
+      "tags": [
+        "NPC",
+        "小镇",
+        "汽车"
+      ],
+      "usage": "在创意工坊安装并启用，进入带有汽车路线的三维小镇。日常模式会按时段和天气自动出现，开启自主叙事后天理可以编排临时事件。",
+      "models": "日常出场无需模型。自主叙事使用天理的管理模型，不为 NPC 配置对话模型。",
+      "reads": "只提供三维模型、配色、动作和速度。路线和时间由世界提供，素材不读取角色档案或对话。",
+      "size": 7104
     },
     {
       "id": "soulstage.asset.xiangqi-classic",
@@ -1365,7 +1453,7 @@
       "id": "soulstage.scene.normal.coast-3d",
       "name": "海边公园",
       "description": "沿海岸步道散步，在树下落座或走到观海栈道尽头。",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "soul stage",
       "worlds": [
         "3d"
@@ -1378,24 +1466,24 @@
           "clear"
         ],
         "seasons": [],
-        "objects": 8
+        "objects": 9
       },
       "models": "WebGL 本地渲染，不需要生图模型。",
       "usage": "安装 Normal 后在世界或对话页选择对应地点。场景加入世界后，同一世界的角色均可使用。",
       "reads": "角色位置、物件和共享场景状态。",
       "worldId": "soulstage.world.normal",
-      "size": 13563
+      "size": 13417
     },
     {
       "id": "soulstage.scene.normal.harbor-town",
       "name": "海风小镇",
       "type": "scene",
       "author": "soul stage",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "worlds": [
         "3d"
       ],
-      "description": "共享世界的小镇布局。沿街住宅、海滨步道与夜市道路。",
+      "description": "住宅、夜市与海滨步道，含步行、骑行、商贩和机动车路线。",
       "path": "scenes/harbor-town/harbor-town.scene.soulstage",
       "scene": {
         "kind": "town",
@@ -1409,11 +1497,17 @@
         "seasons": [],
         "objects": 0
       },
-      "usage": "安装 Normal 后在世界或对话页选择对应地点。小镇会按世界清单连接住宅与室外地点。",
+      "usage": "安装或更新 Normal 世界时自动安装配套 NPC 素材。进入小镇即可看到日常人流和车流，打开世界设置中的自主叙事可让天理编排事件。",
       "models": "无需生成模型。",
       "reads": "读取已加载的室外场景和居民住宅入口，不携带角色或聊天。",
       "worldId": "soulstage.world.normal",
-      "size": 846
+      "requires": {
+        "soulstage.asset.pedestrians": "0.1.0",
+        "soulstage.asset.bicycles": "0.1.0",
+        "soulstage.asset.vehicles": "0.1.0",
+        "soulstage.asset.shopkeepers": "0.1.0"
+      },
+      "size": 1544
     },
     {
       "id": "soulstage.scene.normal.home-3d",
@@ -1531,7 +1625,7 @@
       "id": "soulstage.scene.normal.street-3d",
       "name": "小吃街",
       "description": "沿 50 米步行街探索十间店铺、五处长椅与五盏路灯，支持镜头跟随。",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "soul stage",
       "worlds": [
         "3d"
@@ -1544,26 +1638,26 @@
           "clear"
         ],
         "seasons": [],
-        "objects": 20
+        "objects": 21
       },
       "models": "WebGL 本地渲染，不需要生图模型。",
       "usage": "安装 Normal 后进入小吃街。店铺招牌固定在门楣上，灯笼挂在屋檐上方。可从世界或通讯录前往店铺。",
       "reads": "角色位置、物件和共享场景状态。",
       "worldId": "soulstage.world.normal",
-      "size": 10118
+      "size": 10242
     },
     {
       "id": "soulstage.world.normal",
       "type": "world",
       "name": "Normal",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "soul stage",
       "worlds": [
         "2d",
         "3d"
       ],
       "path": "worlds/normal/normal.world.soulstage",
-      "description": "现代海滨小镇。住宅、小吃街、海边公园与公共场所组成可共同生活和探索的世界。",
+      "description": "现代海滨小镇。住户可串门、逛夜市或到公园散步。街上有行人、商贩、自行车与汽车。",
       "tags": [
         "现代",
         "世界",
@@ -1592,18 +1686,18 @@
         "soulstage.scene.normal.bathroom": "0.1.0",
         "soulstage.scene.normal.bedroom": "0.1.0",
         "soulstage.scene.normal.bistro": "0.1.0",
-        "soulstage.scene.normal.coast-3d": "0.1.0",
-        "soulstage.scene.normal.harbor-town": "0.1.0",
+        "soulstage.scene.normal.coast-3d": "0.1.1",
+        "soulstage.scene.normal.harbor-town": "0.1.1",
         "soulstage.scene.normal.home-3d": "0.1.1",
         "soulstage.scene.normal.kitchen": "0.1.0",
         "soulstage.scene.normal.lake": "0.1.0",
         "soulstage.scene.normal.living": "0.1.0",
-        "soulstage.scene.normal.street-3d": "0.1.1"
+        "soulstage.scene.normal.street-3d": "0.1.2"
       },
       "usage": "在创意工坊安装 Normal 后，从「世界 → 世界设置」选择或新建存档。场景按世界共享，每位住户拥有自己的家。",
       "models": "安装和浏览无需模型。自主活动使用灵魂对话和天理模型。",
       "reads": "读取世界设定和已安装的场景。包内不含角色、私聊、记忆或个人存档。",
-      "size": 908
+      "size": 929
     },
     {
       "type": "story",

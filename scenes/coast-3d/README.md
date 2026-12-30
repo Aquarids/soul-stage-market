@@ -14,4 +14,4 @@
 
 **读取的信息**　角色位置、物件和共享场景状态。
 
-版本 0.1.0 · soul stage · `soulstage.scene.normal.coast-3d`
+版本 0.1.1 · soul stage · `soulstage.scene.normal.coast-3d`

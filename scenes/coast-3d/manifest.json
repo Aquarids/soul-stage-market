@@ -2,7 +2,7 @@
   "id": "soulstage.scene.normal.coast-3d",
   "name": "海边公园",
   "description": "沿海岸步道散步，在树下落座或走到观海栈道尽头。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "soul stage",
   "worlds": [
     "3d"
@@ -15,7 +15,7 @@
       "clear"
     ],
     "seasons": [],
-    "objects": 8
+    "objects": 9
   },
   "models": "WebGL 本地渲染，不需要生图模型。",
   "usage": "安装 Normal 后在世界或对话页选择对应地点。场景加入世界后，同一世界的角色均可使用。",

@@ -2,14 +2,14 @@
   "id": "soulstage.world.normal",
   "type": "world",
   "name": "Normal",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "soul stage",
   "worlds": [
     "2d",
     "3d"
   ],
   "path": "normal.world.soulstage",
-  "description": "现代海滨小镇。住宅、小吃街、海边公园与公共场所组成可共同生活和探索的世界。",
+  "description": "现代海滨小镇。住户可串门、逛夜市或到公园散步。街上有行人、商贩、自行车与汽车。",
   "tags": [
     "现代",
     "世界",
@@ -38,13 +38,13 @@
     "soulstage.scene.normal.bathroom": "0.1.0",
     "soulstage.scene.normal.bedroom": "0.1.0",
     "soulstage.scene.normal.bistro": "0.1.0",
-    "soulstage.scene.normal.coast-3d": "0.1.0",
-    "soulstage.scene.normal.harbor-town": "0.1.0",
+    "soulstage.scene.normal.coast-3d": "0.1.1",
+    "soulstage.scene.normal.harbor-town": "0.1.1",
     "soulstage.scene.normal.home-3d": "0.1.1",
     "soulstage.scene.normal.kitchen": "0.1.0",
     "soulstage.scene.normal.lake": "0.1.0",
     "soulstage.scene.normal.living": "0.1.0",
-    "soulstage.scene.normal.street-3d": "0.1.1"
+    "soulstage.scene.normal.street-3d": "0.1.2"
   },
   "usage": "在创意工坊安装 Normal 后，从「世界 → 世界设置」选择或新建存档。场景按世界共享，每位住户拥有自己的家。",
   "models": "安装和浏览无需模型。自主活动使用灵魂对话和天理模型。",
