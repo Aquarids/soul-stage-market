@@ -2,11 +2,16 @@
   "type": "skill",
   "id": "soulstage.skill.video",
   "name": "观看视频",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "soul stage",
   "description": "查看本地 MP4 和支持的公开视频链接。",
   "scope": "character",
-  "requires": {},
+  "requires": {
+    "soulstage.runtime.python": "3.13.18",
+    "soulstage.runtime.ffmpeg": "6.0.0",
+    "soulstage.runtime.ffprobe": "6.0.0",
+    "soulstage.runtime.ytdlp": "2026.12.12"
+  },
   "tags": [
     "观看视频"
   ],
@@ -25,5 +30,6 @@
   "worlds": [
     "2d",
     "3d"
-  ]
+  ],
+  "minPlatform": "0.2.0"
 }

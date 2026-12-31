@@ -3,7 +3,7 @@ import {createGunzip,gzipSync} from "node:zlib"
 import {Readable} from "node:stream"
 import {fileURLToPath} from "node:url"
 process.chdir(fileURLToPath(new URL(".",import.meta.url)))
-const folders={asset:"assets",skill:"skills",capability:"capabilities",character:"characters",skin:"skins",outfit:"outfits",accessory:"accessories",collection:"collections",scene:"scenes",world:"worlds",story:"stories"}
+const folders={runtime:"runtimes",asset:"assets",skill:"skills",capability:"capabilities",character:"characters",skin:"skins",outfit:"outfits",accessory:"accessories",collection:"collections",scene:"scenes",world:"worlds",story:"stories"}
 const version=/^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/
 const id=/^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/
 const filename=/^[a-zA-Z0-9_][a-zA-Z0-9._-]*$/u
@@ -90,11 +90,18 @@ for(const [type,dir] of Object.entries(folders)){
  })
  const code=type==="skill"||type==="asset"||type==="capability"
  if(code)check(files.length===1 && typeof m.path==="string" && m.path.endsWith(type==="capability"?".capability.json":".addon.json")&&size<=(type==="capability"?2097152:65536),"代码包")
- const body=code?json(files[0]):await header(files)
+ const body=code||type==="runtime"?json(files[0]):await header(files)
  check(JSON.stringify(body.worlds)===JSON.stringify(m.worlds),"worlds 与包不一致")
  check(["id","version","name"].every(k=>body?.[k]===m[k]),"清单与包信息不一致")
  if(code)check(m.minPlatform===body.minPlatform&&(m.minPlatform===undefined||version.test(m.minPlatform)),"最低平台版本")
- if(type==="asset"){
+ if(["skill","capability","runtime"].includes(type))check(JSON.stringify(body.requires??{})===JSON.stringify(m.requires??{}),"依赖与包不一致")
+ if(type==="runtime"){
+  check(m.id==="soulstage.runtime."+entry.name&&m.path===entry.name+".runtime.json"&&body.format==="SoulStage/runtime/1"&&body.type===type,"运行环境")
+  for(const platform of ["win32-x64","darwin-arm64","darwin-x64"]){
+   const f=body.targets[platform]??body.targets.any
+   check(f&&f.url.startsWith("https://")&&/^[a-f0-9]{64}$/.test(f.sha256)&&f.size>0&&["file","gzip","archive"].includes(f.format)&&f.entry.split("/").every(s=>/^[a-zA-Z0-9_][\w.+-]*$/.test(s)),platform)
+  }
+ }else if(type==="asset"){
  if(body.layout==="npc")check(m.worlds[0]==="3d"&&body.theme?.parts?.length&&body.theme.joints?.length&&body.theme.speed>0&&body.theme.actions?.length&&body.theme.variants?.length,"NPC 素材")
  check(body.format==="SoulStage/addon/1"&&body.entry==="asset"&&body.theme&&!body.body&&!Object.keys(body.requires??{}).length,"素材格式")
  }else if(type==="skill"){
@@ -111,8 +118,6 @@ for(const [type,dir] of Object.entries(folders)){
  }
  if(body.entry==="activity")check(known.get(body.asset)?.type==="asset"&&body.requires?.[body.asset],"互动素材依赖")
  check(body.format==="SoulStage/addon/1" && (body.scope??"character")===(m.scope??"character"),"技能格式或作用域")
- check(JSON.stringify(body.requires??{})===JSON.stringify(m.requires??{}),"依赖与包不一致")
-
  }else if(type==="capability"){
  check(body.format==="SoulStage/checkpoint/1"&&body.extensions?.length===1&&m.kind===body.extensions[0].kind&&m.name===body.extensions[0].title,"基础能力")
  }else check(body.type===type,"资源类型")
@@ -134,7 +139,7 @@ for(const [type,dir] of Object.entries(folders)){
  if(type==="story")delete item.story
  known.set(m.id,item);items.push(item)
  for(const key of ["usage","models","reads"])check(typeof m[key]==="string"&&m[key].trim()&&m[key].length<=600,key)
- const md=["# "+m.name,m.description,"适用维度　"+m.worlds.join(" / ").toUpperCase(),...(m.worldId?["所属世界　"+m.worldId]:[]),"## 如何使用",m.usage,"**模型配置**　"+m.models,"**读取的信息**　"+m.reads,"版本 "+m.version+" · "+m.author+" · `"+m.id+"`"].join("\n\n")+"\n"
+ const md=["# "+m.name,m.description,...Object.entries(m.requires??{}).filter(([id])=>id.startsWith("soulstage.runtime.")).map(([id,v])=>"运行依赖　"+id+" ≥ "+v),"适用维度　"+m.worlds.join(" / ").toUpperCase(),...(m.worldId?["所属世界　"+m.worldId]:[]),"## 如何使用",m.usage,"**模型配置**　"+m.models,"**读取的信息**　"+m.reads,"版本 "+m.version+" · "+m.author+" · `"+m.id+"`"].join("\n\n")+"\n"
  if(process.argv.includes("--check"))check(readFileSync(folder+"README.md","utf8")===md,"README.md")
  else writeFileSync(folder+"README.md",md)
  }
@@ -145,7 +150,7 @@ function visit(item,chain=[]){
  if(chain.includes(item.id))throw Error("循环依赖 "+item.id)
  for(const [key,min] of Object.entries(item.requires??{})){
  const dep=known.get(key)
- if(!dep||(item.type==="scene"&&item.scene.kind==="town"?dep.type!=="asset"||json(dep.path).layout!=="npc":item.type==="story"?(key===item.worldId?dep.type!=="world":dep.type==="asset"?json(dep.path).layout!=="fireworks":dep.type!=="scene"||dep.worldId!==item.worldId||!dep.worlds.includes("3d")):item.type==="world"?(dep.type!=="scene"||dep.worldId!==item.id||!item.worlds.includes(dep.worlds[0])):item.type==="collection"?(!["character","outfit","skin","accessory"].includes(dep.type)||dep.characterId!==item.characterId):(!["skill","asset"].includes(dep.type)||!item.worlds.every(v=>dep.worlds.includes(v))))||!version.test(min)||dep.version.localeCompare(min,"en",{numeric:true})<0)throw Error("缺少依赖 "+key+" "+min)
+ if(!dep||(dep.type==="runtime"?!["skill","capability","runtime"].includes(item.type):["runtime","capability"].includes(item.type)?true:item.type==="scene"&&item.scene.kind==="town"?dep.type!=="asset"||json(dep.path).layout!=="npc":item.type==="story"?(key===item.worldId?dep.type!=="world":dep.type==="asset"?json(dep.path).layout!=="fireworks":dep.type!=="scene"||dep.worldId!==item.worldId||!dep.worlds.includes("3d")):item.type==="world"?(dep.type!=="scene"||dep.worldId!==item.id||!item.worlds.includes(dep.worlds[0])):item.type==="collection"?(!["character","outfit","skin","accessory"].includes(dep.type)||dep.characterId!==item.characterId):(!["skill","asset"].includes(dep.type)||!item.worlds.every(v=>dep.worlds.includes(v))))||!version.test(min)||dep.version.localeCompare(min,"en",{numeric:true})<0)throw Error("缺少依赖 "+key+" "+min)
  visit(dep,[...chain,item.id])
  }
  done.add(item.id)
@@ -160,7 +165,7 @@ for(const item of items){
  if(item.type==="scene"&&item.id.startsWith("soulstage.")&&known.get(item.worldId)?.type!=="world")throw Error("缺少场景所属世界 "+item.worldId)
 }
 
-const out=JSON.stringify({format:"SoulStage/catalog/1",version:"0.1.0",items},null,2)+"\n"
+const out=JSON.stringify({format:"SoulStage/catalog/1",version:"0.1.0",items:items.filter(m=>m.type!=="runtime"),runtimes:items.filter(m=>m.type==="runtime")},null,2)+"\n"
 if(Buffer.byteLength(out)>1024*1024)throw Error("目录超过 1 MB")
 if(process.argv.includes("--check")){
  if(readFileSync("catalog.json","utf8")!==out)throw Error("请执行 node build.mjs 更新目录")

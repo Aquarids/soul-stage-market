@@ -2,8 +2,8 @@
   "type": "capability",
   "id": "soulstage.capability.production",
   "name": "制作流程纠错",
-  "version": "0.1.0",
-  "minPlatform": "0.1.0",
+  "version": "0.1.1",
+  "minPlatform": "0.2.0",
   "author": "soul stage",
   "description": "根据试穿反馈调整服装分层和颈部衔接。",
   "kind": "production",
@@ -13,5 +13,8 @@
   "reads": "读取当前制作阶段、颈部宽高、肩线、内外领位置、偏移量和重叠量。补丁只处理测量值。",
   "worlds": [
     "2d"
-  ]
+  ],
+  "requires": {
+    "soulstage.runtime.ffmpeg": "6.0.0"
+  }
 }

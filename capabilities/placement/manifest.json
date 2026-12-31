@@ -2,8 +2,8 @@
   "type": "capability",
   "id": "soulstage.capability.placement",
   "name": "场景物件定位",
-  "version": "0.1.0",
-  "minPlatform": "0.1.0",
+  "version": "0.1.1",
+  "minPlatform": "0.2.0",
   "author": "soul stage",
   "description": "根据物件轮廓和支撑位置校正场景摆放。",
   "kind": "placement",
@@ -13,5 +13,8 @@
   "reads": "读取物件边界、可见像素范围、安装方式、动作类型、物件描述和地面高度，计算位置与尺寸。",
   "worlds": [
     "2d"
-  ]
+  ],
+  "requires": {
+    "soulstage.runtime.ffmpeg": "6.0.0"
+  }
 }

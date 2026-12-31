@@ -1,0 +1,25 @@
+{
+  "type": "runtime",
+  "id": "soulstage.runtime.psd2live",
+  "name": "PSD2Live",
+  "version": "4.1.3",
+  "author": "soul stage",
+  "description": "将角色分层原画转换为可动模型。",
+  "requires": {
+    "soulstage.runtime.java": "25.0.5"
+  },
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "format": "SoulStage/runtime/1",
+  "targets": {
+    "any": {
+      "url": "https://github.com/tsunehimatoi/psd2live/releases/download/v4.1.3/PSD2Live-4.1.3-headless.jar",
+      "sha256": "3717990a84a503284279fa9c379994476a8dfae98e54c4549239fbc2f1e66159",
+      "size": 50692723,
+      "format": "file",
+      "entry": "headless.jar"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "runtime",
+  "id": "soulstage.runtime.ffprobe",
+  "name": "FFprobe",
+  "version": "6.0.0",
+  "author": "soul stage",
+  "description": "读取视频尺寸、编码和时长。",
+  "requires": {},
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "format": "SoulStage/runtime/1",
+  "targets": {
+    "darwin-arm64": {
+      "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffprobe-darwin-arm64.gz",
+      "sha256": "d986a8ec7b030899fe66a8a288ed809a3543338705a3ce178cfb85869c5d80be",
+      "size": 19207077,
+      "format": "gzip",
+      "entry": "ffprobe"
+    },
+    "darwin-x64": {
+      "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffprobe-darwin-x64.gz",
+      "sha256": "d4da574d6e2e197bd259b47d69cf262df9e312af24ad960444f6d806d3d4c186",
+      "size": 25239438,
+      "format": "gzip",
+      "entry": "ffprobe"
+    },
+    "win32-x64": {
+      "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffprobe-win32-x64.gz",
+      "sha256": "f309e6223ad89d2fe54bccd420a7709b66fd27540674e92309578ed491a43c8d",
+      "size": 29521644,
+      "format": "gzip",
+      "entry": "ffprobe.exe"
+    }
+  }
+}

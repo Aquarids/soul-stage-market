@@ -2,6 +2,8 @@
 
 根据物件轮廓和支撑位置校正场景摆放。
 
+运行依赖　soulstage.runtime.ffmpeg ≥ 6.0.0
+
 适用维度　2D
 
 ## 如何使用
@@ -12,4 +14,4 @@
 
 **读取的信息**　读取物件边界、可见像素范围、安装方式、动作类型、物件描述和地面高度，计算位置与尺寸。
 
-版本 0.1.0 · soul stage · `soulstage.capability.placement`
+版本 0.1.1 · soul stage · `soulstage.capability.placement`

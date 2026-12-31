@@ -2,6 +2,8 @@
 
 根据试穿反馈调整服装分层和颈部衔接。
 
+运行依赖　soulstage.runtime.ffmpeg ≥ 6.0.0
+
 适用维度　2D
 
 ## 如何使用
@@ -12,4 +14,4 @@
 
 **读取的信息**　读取当前制作阶段、颈部宽高、肩线、内外领位置、偏移量和重叠量。补丁只处理测量值。
 
-版本 0.1.0 · soul stage · `soulstage.capability.production`
+版本 0.1.1 · soul stage · `soulstage.capability.production`

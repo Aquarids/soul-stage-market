@@ -4,10 +4,16 @@
   "format": "SoulStage/addon/1",
   "id": "soulstage.skill.video",
   "name": "观看视频",
-  "requires": {},
-  "version": "0.1.0",
+  "requires": {
+    "soulstage.runtime.python": "3.13.18",
+    "soulstage.runtime.ffmpeg": "6.0.0",
+    "soulstage.runtime.ffprobe": "6.0.0",
+    "soulstage.runtime.ytdlp": "2026.12.12"
+  },
+  "version": "0.1.1",
   "worlds": [
     "2d",
     "3d"
-  ]
+  ],
+  "minPlatform": "0.2.0"
 }

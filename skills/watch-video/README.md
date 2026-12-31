@@ -2,6 +2,14 @@
 
 查看本地 MP4 和支持的公开视频链接。
 
+运行依赖　soulstage.runtime.python ≥ 3.13.18
+
+运行依赖　soulstage.runtime.ffmpeg ≥ 6.0.0
+
+运行依赖　soulstage.runtime.ffprobe ≥ 6.0.0
+
+运行依赖　soulstage.runtime.ytdlp ≥ 2026.12.12
+
 适用维度　2D / 3D
 
 ## 如何使用
@@ -12,4 +20,4 @@
 
 **读取的信息**　读取当前附件或指定链接、起始秒数和观察问题。附件优先。模型收到截取的无声视频和问题，公开链接需由工作台联网获取。
 
-版本 0.1.0 · soul stage · `soulstage.skill.video`
+版本 0.1.1 · soul stage · `soulstage.skill.video`

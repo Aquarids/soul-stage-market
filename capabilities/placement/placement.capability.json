@@ -1,7 +1,7 @@
 {
   "format": "SoulStage/checkpoint/1",
-  "version": "0.1.0",
-  "minPlatform": "0.1.0",
+  "version": "0.1.1",
+  "minPlatform": "0.2.0",
   "runtime": "soulstage-extension/1",
   "database": {
     "min": 1,
@@ -24,5 +24,8 @@
   ],
   "worlds": [
     "2d"
-  ]
+  ],
+  "requires": {
+    "soulstage.runtime.ffmpeg": "6.0.0"
+  }
 }

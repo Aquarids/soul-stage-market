@@ -1,0 +1,37 @@
+{
+  "type": "runtime",
+  "id": "soulstage.runtime.java",
+  "name": "Java 运行环境",
+  "version": "25.0.5",
+  "author": "soul stage",
+  "description": "制作 Live2D 模型及桌面版文档提取。",
+  "requires": {},
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "format": "SoulStage/runtime/1",
+  "targets": {
+    "darwin-arm64": {
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "sha256": "70adbb3ce5cf924c8b60dd84272fdd5fba6d021014aa0c1f5cf66a198bd270c5",
+      "size": 56303568,
+      "format": "archive",
+      "entry": "jdk-25.0.5.1+2-jre/Contents/Home/bin/java"
+    },
+    "darwin-x64": {
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_mac_hotspot_25.0.5.1_2.tar.gz",
+      "sha256": "fac7e81bba96b45cfc3381dbc8bbca6ffd129e3e30aed70493245b61dde7d639",
+      "size": 42215950,
+      "format": "archive",
+      "entry": "jdk-25.0.5.1+2-jre/Contents/Home/bin/java"
+    },
+    "win32-x64": {
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_windows_hotspot_25.0.5.1_2.zip",
+      "sha256": "3260a1b9899f30ac80d737daafc053042c525249f52d066101fbf81d78d73f25",
+      "size": 58599439,
+      "format": "archive",
+      "entry": "jdk-25.0.5.1+2-jre/bin/java.exe"
+    }
+  }
+}
