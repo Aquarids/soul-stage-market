@@ -337,6 +337,33 @@
     },
     {
       "type": "skill",
+      "id": "soulstage.skill.bilibili-live",
+      "name": "B 站直播互动",
+      "scope": "world",
+      "description": "接入哔哩哔哩直播开放平台，识别弹幕、礼物和醒目留言（SC）。",
+      "version": "0.1.1",
+      "minPlatform": "0.2.1",
+      "worlds": [
+        "2d",
+        "3d"
+      ],
+      "requires": {},
+      "author": "soul stage",
+      "path": "skills/bilibili-live/bilibili-live.addon.json",
+      "tags": [
+        "直播",
+        "弹幕",
+        "礼物",
+        "Bilibili",
+        "SC"
+      ],
+      "usage": "只推流时无需安装此包。要接收弹幕、礼物和 SC，在「直播 → 画面直播 → 弹幕互动」连接。纯本地直连需要自己的开放平台项目、开发密钥、消息权限和主播身份码。若已在本机预设项目凭据，只填主播身份码。也可选择「模拟试演」验证消息调度。",
+      "models": "使用角色的对话模型和已开启的配音。试演也会调用模型。画面推流由工作台单独处理。",
+      "reads": "读取获授权的直播间弹幕、用户标识、昵称、礼物数量和价值、醒目留言及撤回。入选内容会交给参播角色的对话模型。互动包不读取推流密钥。",
+      "size": 1342
+    },
+    {
+      "type": "skill",
       "id": "soulstage.skill.calculator",
       "name": "计算器",
       "version": "0.1.0",

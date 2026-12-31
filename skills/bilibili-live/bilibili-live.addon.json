@@ -1,0 +1,54 @@
+{
+  "format": "SoulStage/addon/1",
+  "id": "soulstage.skill.bilibili-live",
+  "name": "B 站直播互动",
+  "scope": "world",
+  "description": "接入哔哩哔哩直播开放平台，识别弹幕、礼物和醒目留言（SC）。",
+  "version": "0.1.1",
+  "minPlatform": "0.2.1",
+  "worlds": [
+    "2d",
+    "3d"
+  ],
+  "requires": {},
+  "entry": "live_adapter",
+  "adapter": {
+    "protocol": "bilibili-open-live-v2",
+    "help": "https://play-live.bilibili.com/",
+    "commands": {
+      "BLIVE_OPEN_PLATFORM_DM": "chat",
+      "BLIVE_OPEN_PLATFORM_SEND_GIFT": "gift",
+      "BLIVE_OPEN_PLATFORM_SUPER_CHAT": "sc",
+      "BLIVE_OPEN_PLATFORM_SUPER_CHAT_DEL": "delete",
+      "BLIVE_OPEN_PLATFORM_LIVE_END": "end"
+    },
+    "fields": {
+      "viewer": [
+        "open_id",
+        "uid"
+      ],
+      "name": "uname",
+      "chat": "msg",
+      "gift": "gift_name",
+      "quantity": "gift_num",
+      "paid": "paid",
+      "unitPrice": "price",
+      "sc": "message",
+      "scPrice": "rmb",
+      "scId": "message_id",
+      "retracted": "message_ids",
+      "event": "msg_id",
+      "actualPrice": "r_price"
+    },
+    "coinsPerYuan": 1000,
+    "routes": {
+      "start": "/v2/app/start",
+      "heartbeat": "/v2/app/heartbeat",
+      "end": "/v2/app/end"
+    },
+    "heartbeat": {
+      "project": 20,
+      "socket": 10
+    }
+  }
+}

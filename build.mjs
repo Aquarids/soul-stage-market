@@ -106,6 +106,7 @@ for(const [type,dir] of Object.entries(folders)){
  check(body.format==="SoulStage/addon/1"&&body.entry==="asset"&&body.theme&&!body.body&&!Object.keys(body.requires??{}).length,"素材格式")
  }else if(type==="skill"){
  check(body.entry!=="asset","素材请放入 assets")
+ if(body.entry==="live_adapter")check(body.scope==="world"&&body.adapter?.protocol==="bilibili-open-live-v2"&&["chat","gift","sc","delete"].every(k=>Object.values(body.adapter.commands).includes(k))&&!body.body&&!body.steps,"直播适配包")
  if(body.entry==="publication"){
   check(body.writer===(body.scope==="world"?"management":"soul"),"刊物撰稿模型")
   const sources=body.scope==="world"?["action","speech","environment","exchange"]:["action","exchange","speech","work","plan","contact"]
