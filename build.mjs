@@ -107,6 +107,15 @@ for(const [type,dir] of Object.entries(folders)){
  }else if(type==="skill"){
  check(body.entry!=="asset","素材请放入 assets")
  if(body.entry==="live_adapter")check(body.scope==="world"&&body.adapter?.protocol==="bilibili-open-live-v2"&&["chat","gift","sc","delete"].every(k=>Object.values(body.adapter.commands).includes(k))&&!body.body&&!body.steps,"直播适配包")
+ if(body.entry==="camera"){
+  const point=v=>Array.isArray(v)&&v.length===4&&v.every(Number.isFinite)&&v[0]>=3&&v[0]<=16&&Math.abs(v[1])<=0.55&&v[2]>=0.08&&v[2]<=0.56&&Math.abs(v[3])<=0.4
+  check(body.scope==="world"&&m.worlds.length===1&&m.worlds[0]==="3d"&&!body.body&&!body.steps&&!body.menu&&!Object.keys(body.requires??{}).length,"三维运镜")
+  check(Number.isFinite(body.lead)&&body.lead>=0&&body.lead<=1&&Number.isFinite(body.pairRange)&&body.pairRange>=1&&body.pairRange<=5,"运镜范围")
+  for(const key of ["idle","walk","speech","pair","action","rest"]){
+   const shot=body.shots?.[key]
+   check(point(shot?.from)&&point(shot?.to)&&Number.isFinite(shot.seconds)&&shot.seconds>=3&&shot.seconds<=90,"运镜轨迹 "+key)
+  }
+ }
  if(body.entry==="publication"){
   check(body.writer===(body.scope==="world"?"management":"soul"),"刊物撰稿模型")
   const sources=body.scope==="world"?["action","speech","environment","exchange"]:["action","exchange","speech","work","plan","contact"]

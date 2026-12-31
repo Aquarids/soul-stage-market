@@ -422,6 +422,31 @@
       "size": 528
     },
     {
+      "id": "soulstage.skill.cinematic-camera",
+      "version": "0.1.0",
+      "name": "自动运镜",
+      "description": "跟随角色的步伐平移，对话时缓缓推近，两人靠近时拉开取景。静止时轻微环绕，入睡后放慢。",
+      "scope": "world",
+      "worlds": [
+        "3d"
+      ],
+      "minPlatform": "0.2.1",
+      "requires": {},
+      "type": "skill",
+      "author": "soul stage",
+      "path": "skills/cinematic-camera/cinematic-camera.addon.json",
+      "tags": [
+        "镜头",
+        "跟随",
+        "运镜",
+        "直播"
+      ],
+      "usage": "在「世界 → 镜头 → 运镜跟随」选择自动选角或指定居民。直播预览可开启「运镜跟随」，沿用当前导播对象。通讯录的三维场景也可在镜头菜单切换。拖动旋转或滚轮缩放可手动接管镜头。",
+      "models": "随画面在本机运行，无需模型。支持三维场景中的 2D 与 3D 角色。",
+      "reads": "仅读取当前视角的角色坐标、动作、发言状态和同场距离，不读取对话正文，不改动世界或角色状态。",
+      "size": 1656
+    },
+    {
       "type": "skill",
       "id": "soulstage.skill.clothing-design-guide",
       "name": "衣服设计与制作方法",
