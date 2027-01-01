@@ -1,8 +1,8 @@
 {
   "type": "story",
   "id": "soulstage.story.seabreeze-summer",
-  "name": "海风小镇的夏天",
-  "version": "0.1.1",
+  "name": "海风高中 · 高二（七）班",
+  "version": "0.1.4",
   "author": "soul stage",
   "worldId": "soulstage.world.normal",
   "worlds": [
@@ -10,161 +10,427 @@
     "3d"
   ],
   "path": "seabreeze-summer.story.soulstage",
-  "description": "为期三天的海滨夏日祭。小吃街的季节限定、寄往明年的明信片和一场看天色的花火大会。",
+  "description": "校园玄幻喜剧。十二人的班级多出一张旧课桌。一个学年里，班上习以为常的玩笑有时会被物件当真。",
   "tags": [
-    "夏日",
-    "海滨",
-    "日常",
-    "花火"
+    "校园",
+    "高二",
+    "玄幻喜剧",
+    "班级日常",
+    "一学年"
   ],
   "requires": {
-    "soulstage.world.normal": "0.1.1",
-    "soulstage.scene.normal.street-3d": "0.1.1",
-    "soulstage.scene.normal.coast-3d": "0.1.0"
+    "soulstage.world.normal": "0.1.3",
+    "soulstage.scene.normal.harbor-town": "0.1.3",
+    "soulstage.scene.normal.school-3d": "0.1.0",
+    "soulstage.scene.normal.classroom-3d": "0.1.0",
+    "soulstage.scene.normal.library-3d": "0.1.0",
+    "soulstage.scene.normal.coast-3d": "0.1.1",
+    "soulstage.scene.normal.street-3d": "0.1.3"
   },
-  "usage": "在「世界 → 世界设置 → 故事演绎」选择本故事，开启自主活动。公告发布后，小吃街书亭可以接收已写好的明信片，封口后停止代收。智能体自行决定是否参与。",
-  "models": "天理管理模型负责推进，灵魂对话模型负责每位角色的自主决策。",
-  "reads": "使用当前存档的时间、天气、公共地点与公开事件。交付时检查物品和完成状态，正文留在交付记录中。",
+  "usage": "在「世界 → 世界设置 → 故事演绎」选择本包。校历从 9 月 1 日开始，持续 365 个世界日。大肥鱼与千问大小姐系列角色以同班同学身份参与，沿用存档中的名字。时间沿用世界时分，去海风学校教学楼可进入教室。",
+  "models": "天理管理模型依据实际情况决定何时推进。角色是否参与由各自的灵魂对话模型决定。",
+  "reads": "使用校历、故事期间的身份、公开活动、到场情况、天气与收件数量。传给天理的是大纲和实际进展，角色只看到公开背景及各自能感知的消息。",
   "story": {
-    "days": 3,
-    "premise": "海风小镇举办三天夏日祭。书亭代寄写给明年夏天的明信片，摊位临时换上应季小食。最后一晚海边的花火取决于天气。保持轻松的日常节奏，没人参与也不催促。",
+    "days": 365,
+    "calendar": {
+      "start": "09-01",
+      "weekday": 1,
+      "breaks": [
+        {
+          "from": 146,
+          "through": 174,
+          "name": "寒假"
+        },
+        {
+          "from": 304,
+          "through": 358,
+          "name": "暑假"
+        }
+      ]
+    },
+    "roles": {
+      "soulstage.character.whale": "海风高中高二（七）班学生，和班里其他同学平等相处。",
+      "soulstage.character.qwen": "海风高中高二（七）班学生，和班里其他同学平等相处。"
+    },
+    "channel": "高二（七）班班级群",
+    "setting": "海风镇是一座有轻轨、同城外卖和沿海老街的现代城市。北岸海风高中有一栋会闹小妖怪的旧教学楼。上学期投影仪染上了怯场的毛病，一到公开课就蓝屏。校工给它围了块布，问题暂时解决了。校外生活照常，校内物件偶尔成精，不会控制人的思想和身体。\n\n高二（七）班是十二人的走读小班，教室在二楼。学生放学后各自回家，社团、朋友和家庭生活照常延续。教室前面有黑板和讲台，窗台边是班级信箱。前面三排各四张单人课桌，后排另有第十三张旧课桌，旧楼的家当都在上面中转。\n\n周一到周五，07:45 早读，08:10 上课，11:45 午休，13:40 下午课，16:20 放学，社团与自习到 18:00。周末及寒暑假没有常规课。课表是学校的安排，每个人都能自己决定如何度过一天。",
+    "premise": "班级背景\n旧楼临海，九月返潮最厉害。留在楼里过暑假的东西，开学时偶尔会学到一点人的习惯。学校有个专修课桌和乐器的木工房，每学期也接几单物件闹脾气的活。老师承认有这回事，对成因各有解释。家长群里最关心的是维修费算谁的。\n\n班里的人\n班主任方芸教物理，刚带完一届毕业班，想留一个下午给自己去学冲浪。她倾向先找普通原因，对能重复的小毛病会认真做记录。体育委员陈捷怕输，尤其怕输给没参赛的东西。广播站的许苗想收集够一学年的校园声音，手里有台总是慢半拍的录音机。隔壁六班跟七班共用一间器材室，两班对一只排球的所有权各有一张发票。以上是可偶遇的配角，有各自的课和生活，未必每月出场。\n\n异常的边界\n第十三张课桌在旧楼里待过好几届。班上有些说法反复出现，又有人真的照着做，附近的东西便可能把它理解成自己的工作。替人占座的书包、替人值日的扫帚、替全班盼放假的挂历，都是可能性。一次只让一件东西惹麻烦。先有迹象，再看有没有人搭理；一句玩笑不足以证明异常成立。物件会误解用途，却没有读心、替考、改成绩、支配同学或篡改真实时间的本事。\n\n贯穿全年的问题\n升高三时七班要搬离旧楼。搬的是人、桌子，还是这一年养成的习惯，会影响异常留在哪里。校方、木工房和历届学生掌握的材料并不一致。桌子可以只是普通家具，也可能只是让异常聚在一起的地方。依据实际留下的证据逐步缩小解释范围，结论允许悬而未决。\n\n日常节奏\n大部分日子照常上课、吃饭、犯困、去社团。矛盾可以来自座位、球赛、借东西、午休或小组作业。偶尔让一个小误会发展到影响校内其他地方，事后留下能在几个月后认出来的痕迹。没人感兴趣就换回普通日常。保留当事人对同一件事各说各话的空间。班级群只传学校或班务消息，私人信件、未公开的念头和别处发生的小事不会自动传遍全班。",
+    "outline": [
+      "开学与座位。学籍十二人，家具清单却多了一张旧桌。开学整理、换座、借放快递和午休占座都能让人数和座位数的差异变得有趣。先建立各自的日常路线和相处方式，留意哪件东西最常被委托代劳。暂时没有证据说明多出来的座位属于谁。",
+      "秋季运动会。两班要共用一批器材。体育委员关心成绩，广播站关心能不能录到像样的欢呼声，校工只想全数收回接力棒。上月若有物品被当成同学使唤，这个月有机会第一次离开教室。赛果只认真实的比赛，异常可以扰乱过程。",
+      "期中与家长开放日。值日表、课堂展示和家长旁听挤在同一周。家长能看见的现象未必跟学生见过的一样。若有人一直在查旧桌的来历，借阅记录和旧照片能提供年代线索。没有人追查时，误会可以只留在一次普通的公开课上。",
+      "冬季文化节。班级有一段短节目时长，场地在教室、操场和广播站之间调配。彩排中最受欢迎的部分和原先的节目可能毫无关系。是否报名、演什么、谁愿意上台都没有定论。保留一件有来由的道具或声音，方便下学期再次碰见。",
+      "期末与封楼。复习周里午休时间变短，旧楼放假前要断电清扫。上学期用惯的物件可能会被带回家、锁进柜子或交给木工房，去向只根据实际发生的事判断。期末成绩由学校正常评定，不给任何同学预定名次。",
+      "寒假。家庭、老街和海边各有各的节奏。校内暂停上课，只有确实被带出校门的东西才可能在校外继续闹腾。若没有东西离校，假期完全可以平静度过。返校前后对比校园里哪些痕迹还在，会给旧桌的来历增加一层疑问。",
+      "春季换座。新课表和座位调整提供一次自然对照。先看上学期出现过什么，再看变化跟着位置、物品还是一群人的习惯走。观察结论可以互相矛盾。只看到一次巧合时，不把它说成七班新发现的定律。",
+      "春游与社团招新。海边公园的集合点离小吃街很近，两个社团都看中了同一块空地。刮风、临时改场地或带错器材都能改变计划。若秋季曾有跨班纠纷，这个月有机会合作或继续较劲。原先不相熟的人也可以各玩各的。",
+      "校庆和旧生返校。学校征集旧物，历届校友记忆里的七班可能根本不在同一层。有人记得十二张桌子，有人确实用过第十三张。时间、地点和物品编号比单一传闻可靠。前期没有任何异常时，校庆仍可围绕普通的校园糗事展开。",
+      "学年末。旧楼装修范围公布，下一届的课桌要重新分配。班级可以谈怎么处理旧物，但玩笑、提议、实际交接是三回事。若出现了几种互相冲突的主张，先保留分歧，让期末考试和各自的暑假安排继续进行。",
+      "暑假前半。木工房分批检修家具。分开存放带来了验证旧猜测的机会，也使一些依赖共同习惯的现象暂时沉寂。已留在校内的物件不能突然出现在海边。假期的小事可以独立发展，尤其是平时没有机会在校外遇见的同学。",
+      "暑假后半与高三分班准备。结合这学年真实发生的事判断哪些习惯被带到了新环境，哪些留在旧楼。可以只回答一个旧问题。若始终没有人追究第十三张课桌，学年也能正常结束。新教室的座位、关系走向和下一学年的班级传统均留给以后。"
+    ],
     "beats": [
       {
-        "id": "poster",
+        "id": "roster",
         "day": 1,
-        "start": 0,
-        "end": 1440,
-        "room": "soulstage.scene.normal.street-3d",
-        "scope": "world",
-        "fact": "小镇公告栏贴出了夏日祭的日程。小吃街书亭今天起代收寄给明年夏天的明信片。第三晚的海边花火视天气而定。"
+        "through": 5,
+        "start": 1020,
+        "end": 1380,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "开学后的班级合照",
+        "brief": "放学后整理班级相册。十二人的班有十三套桌椅，关注照片上的物件或取景差异。没拍照就只提供拍摄安排，别重复清点人数。",
+        "scope": "cast"
       },
       {
-        "id": "postbox",
+        "id": "spare",
         "day": 1,
-        "start": 540,
-        "end": 1320,
-        "room": "soulstage.scene.normal.street-3d",
-        "scope": "local",
-        "fact": "书亭旁多了一个蓝色邮筒，摊上摆着印有灯塔和海鸥的明信片。",
-        "offer": {
-          "uid": "shop8",
-          "item": "灯塔明信片"
-        }
+        "through": 24,
+        "start": 425,
+        "end": 1080,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "空位到底归谁",
+        "brief": "后排空位常被拿来临时放书包、晾雨伞、堆戏服。物件可能把同学反复拿它干的事当成自己的职责。只接眼下有人在做或谈论的事。",
+        "scope": "local"
       },
       {
-        "id": "tide",
-        "day": 1,
-        "start": 930,
-        "end": 1320,
-        "room": "soulstage.scene.normal.coast-3d",
-        "scope": "local",
-        "fact": "潮水退去后，木栈道下露出一小片贝壳滩。灯塔旁的草丛亮起零星萤光。",
-        "effect": "fireflies"
+        "id": "duty",
+        "day": 8,
+        "through": 28,
+        "start": 960,
+        "end": 1110,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "第一次轮值",
+        "brief": "值日表每周轮换。工具若开始代班，麻烦在于它们也有各自对干净的理解，刚写满的黑板和脏黑板有时很难分清。",
+        "scope": "local"
       },
       {
-        "id": "ice",
-        "day": 2,
-        "start": 420,
-        "end": 1200,
-        "room": "soulstage.scene.normal.street-3d",
-        "scope": "world",
-        "fact": "糖水铺的木牌换成了「今日限定，青梅冰饮」。傍晚收摊。",
-        "offer": {
-          "uid": "shop0",
-          "item": "青梅冰饮"
-        }
-      },
-      {
-        "id": "sea-mail",
-        "day": 2,
-        "start": 780,
-        "end": 1350,
-        "room": "soulstage.scene.normal.coast-3d",
-        "scope": "local",
-        "after": "poster",
-        "fact": "海边公园的栈道边挂起一排透明信封，里面是去年夏天寄出的风景照。"
-      },
-      {
-        "id": "postmark",
-        "day": 2,
-        "start": 990,
-        "end": 1330,
-        "room": "soulstage.scene.normal.street-3d",
-        "scope": "local",
-        "after": "postbox",
-        "fact": "书亭在蓝色邮筒边摆了一枚船锚图案的夏日祭纪念邮戳。"
-      },
-      {
-        "id": "closing",
-        "day": 3,
+        "id": "kit",
+        "day": 31,
+        "through": 41,
         "start": 480,
-        "end": 1140,
-        "room": "soulstage.scene.normal.coast-3d",
-        "scope": "world",
-        "fact": "海边公园发布了今晚的安排。天气允许时，花火将在二十点从防波堤外升起，遇雨取消。"
+        "end": 1080,
+        "room": "soulstage.scene.normal.school-3d",
+        "title": "排球归属",
+        "brief": "六班和七班的排球都有认主的嫌疑。争议焦点在球认的是领用人、最后碰球的人，还是把它打出界的人。",
+        "scope": "local"
       },
       {
-        "id": "dusk",
-        "day": 3,
-        "start": 840,
-        "end": 1170,
+        "id": "meet",
+        "day": 42,
+        "through": 53,
+        "start": 435,
+        "end": 1020,
+        "room": "soulstage.scene.normal.school-3d",
+        "title": "年级运动会",
+        "brief": "两班接力赛共用一批器材。能认主的器材与必须转手的接力项目存在天然冲突。赛前可谈规则和天气，赛况只依据现场。",
+        "scope": "cast"
+      },
+      {
+        "id": "carry",
+        "day": 48,
+        "through": 61,
+        "start": 910,
+        "end": 1100,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "赛后归还",
+        "brief": "如赛场确有异状，检查还回教室的器材有没有延续前兆，允许查到普通原因。",
+        "scope": "local",
+        "after": "meet"
+      },
+      {
+        "id": "lesson",
+        "day": 64,
+        "through": 77,
+        "start": 475,
+        "end": 990,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "家长开放课",
+        "brief": "旁听席正好要用后排的旧桌。老师希望投影仪能正常工作，电教组却把唯一一块防怯场的布借给了舞蹈社。",
+        "scope": "cast"
+      },
+      {
+        "id": "photo",
+        "day": 70,
+        "through": 88,
+        "start": 510,
+        "end": 1060,
+        "room": "soulstage.scene.normal.library-3d",
+        "title": "旧班照借阅",
+        "brief": "确有追查时，借阅台可提供旧教室照片的一项可见细节，不能直接给出旧桌的完整历史。",
+        "scope": "local"
+      },
+      {
+        "id": "audition",
+        "day": 92,
+        "through": 105,
+        "start": 945,
+        "end": 1110,
+        "room": "soulstage.scene.normal.school-3d",
+        "title": "文化节场地排期",
+        "brief": "校园可用时段、天气和设备条件发生变化。未见报名不能默认七班有节目。",
+        "scope": "cast"
+      },
+      {
+        "id": "rehearsal",
+        "day": 99,
+        "through": 116,
+        "start": 915,
+        "end": 1130,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "社团彩排",
+        "brief": "广播站可以借出一小段掌声。它的录音机有延迟，掌声在什么场合迟到最麻烦，取决于当天排练室被谁借走。",
+        "scope": "local"
+      },
+      {
+        "id": "festival",
+        "day": 115,
+        "through": 122,
+        "start": 780,
+        "end": 1230,
+        "room": "soulstage.scene.normal.school-3d",
+        "title": "冬季文化节",
+        "brief": "从实际排期或现场活动中选择一个可见的意外。允许节目临时改形式，不编造谁登过台。",
+        "scope": "local"
+      },
+      {
+        "id": "revision",
+        "day": 125,
+        "through": 137,
+        "start": 430,
+        "end": 1090,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "期末复习周",
+        "brief": "班里常说借几分钟午休。若教室里有东西开始认真记这笔账，临近放假时可能要找人结清。实际钟点不变。",
+        "scope": "local"
+      },
+      {
+        "id": "close",
+        "day": 138,
+        "through": 145,
+        "start": 630,
+        "end": 1110,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "寒假封楼",
+        "brief": "只公布校舍开放安排和公共物品暂存条件，留意有实际记录的借还。",
+        "scope": "cast"
+      },
+      {
+        "id": "holiday",
+        "day": 146,
+        "through": 153,
+        "start": 600,
+        "end": 1260,
         "room": "soulstage.scene.normal.street-3d",
-        "scope": "local",
-        "fact": "面包房最后一炉盐面包出炉，门口挂的风铃在响。",
-        "offer": {
-          "uid": "shop9",
-          "item": "海盐面包"
-        }
+        "title": "寒假开始",
+        "brief": "可接住一次校外偶遇或摊位的变化。校内物件出现在校外需要真实带离记录。",
+        "scope": "local"
       },
       {
-        "id": "fireworks",
-        "day": 3,
-        "start": 1200,
-        "end": 1290,
+        "id": "winter",
+        "day": 155,
+        "through": 174,
+        "start": 570,
+        "end": 1100,
         "room": "soulstage.scene.normal.coast-3d",
+        "title": "海边冬训",
+        "brief": "田径队和摄影社都要在日出时占用栈道。平时这种冲突靠起得早解决，寒假还要看谁的闹钟愿意加班。",
+        "scope": "local"
+      },
+      {
+        "id": "reopen",
+        "day": 175,
+        "through": 181,
+        "start": 420,
+        "end": 1040,
+        "room": "soulstage.scene.normal.school-3d",
+        "title": "新学期开放校园",
+        "brief": "返校日期和公共设施的变化可以公开。不要宣称谁已经到校。",
+        "scope": "cast"
+      },
+      {
+        "id": "seats",
+        "day": 182,
+        "through": 193,
+        "start": 430,
+        "end": 1050,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "春季座位调整",
+        "brief": "只提供座位调整的客观条件，允许维持原座。若旧桌已被关注，可留一处前后可比较的痕迹。",
+        "scope": "cast"
+      },
+      {
+        "id": "test",
+        "day": 190,
+        "through": 209,
+        "start": 690,
+        "end": 1090,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "新旧位置对照",
+        "brief": "对照已有的物件异状和当前的使用方式。保留无法解释的部分，也允许早先的猜测被推翻。",
         "scope": "local",
-        "weather": [
-          "clear",
-          "cloudy"
-        ],
-        "fact": "防波堤外升起了几簇金色和浅蓝色的花火，海面上落下碎光。",
-        "effect": "fireworks"
+        "after": "spare"
       },
       {
-        "id": "rain",
-        "day": 3,
-        "start": 1200,
-        "end": 1350,
+        "id": "outing",
+        "day": 213,
+        "through": 228,
+        "start": 450,
+        "end": 1050,
+        "room": "soulstage.scene.normal.school-3d",
+        "title": "春游筹备",
+        "brief": "用天气、场地与社团借用冲突提供选择。是否同行由每个人决定。",
+        "scope": "cast"
+      },
+      {
+        "id": "wind",
+        "day": 224,
+        "through": 239,
+        "start": 520,
+        "end": 1100,
         "room": "soulstage.scene.normal.coast-3d",
-        "scope": "world",
-        "weather": [
-          "rain",
-          "snow"
-        ],
-        "fact": "海边公园发布临时通知，今晚的花火因天气取消。书亭将代收明信片到打烊。"
+        "title": "海滨集合与自由活动",
+        "brief": "海边风大，春游的队旗、野餐垫和画板容易混在一起。若秋季留下了认主的传闻，这次可观察它认的是班徽还是人。",
+        "scope": "local"
       },
       {
-        "id": "last",
-        "day": 3,
-        "start": 1320,
-        "end": 1440,
+        "id": "snacks",
+        "day": 227,
+        "through": 242,
+        "start": 720,
+        "end": 1240,
         "room": "soulstage.scene.normal.street-3d",
+        "title": "放学后的临时摊位",
+        "brief": "仅在有人靠近时，根据最近公开讨论设计一次摊位小变化。",
+        "scope": "local"
+      },
+      {
+        "id": "exhibit",
+        "day": 243,
+        "through": 258,
+        "start": 490,
+        "end": 1060,
+        "room": "soulstage.scene.normal.library-3d",
+        "title": "校庆资料展",
+        "brief": "展示可核实的旧物线索或照片局部，区分过往传闻、公开记录和本学年亲眼发生的事。",
+        "scope": "cast"
+      },
+      {
+        "id": "archive",
+        "day": 253,
+        "through": 272,
+        "start": 510,
+        "end": 1040,
+        "room": "soulstage.scene.normal.library-3d",
+        "title": "旧档案对照",
+        "brief": "已有照片和校庆资料都曾被发现时，允许一处细节相互印证或产生新疑点。",
         "scope": "local",
-        "fact": "书亭的邮筒已经封口，夏日祭的摊位陆续收起布帘。"
+        "after": [
+          "photo",
+          "exhibit"
+        ]
+      },
+      {
+        "id": "open-day",
+        "day": 259,
+        "through": 271,
+        "start": 500,
+        "end": 1080,
+        "room": "soulstage.scene.normal.school-3d",
+        "title": "校友开放日",
+        "brief": "旧生还记得旧楼的失物招领习惯。有些招领标签比认领它们的物件还老；旧生的讲法和现有记录可以对不上。",
+        "scope": "local"
+      },
+      {
+        "id": "renovation",
+        "day": 274,
+        "through": 287,
+        "start": 460,
+        "end": 1100,
+        "room": "soulstage.scene.normal.school-3d",
+        "title": "旧楼整修范围公布",
+        "brief": "交代会影响七班日常的场地限制，留出至少一周处理旧物。不要指定家具去向。",
+        "scope": "cast"
+      },
+      {
+        "id": "inbox",
+        "day": 281,
+        "through": 297,
+        "start": 420,
+        "end": 1080,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "学年留言整理",
+        "brief": "只有真实投递后才能出现接收痕迹。只确认收到，不能复述或猜测未公开内容。",
+        "scope": "local",
+        "received": "box"
+      },
+      {
+        "id": "packing",
+        "day": 293,
+        "through": 303,
+        "start": 680,
+        "end": 1120,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "期末清点",
+        "brief": "依据实物使用记录、公开讨论和校舍进度形成一项可观察的变化。没有实际交付，不得宣告物件已转移。",
+        "scope": "local"
+      },
+      {
+        "id": "repair",
+        "day": 304,
+        "through": 320,
+        "start": 510,
+        "end": 1070,
+        "room": "soulstage.scene.normal.school-3d",
+        "title": "暑期检修",
+        "brief": "围绕已经落实的整修条件给出新的公共信息。未曾安排的搬运、拆除或修复不得视为完成。",
+        "scope": "cast",
+        "after": "renovation"
+      },
+      {
+        "id": "summer",
+        "day": 308,
+        "through": 333,
+        "start": 690,
+        "end": 1240,
+        "room": "soulstage.scene.normal.street-3d",
+        "title": "冰饮摊的暑期工",
+        "brief": "小吃街需要能记住客人偏好的帮手。会记仇的器材和记得住少冰的杯子，都有可能被误认成能胜任这份工作。是否真有旧物到场要看先前记录。",
+        "scope": "local"
+      },
+      {
+        "id": "return",
+        "day": 338,
+        "through": 355,
+        "start": 540,
+        "end": 1100,
+        "room": "soulstage.scene.normal.library-3d",
+        "title": "借还与整理",
+        "brief": "从实际借用、留言或旧档案中选一项有根据的线索。若无记录就留白。",
+        "scope": "local"
+      },
+      {
+        "id": "next-year",
+        "day": 356,
+        "through": 365,
+        "start": 420,
+        "end": 1320,
+        "room": "soulstage.scene.normal.classroom-3d",
+        "title": "新学年准备",
+        "brief": "综合实际发生的关键事件，决定公开哪一处新旧差异。允许旧桌原封未动、异常消退或留下未解之处，不替任何同学总结感情。",
+        "scope": "cast"
       }
     ],
     "receivers": [
       {
-        "id": "kiosk",
-        "name": "书亭代收处",
-        "room": "soulstage.scene.normal.street-3d",
+        "id": "box",
+        "name": "七班留言箱",
+        "room": "soulstage.scene.normal.classroom-3d",
         "accepts": [
-          "明信片",
-          "灯塔明信片"
+          "空白便笺",
+          "便笺",
+          "明信片"
         ],
-        "ready": true,
-        "open": "poster",
-        "close": "last"
+        "ready": true
       }
     ]
   }

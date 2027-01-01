@@ -1542,6 +1542,29 @@
       "size": 6037
     },
     {
+      "id": "soulstage.scene.normal.classroom-3d",
+      "name": "高二（七）班",
+      "description": "海风高中旧教学楼二层。黑板前有讲台，窗边有书架和班级信箱。三排共十二张单人课桌，中间是过道，后排另有一张旧课桌，共十三张。",
+      "version": "0.1.0",
+      "author": "soul stage",
+      "worlds": [
+        "3d"
+      ],
+      "type": "scene",
+      "worldId": "soulstage.world.normal",
+      "path": "scenes/classroom-3d/classroom-3d.scene.soulstage",
+      "scene": {
+        "indoor": true,
+        "objects": 18,
+        "seasons": [],
+        "weather": []
+      },
+      "usage": "安装新版海风小镇后，从海风学校的教学楼入口进入。可以在座位自习、到黑板写字、从信箱取便笺或在讲台放东西。",
+      "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+      "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。",
+      "size": 6520
+    },
+    {
       "id": "soulstage.scene.normal.clinic-3d",
       "name": "门诊大厅",
       "description": "自助取号、服务台、候诊座椅与饮水机。可以领取候诊号，坐下候诊或接水。",
@@ -1594,7 +1617,7 @@
       "name": "海风小镇",
       "type": "scene",
       "author": "soul stage",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "worlds": [
         "3d"
       ],
@@ -1622,7 +1645,7 @@
         "soulstage.asset.vehicles": "0.1.0",
         "soulstage.asset.shopkeepers": "0.1.0"
       },
-      "size": 3547
+      "size": 3605
     },
     {
       "id": "soulstage.scene.normal.home-3d",
@@ -1951,8 +1974,8 @@
     {
       "type": "story",
       "id": "soulstage.story.seabreeze-summer",
-      "name": "海风小镇的夏天",
-      "version": "0.1.1",
+      "name": "海风高中 · 高二（七）班",
+      "version": "0.1.4",
       "author": "soul stage",
       "worldId": "soulstage.world.normal",
       "worlds": [
@@ -1960,22 +1983,27 @@
         "3d"
       ],
       "path": "stories/seabreeze-summer/seabreeze-summer.story.soulstage",
-      "description": "为期三天的海滨夏日祭。小吃街的季节限定、寄往明年的明信片和一场看天色的花火大会。",
+      "description": "校园玄幻喜剧。十二人的班级多出一张旧课桌。一个学年里，班上习以为常的玩笑有时会被物件当真。",
       "tags": [
-        "夏日",
-        "海滨",
-        "日常",
-        "花火"
+        "校园",
+        "高二",
+        "玄幻喜剧",
+        "班级日常",
+        "一学年"
       ],
       "requires": {
-        "soulstage.world.normal": "0.1.1",
-        "soulstage.scene.normal.street-3d": "0.1.1",
-        "soulstage.scene.normal.coast-3d": "0.1.0"
+        "soulstage.world.normal": "0.1.3",
+        "soulstage.scene.normal.harbor-town": "0.1.3",
+        "soulstage.scene.normal.school-3d": "0.1.0",
+        "soulstage.scene.normal.classroom-3d": "0.1.0",
+        "soulstage.scene.normal.library-3d": "0.1.0",
+        "soulstage.scene.normal.coast-3d": "0.1.1",
+        "soulstage.scene.normal.street-3d": "0.1.3"
       },
-      "usage": "在「世界 → 世界设置 → 故事演绎」选择本故事，开启自主活动。公告发布后，小吃街书亭可以接收已写好的明信片，封口后停止代收。智能体自行决定是否参与。",
-      "models": "天理管理模型负责推进，灵魂对话模型负责每位角色的自主决策。",
-      "reads": "使用当前存档的时间、天气、公共地点与公开事件。交付时检查物品和完成状态，正文留在交付记录中。",
-      "size": 1834
+      "usage": "在「世界 → 世界设置 → 故事演绎」选择本包。校历从 9 月 1 日开始，持续 365 个世界日。大肥鱼与千问大小姐系列角色以同班同学身份参与，沿用存档中的名字。时间沿用世界时分，去海风学校教学楼可进入教室。",
+      "models": "天理管理模型依据实际情况决定何时推进。角色是否参与由各自的灵魂对话模型决定。",
+      "reads": "使用校历、故事期间的身份、公开活动、到场情况、天气与收件数量。传给天理的是大纲和实际进展，角色只看到公开背景及各自能感知的消息。",
+      "size": 7847
     }
   ],
   "runtimes": [

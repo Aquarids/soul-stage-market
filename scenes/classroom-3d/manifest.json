@@ -1,0 +1,22 @@
+{
+  "id": "soulstage.scene.normal.classroom-3d",
+  "name": "高二（七）班",
+  "description": "海风高中旧教学楼二层。黑板前有讲台，窗边有书架和班级信箱。三排共十二张单人课桌，中间是过道，后排另有一张旧课桌，共十三张。",
+  "version": "0.1.0",
+  "author": "soul stage",
+  "worlds": [
+    "3d"
+  ],
+  "type": "scene",
+  "worldId": "soulstage.world.normal",
+  "path": "classroom-3d.scene.soulstage",
+  "scene": {
+    "indoor": true,
+    "objects": 18,
+    "seasons": [],
+    "weather": []
+  },
+  "usage": "安装新版海风小镇后，从海风学校的教学楼入口进入。可以在座位自习、到黑板写字、从信箱取便笺或在讲台放东西。",
+  "models": "场景由本机渲染。自主行动使用灵魂对话模型，叙事事件由天理按需安排。",
+  "reads": "读取当前存档的时间、天气、角色站位和物品状态。素材不含角色资料与聊天记录。"
+}

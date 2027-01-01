@@ -50,10 +50,23 @@ for(const [type,dir] of Object.entries(folders)){
  }
  if(m.id.startsWith("soulstage."))check(m.author==="soul stage" && m.id.startsWith("soulstage."+type+"."),"官方包命名")
  if(type==="story"){
-  check(m.path===entry.name+".story.soulstage" && m.requires?.[m.worldId] && m.story?.premise?.trim() && Number.isInteger(m.story.days) && m.story.days>0 && m.story.days<=90 && m.story.beats?.length>0 && m.story.beats.length<=64,"故事清单")
+  check(m.path===entry.name+".story.soulstage" && m.requires?.[m.worldId] && m.story?.premise?.trim() && Number.isInteger(m.story.days) && m.story.days>0 && m.story.days<=365 && m.story.beats?.length>0 && m.story.beats.length<=64,"故事清单")
+  const {premise,outline,days,chapterDays=1,calendar,roles,setting,channel,receivers=[]}=m.story
+  let chapters=Math.ceil(days/chapterDays)
+  if(calendar!==undefined){
+   const time=Date.parse("2001-"+calendar?.start)
+   check(Number.isFinite(time)&&new Date(time).toISOString().slice(5,10)===calendar.start&&Number.isInteger(calendar.weekday)&&calendar.weekday>=1&&calendar.weekday<=7&&m.story.chapterDays===undefined,"故事日历")
+   const last=new Date(time+(days-1)*86400000)
+   chapters=(last.getUTCFullYear()-2001)*12+last.getUTCMonth()-new Date(time).getUTCMonth()+1
+   check(Array.isArray(calendar.breaks??[])&&(calendar.breaks??[]).length<=24&&(calendar.breaks??[]).every(b=>Number.isInteger(b.from)&&Number.isInteger(b.through)&&b.from>=1&&b.from<=b.through&&b.through<=days&&b.name?.trim()&&b.name.length<=32),"假期")
+  }
+  check((setting===undefined||setting.trim()&&setting.length<=1200)&&(channel===undefined||channel.trim()&&channel.length<=24)&&(roles===undefined||Object.entries(roles).every(([family,role])=>known.get(family)?.type==="character"&&role?.trim()&&role.length<=160)),"公开背景、身份与频道")
+  check(Number.isInteger(chapterDays)&&chapterDays>=1&&chapterDays<=days&&(m.story.chapterDays===undefined||Array.isArray(outline)),"每章天数")
+  check(premise.length<=2000&&(outline===undefined||Array.isArray(outline)&&outline.length===chapters&&outline.every(v=>typeof v==="string"&&v.trim()&&v.length<=1400)),"背景与分章大纲")
   const seen=new Set()
   for(const b of m.story.beats){
-   check(!seen.has(b.id)&&(!b.after||seen.has(b.after))&&m.requires[b.room]&&b.fact?.trim()&&b.fact.length<=160&&["world","local"].includes(b.scope)&&b.day>0&&b.day<=m.story.days&&b.start>=0&&b.end<=1440&&b.start<b.end,"故事事件")
+   check((b.group===undefined||/^[a-z][a-z0-9_-]{0,47}$/.test(b.group))&&(b.received===undefined||receivers.some(r=>r.id===b.received)),"互斥分支与交付条件")
+   check(!seen.has(b.id)&&(b.after===undefined||[b.after].flat().every(id=>seen.has(id)))&&(b.through===undefined||Number.isInteger(b.through)&&b.through>=b.day&&b.through<=days)&&m.requires[b.room]&&(b.brief===undefined?b.fact?.trim()&&b.fact.length<=160:b.title?.trim()&&b.title.length<=48&&b.brief.trim()&&b.brief.length<=240&&!b.timed&&!b.npc&&b.fact===undefined&&!!outline)&&(["world","local"].includes(b.scope)||b.scope==="cast"&&channel&&Object.keys(roles??{}).length)&&b.day>0&&b.day<=m.story.days&&b.start>=0&&b.end<=1440&&b.start<b.end,"故事事件")
    if(b.asset) check(b.effect==="fireworks"&&m.requires[b.asset]&&known.get(b.asset)?.type==="asset","故事特效依赖")
    seen.add(b.id)
   }

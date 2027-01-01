@@ -14,4 +14,4 @@
 
 **读取的信息**　读取已加载的室外场景和居民住宅入口，不携带角色或聊天。
 
-版本 0.1.2 · soul stage · `soulstage.scene.normal.harbor-town`
+版本 0.1.3 · soul stage · `soulstage.scene.normal.harbor-town`
